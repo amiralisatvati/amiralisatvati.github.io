@@ -67,7 +67,12 @@ for (const page of requiredPages) {
 
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
     const raw = match[1].trim();
-    if (!raw || raw.startsWith("#")) continue;
+    if (!raw) continue;
+    if (raw.startsWith("#")) {
+      const anchor = decodeURIComponent(raw.slice(1));
+      if (!articleIds.has(anchor)) fail("Missing in-article anchor " + raw + " in " + filename);
+      continue;
+    }
     let url;
     try {
       url = new URL(raw, "https://portfolio.local/" + page);
