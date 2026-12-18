@@ -124,6 +124,95 @@ resources_ml:"یادگیری ماشین",resources_multivar:"آمار چندمت
 cert_eyebrow:"دوره‌ها · کارگاه‌ها · توسعه حرفه‌ای",cert_title:"یادگیری، آموزش و گواهی‌ها",cert_intro:"فهرستی از دوره‌ها، کارگاه‌ها و تجربه‌های مجازی مرتبط با آمار، برنامه‌نویسی، تحلیل داده و مهارت‌های کسب‌وکار.",
 cert_note_title:"درباره دسترسی به مدارک",cert_note_text:"موارد زیر سوابق آموزشی هستند، نه آرشیو عمومی اسکن مدارک. فایل گواهی‌ها در حال حاضر روی این وب‌سایت میزبانی نمی‌شود. برای درخواست نسخه، ایمیل بزنید؛ فقط مدارکی که امکان انتشارشان وجود داشته باشد ارسال خواهند شد.",
 cert_stat_items:"فعالیت‌های آموزشی ثبت‌شده",cert_stat_focus:"محورهای فنی اصلی",cert_list_title:"سوابق آموزشی",cert_list_intro:"برای درخواست مدرک مربوط به هر مورد، از پیوند ایمیل همان کارت استفاده کنید."
+},en:{
+nav_articles:"Articles",
+cmd_search_label:"Search commands",
+cmd_placeholder:"Search commands… (Ctrl/⌘ + K)",
+focus_label:"Focus",
+focus_value:"Statistics & data analysis",
+stack_label:"Tools",
+university_label:"University",
+university_value:"Ferdowsi, Mashhad",
+career_label:"Career goal",
+career_value:"Internship / entry-level role",
+skill_programming_title:"Programming",
+skill_programming_desc:"R (RStudio, R Markdown, Shiny, magick, igraph, rvest) and Python (Jupyter, scikit-learn)",
+skill_statistics_title:"Statistics & machine learning",
+skill_statistics_desc:"Regression, inferential statistics, Monte Carlo simulation, data mining, experimental design, survival analysis and multivariate methods",
+skill_visualization_title:"Data visualization",
+skill_visualization_desc:"Power BI dashboards and key performance indicators, R Markdown and HTML reports, Excel",
+skill_tools_title:"Tools & design",
+skill_tools_desc:"Git and GitHub, Jupyter Notebook, Adobe Photoshop and Canva",
+project_quantile_title:"Quantile Regression Presentation",
+project_rview_title:"RView — R package",
+project_noqte_title:"Noqte Maks",
+project_data_r_title:"Data Analysis with R",
+project_simulation_title:"Simulation with R",
+project_ml_title:"Machine Learning Course",
+tag_33slides:"33 slides",
+tag_rpackage:"R package",
+tag_846:"846 tests",
+tag_persian_rtl:"Persian · RTL",
+tag_simulation:"Simulation",
+articles_title:"University notes and articles",
+articles_intro:"Study notes and articles prepared for university courses and for reviewing statistics, simulation and machine-learning topics.",
+article_svm_title:"Support Vector Machine (SVM) — Complete Notes",
+article_svm_desc:"Decision boundaries, margins, kernels and exam-style examples.",
+article_nonparam_title:"Overview of Nonparametric Tests",
+article_nonparam_desc:"Choosing an appropriate test based on data type and study design.",
+article_rank_title:"Spearman and Kendall Rank Correlation",
+article_rank_desc:"Definitions, calculations and interpretation of rank correlation coefficients.",
+article_hotelling_title:"Hotelling's T² Test",
+article_hotelling_desc:"Comparing mean vectors and multivariate confidence regions.",
+article_simulation_title:"Random Number Generation and Simulation",
+article_simulation_desc:"Linear congruential generators, inverse transform and Box–Muller methods.",
+article_clustering_title:"Feature Space and Clustering",
+article_clustering_desc:"Clustering, DBSCAN, outlier detection and feature engineering.",
+tag_ml:"Machine learning",
+tag_statistics:"Statistics",
+tag_multivar:"Multivariate statistics",
+articles_library:"Open the study-note library",
+articles_archive:"All articles archive",
+live_title:"Latest GitHub repositories",
+live_repos:"Public repositories:",
+live_time:"Mashhad time:",
+live_loading:"Loading GitHub information…",
+journey_title:"Academic and professional journey",
+journey_association:"Statistics Student Association",
+journey_association_desc:"Helped organize scientific events and workshops at Ferdowsi University of Mashhad.",
+journey_python:"Python for Data Science",
+journey_python_desc:"A 12-hour course with Pars Pajoohan.",
+journey_forage:"Commonwealth Bank Data Analyst Experience",
+journey_forage_desc:"Forage virtual experience covering data aggregation, anonymization and data-model design.",
+journey_degree:"B.Sc. Statistics student",
+journey_degree_desc:"Developing projects with R, Python and Power BI and seeking internships and entry-level roles.",
+education_degree:"B.Sc. Statistics — Ferdowsi University of Mashhad",
+soft_graphic:"Graphic design",
+soft_graphic_desc:"Adobe Photoshop design and teaching a Photoshop workshop at the University of Mazandaran Summer Business School.",
+soft_team:"Teamwork and time management",
+soft_team_desc:"Active member of the Ferdowsi University of Mashhad Statistics Student Association (2023–2024).",
+soft_learning:"Self-directed learning",
+soft_learning_desc:"Continuing with complementary courses and workshops, including a machine-learning course at Maktabkhooneh.",
+soft_courses:"Additional coursework",
+soft_courses_desc:"Probability III, Mathematical Statistics III, Sampling III, Stochastic Processes, Research Methods and English for Statistics.",
+cert_forage:"Introduction to Data Science Virtual Experience",
+cert_python:"Python for Data Science",
+cert_data_python:"Data Analysis with Python Workshop",
+cert_r:"R Programming in RStudio Workshop",
+cert_powerbi:"Power BI Workshop",
+cert_ai:"Generative AI for Statistical Data Analysis",
+cert_powerbi_ai:"Learn Power BI Faster with AI",
+cert_problem:"The Art of Problem Solving with Data",
+cert_summer:"Summer Business School",
+cert_canva:"Canva Animation Workshop",
+contact_email:"Email",
+contact_copy:"Copy",
+contact_email_address:"email address",
+contact_support:"Support",
+contact_location:"Location",
+contact_mashhad:"Mashhad, Iran",
+footer_note:"Built with HTML, CSS and JavaScript — and one very busy cat 🐈",
+resources_math:"Mathematics and topology",
 }};
 const root=document.getElementById('root');
 const btn=document.getElementById('lang');
@@ -143,19 +232,19 @@ function applyLanguage(){
   if(btn){btn.textContent=fa?'EN':'FA';btn.setAttribute('aria-label',fa?'Switch to English':'تغییر زبان به فارسی')}
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key=el.dataset.i18n;
-    if(fa&&T.fa[key])el.textContent=T.fa[key];else if(!fa&&base[key]!==undefined)el.innerHTML=base[key];
+    if(fa&&T.fa[key])el.textContent=T.fa[key];else if(!fa&&T.en[key])el.textContent=T.en[key];else if(!fa&&base[key]!==undefined)el.innerHTML=base[key];
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
     const key=el.dataset.i18nPlaceholder;
-    el.setAttribute('placeholder',fa&&T.fa[key]?T.fa[key]:(placeholders[key]??''));
+    el.setAttribute('placeholder',fa&&T.fa[key]?T.fa[key]:(!fa&&T.en[key]?T.en[key]:(placeholders[key]??'')));
   });
   document.querySelectorAll('[data-i18n-title]').forEach(el=>{
     const key=el.dataset.i18nTitle;
-    el.setAttribute('title',fa&&T.fa[key]?T.fa[key]:(titleBase[key]??''));
+    el.setAttribute('title',fa&&T.fa[key]?T.fa[key]:(!fa&&T.en[key]?T.en[key]:(titleBase[key]??'')));
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
     const key=el.dataset.i18nAria;
-    el.setAttribute('aria-label',fa&&T.fa[key]?T.fa[key]:(ariaBase[key]??''));
+    el.setAttribute('aria-label',fa&&T.fa[key]?T.fa[key]:(!fa&&T.en[key]?T.en[key]:(ariaBase[key]??'')));
   });
 }
 if(btn)btn.addEventListener('click',()=>{fa=!fa;applyLanguage()});
