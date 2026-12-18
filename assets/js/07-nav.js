@@ -1,6 +1,51 @@
-(function(){
-const b=document.getElementById('burger'),m=document.getElementById('mmenu');
-if(b){b.onclick=()=>m.classList.toggle('open');m.querySelectorAll('a').forEach(a=>a.onclick=()=>m.classList.remove('open'))}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const t=+e.target.dataset.t;let n=0;const st=Math.max(1,Math.round(t/30));const iv=setInterval(()=>{n=Math.min(t,n+st);e.target.textContent=n;if(n>=t)clearInterval(iv)},35)}));
-document.querySelectorAll('.c2').forEach(e=>io.observe(e));
+(() => {
+  const button = document.getElementById("burger");
+  const menu = document.getElementById("mmenu");
+  if (button && menu) {
+    const close = () => {
+      menu.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+    };
+    button.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(open));
+    });
+    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", close));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.classList.contains("open")) {
+        close();
+        button.focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (!menu.contains(event.target) && !button.contains(event.target)) close();
+    });
+  }
+
+  const counters = document.querySelectorAll(".c2");
+  const animate = element => {
+    const target = Number(element.dataset.t);
+    if (!Number.isFinite(target)) return;
+    let value = 0;
+    const step = Math.max(1, Math.ceil(target / 30));
+    const timer = setInterval(() => {
+      value = Math.min(target, value + step);
+      element.textContent = String(value);
+      if (value >= target) clearInterval(timer);
+    }, 35);
+  };
+  if ("IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      animate(entry.target);
+      observer.unobserve(entry.target);
+    }));
+    counters.forEach(element => observer.observe(element));
+  } else {
+    counters.forEach(element => {
+      const target = Number(element.dataset.t);
+      if (Number.isFinite(target)) element.textContent = String(target);
+    });
+  }
 })();

@@ -1,24 +1,75 @@
-// Service Worker for PWA
-const CACHE_NAME = 'portfolio-v1';
-const urlsToCache = [
-  '/',
-  '/index.html',
-  '/assets/profile.jpg',
-  '/assets/og-image.jpg',
-  '/assets/icon-192x192.png',
-  '/assets/icon-512x512.png'
+const CACHE_NAME = "portfolio-v3";
+const CORE_URLS = [
+  "/", "/index.html", "/projects.html", "/certificates.html", "/resources.html",
+  "/posts/index.html", "/manifest.json",
+  "/assets/icon-192x192.png", "/assets/icon-512x512.png",
+  "/assets/css/01-base.css", "/assets/css/02-motion.css",
+  "/assets/css/03-widgets.css", "/assets/css/04-cat.css",
+  "/assets/css/05-theme.css", "/assets/css/08-subpages.css",
+  "/assets/js/01-i18n.js", "/assets/js/02-effects.js",
+  "/assets/js/03-theme-fun.js", "/assets/js/04-widgets.js",
+  "/assets/js/05-cat.js", "/assets/js/06-contact.js",
+  "/assets/js/07-nav.js", "/assets/js/projects.js",
+  "/assets/js/resources.js", "/assets/js/certificates.js",
+  "/pwa-setup.js"
 ];
 
-self.addEventListener('install', event => {
+self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
+      .then(cache => cache.addAll(CORE_URLS))
+      .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(response => response || fetch(event.request))
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key.startsWith("portfolio-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+
+    if (request.mode === "navigate") {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch {
+        return (await cache.match(request)) ||
+          (await cache.match(url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname)) ||
+          (await cache.match("/index.html"));
+      }
+    }
+
+    const cached = await cache.match(request);
+    if (cached) {
+      event.waitUntil(fetch(request).then(response => {
+        if (response.ok) return cache.put(request, response);
+        return undefined;
+      }).catch(() => undefined));
+      return cached;
+    }
+
+    try {
+      const response = await fetch(request);
+      if (response.ok) await cache.put(request, response.clone());
+      return response;
+    } catch {
+      return Response.error();
+    }
+  })());
 });

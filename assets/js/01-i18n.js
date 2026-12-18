@@ -13,10 +13,42 @@ p_all:"همه ریپوزیتوری‌ها ←",p6:"کدهای شبیه‌ساز�
 e1:"دانشجوی ترم هشتم. دروس: تحلیل بقا، شبیه‌سازی، روش‌های چندمتغیره پیوسته ۲، داده‌کاوی، کنترل کیفیت آماری، رگرسیون ۱.",
 e2t:"انجمن علمی آمار",e2:"عضو فعال و همکار در برگزاری رویدادها و کارگاه‌ها (۲۰۲۳–۲۰۲۴). مدرس کارگاه فتوشاپ در مدرسه تابستانه کسب‌وکار دانشگاه مازندران.",
 e3:"پایتون، R، Power BI، هوش مصنوعی مولد برای تحلیل داده و ...",e3b:"مشاهده فهرست گواهی‌ها",
-ft_t:"پروژه‌های برگزیده",f_open:"باز کردن ↗",f1:"ارائه تعاملی ۳۳ اسلایدی درباره رگرسیون کوانتایل برای دانشگاه فردوسی: رابط شیشه‌ای، تم شب و روز، پس‌زمینه ذرات، ناوبری با کیبورد، نمودار SVG و فرمول.",f2:"گزارش‌های HTML قابل ترکیب برای اشیای R: ۳۰ تابع عمومی، ۱۰ مؤلفه تحلیلی و راهنمای دوزبانه. طبق README، ۸۴۶ آزمون testthat و R CMD check بدون خطا و هشدار روی نسخه پیش‌انتشار.",f3:"دفتر ادبی فارسی: ۳۵ نوشته، فال حافظ آفلاین با ۱۰ غزل کامل، علاقه‌مندی‌ها، کارت اشتراک‌گذاری و PWA با Service Worker. فقط HTML/CSS/JS و بدون بک‌اند.",f4:"پردازش تصویر و ساخت GIF با magick، استخراج اشعار فارسی از گنجور و ابر کلمات، و مصورسازی شبکه اجتماعی با igraph.",f5:"گزارش‌های R Markdown درباره تولید اعداد تصادفی و روش‌های تبدیل معکوس و باکس-مولر، خروجی HTML.",f6:"نوت‌بوک‌های پایتون درباره یادگیری با نظارت و بدون نظارت، ارزیابی مدل و scikit-learn از دوره مکتب‌خونه.",m1:"ریپوی عمومی",m2:"گواهی",m3:"پروژه برگزیده",m4:"آماده کارآموزی و موقعیت‌های ابتدایی",d_t:"حمایت از من",d_d:"اگر پروژه‌ها و منابعم برایتان مفید بود، می‌توانید یک قهوه مهمانم کنید."
+ft_t:"پروژه‌های برگزیده",f_open:"باز کردن ↗",f1:"ارائه تعاملی ۳۳ اسلایدی درباره رگرسیون کوانتایل برای دانشگاه فردوسی: رابط شیشه‌ای، تم شب و روز، پس‌زمینه ذرات، ناوبری با کیبورد، نمودار SVG و فرمول.",f2:"گزارش‌های HTML قابل ترکیب برای اشیای R: ۳۰ تابع عمومی، ۱۰ مؤلفه تحلیلی و راهنمای دوزبانه. طبق README، ۸۴۶ آزمون testthat و R CMD check بدون خطا و هشدار روی نسخه پیش‌انتشار.",f3:"دفتر ادبی فارسی: ۳۵ نوشته، فال حافظ آفلاین با ۱۰ غزل کامل، علاقه‌مندی‌ها، کارت اشتراک‌گذاری و PWA با Service Worker. فقط HTML/CSS/JS و بدون بک‌اند.",f4:"پردازش تصویر و ساخت GIF با magick، استخراج اشعار فارسی از گنجور و ابر کلمات، و مصورسازی شبکه اجتماعی با igraph.",f5:"گزارش‌های R Markdown درباره تولید اعداد تصادفی و روش‌های تبدیل معکوس و باکس-مولر، خروجی HTML.",f6:"نوت‌بوک‌های پایتون درباره یادگیری با نظارت و بدون نظارت، ارزیابی مدل و scikit-learn از دوره مکتب‌خونه.",m1:"ریپوی عمومی",m2:"گواهی",m3:"پروژه برگزیده",m4:"آماده کارآموزی و موقعیت‌های ابتدایی",d_t:"حمایت از من",d_d:"اگر پروژه‌ها و منابعم برایتان مفید بود، می‌توانید یک قهوه مهمانم کنید.",
+ct_t:"تماس",
+filter_all:"همه موارد",filter_other:"سایر زبان‌ها",
+projects_eyebrow:"پروژه‌های منتخب · آمار · داده",projects_title:"پروژه‌هایی با داده و کدنویسی",projects_intro:"مجموعه‌ای منتخب از پروژه‌های دانشگاهی، تحلیلی و نرم‌افزاری. در هر مورد، مسئله، روش‌ها و مسیر بررسی کار معرفی شده است.",
+projects_contact:"گفت‌وگو درباره همکاری",projects_featured:"پروژه‌های منتخب",projects_featured_intro:"پروژه‌هایی که بیشترین ارتباط را با تحلیل آماری، محصولات داده‌محور و توسعه نرم‌افزار دارند.",
+projects_github:"سایر مخازن عمومی",projects_github_intro:"اطلاعات مخازن مستقیماً از GitHub دریافت می‌شود. توضیحات و لینک‌ها به‌صورت امن نمایش داده می‌شوند.",
+projects_stat_repos:"مخازن عمومی",projects_stat_stars:"مجموع ستاره‌های مخازن",projects_stat_langs:"تعداد زبان‌های برنامه‌نویسی",
+projects_loading:"در حال دریافت مخازن عمومی از GitHub…",projects_empty:"مخزنی با این فیلتر پیدا نشد.",
+resources_eyebrow:"جزوه‌ها · آمار · علم داده",resources_title:"کتابخانه‌ای برای یادگیری آمار",resources_intro:"جزوه‌های درسی، راهنماهای امتحانی و توضیحات کاربردی درباره روش‌های آماری، یادگیری ماشین و تحلیل داده. بیشتر مطالب فارسی هستند و اصطلاحات تخصصی انگلیسی را حفظ می‌کنند.",
+resources_all_posts:"مشاهده همه مقاله‌ها",resources_library:"کتابخانه آموزشی",resources_filter_intro:"با موضوع جست‌وجو کنید یا منابع را بر اساس حوزه درسی فیلتر کنید. هر کارت، متن کامل جزوه را باز می‌کند.",
+resources_search_label:"جست‌وجو در جزوه‌ها",resources_search_placeholder:"جست‌وجو: SVM، همبستگی، فریدمن…",
+resources_ml:"یادگیری ماشین",resources_multivar:"آمار چندمتغیره",resources_nonparam:"آمار ناپارامتری",resources_simulation:"شبیه‌سازی",resources_empty:"جزوه‌ای با این جست‌وجو پیدا نشد.",
+cert_eyebrow:"دوره‌ها · کارگاه‌ها · توسعه حرفه‌ای",cert_title:"یادگیری، آموزش و گواهی‌ها",cert_intro:"فهرستی از دوره‌ها، کارگاه‌ها و تجربه‌های مجازی مرتبط با آمار، برنامه‌نویسی، تحلیل داده و مهارت‌های کسب‌وکار.",
+cert_note_title:"درباره دسترسی به مدارک",cert_note_text:"موارد زیر سوابق آموزشی هستند، نه آرشیو عمومی اسکن مدارک. فایل گواهی‌ها در حال حاضر روی این وب‌سایت میزبانی نمی‌شود. برای درخواست نسخه، ایمیل بزنید؛ فقط مدارکی که امکان انتشارشان وجود داشته باشد ارسال خواهند شد.",
+cert_stat_items:"فعالیت‌های آموزشی ثبت‌شده",cert_stat_focus:"محورهای فنی اصلی",cert_list_title:"سوابق آموزشی",cert_list_intro:"برای درخواست مدرک مربوط به هر مورد، از پیوند ایمیل همان کارت استفاده کنید."
 }};
-const root=document.getElementById('root'),btn=document.getElementById('lang');
-const base={};document.querySelectorAll('[data-i18n]').forEach(e=>base[e.dataset.i18n]=e.textContent);
-let fa=false;
-btn.onclick=()=>{fa=!fa;root.lang=fa?'fa':'en';root.dir=fa?'rtl':'ltr';btn.textContent=fa?'EN':'FA';
-document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;e.textContent=fa&&T.fa[k]?T.fa[k]:base[k]});};
+const root=document.getElementById('root');
+const btn=document.getElementById('lang');
+const base={};
+const placeholders={};
+document.querySelectorAll('[data-i18n]').forEach(el=>{base[el.dataset.i18n]=el.innerHTML});
+document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{placeholders[el.dataset.i18nPlaceholder]=el.getAttribute('placeholder')||''});
+let fa=!!root&&root.lang==='fa';
+function applyLanguage(){
+  if(!root)return;
+  root.lang=fa?'fa':'en';
+  root.dir=fa?'rtl':'ltr';
+  if(btn){btn.textContent=fa?'EN':'FA';btn.setAttribute('aria-label',fa?'Switch to English':'تغییر زبان به فارسی')}
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.dataset.i18n;
+    if(fa&&T.fa[key])el.textContent=T.fa[key];else if(!fa&&base[key]!==undefined)el.innerHTML=base[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key=el.dataset.i18nPlaceholder;
+    el.setAttribute('placeholder',fa&&T.fa[key]?T.fa[key]:(placeholders[key]??''));
+  });
+}
+if(btn)btn.addEventListener('click',()=>{fa=!fa;applyLanguage()});
+applyLanguage();
