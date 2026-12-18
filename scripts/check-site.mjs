@@ -144,6 +144,29 @@ if (!/permalink:\s*\/posts\/topology-compactness-analysis\//.test(topologyPost) 
   fail("Topology course note is missing its stable archive URL");
 }
 pass("Article archive coverage: " + (articleFiles.length + 1) + " articles");
+const incompleteArticlePhrases = [
+  "Full HTML content would be here",
+  "Due to character limit in this response",
+  "این صفحه به طور کامل آپلود شده است. لطفاً صفحه را رفرش کنید"
+];
+for (const filename of articleFiles) {
+  const articleHtml = fs.readFileSync(path.join(root, "posts", filename), "utf8");
+  for (const phrase of incompleteArticlePhrases) {
+    if (articleHtml.includes(phrase)) fail("Incomplete placeholder content in article: " + filename);
+  }
+  if (filename !== "correlation-tests.html" &&
+      !/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(articleHtml)) {
+    fail("Article page is missing its main heading: " + filename);
+  }
+}
+pass("Article content placeholder scan");
+
+const jekyllCorrelationTests = fs.readFileSync(path.join(root, "posts/correlation-tests.html"), "utf8");
+for (const match of jekyllCorrelationTests.matchAll(/overlay_image:\s*["']?([^\s"']+)/g)) {
+  const imagePath = match[1].replace(/^\//, "");
+  if (!exists(path.join(root, imagePath))) fail("Missing Jekyll header image: " + match[1]);
+}
+pass("Jekyll header image paths");
 
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 for (const match of sitemap.matchAll(/<loc>(https:\/\/amiralisatvati\.github\.io[^<]+)<\/loc>/g)) {
