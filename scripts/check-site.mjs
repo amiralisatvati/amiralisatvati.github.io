@@ -59,7 +59,7 @@ for (const page of requiredPages) {
     const translations = fs.readFileSync(path.join(root, "assets/js/01-i18n.js"), "utf8");
     for (const match of html.matchAll(/data-i18n=["']([^"']+)["']/g)) {
       const key = match[1];
-      if (!new RegExp("(?:^|[,\\n])\\s*" + key + "\\s*:").test(translations)) {
+      if (!new RegExp("(?:^|[,{\\n])\\s*" + key + "\\s*:").test(translations)) {
         fail("Missing Persian translation for homepage key: " + key);
       }
     }
