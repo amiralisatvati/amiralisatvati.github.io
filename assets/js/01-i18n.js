@@ -193,7 +193,7 @@ portfolio_contact_text:"برای فرصت‌های شغلی، همکاری در 
 portfolio_footer:"امیرعلی سطوتی · پرتفولیوی آمار و تحلیل داده",
 portfolio_footer_certificates:"گواهی‌ها",
 portfolio_footer_archive:"آرشیو مقاله‌ها",
-portfolio_footer_library:"کتابخانه جزوه‌ها",,
+portfolio_footer_library:"کتابخانه جزوه‌ها",
 portfolio_theme_aria:"تغییر پوسته رنگی",
 portfolio_menu_aria:"باز کردن منو",
 },en:{
@@ -354,7 +354,7 @@ portfolio_contact_text:"For job opportunities, data projects or a conversation a
 portfolio_footer:"Amir Ali Satvati · Statistics and data analysis portfolio",
 portfolio_footer_certificates:"Certificates",
 portfolio_footer_archive:"Article archive",
-portfolio_footer_library:"Study-note library",,
+portfolio_footer_library:"Study-note library",
 portfolio_theme_aria:"Toggle colour theme",
 portfolio_menu_aria:"Open menu",
 }};
