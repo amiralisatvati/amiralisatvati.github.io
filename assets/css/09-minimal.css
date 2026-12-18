@@ -157,3 +157,29 @@ body.dark {
 }
 body.dark nav { background: color-mix(in srgb, var(--bg) 94%, transparent) !important; }
 body.dark .primary-btn { color: #21140f; }
+
+/* Refined portrait framing: preserve the original photo without visual effects. */
+.portrait-wrap {
+  width: min(100%, 286px);
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 16px 38px rgba(41, 37, 33, .09);
+}
+.portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 28%;
+  border-radius: 14px;
+}
+body.dark .portrait-wrap {
+  background: var(--surface);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .22);
+}
+@media (max-width: 620px) {
+  .portrait-wrap { width: 150px; padding: 5px; border-radius: 50%; }
+  .portrait { aspect-ratio: 1; object-position: 50% 30%; border-radius: 50%; }
+}
