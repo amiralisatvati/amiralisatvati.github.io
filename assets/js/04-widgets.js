@@ -195,69 +195,6 @@
       .observe(languageRoot,{attributes:true,attributeFilter:["lang"]});
   }
 
-  // Command palette
-  const palette = $("#pal"), input = $("#pin"), list = $("#plist");
-  if (palette && input && list) {
-    const fa = document.getElementById("root")?.lang === "fa";
-    const actions = [
-      [fa ? "رفتن به پروژه‌ها" : "Go to Projects", () => location.hash = "#projects"],
-      [fa ? "رفتن به مخازن GitHub" : "Go to Live GitHub", () => location.hash = "#live"],
-      [fa ? "رفتن به جزوه‌ها" : "Go to Articles", () => location.hash = "#articles"],
-      [fa ? "مشاهده گواهی‌ها" : "Open Certificates", () => location.href = "/certificates.html"],
-      [fa ? "مشاهده نمایه GitHub" : "Open GitHub profile", () => window.open("https://github.com/amiralisatvati", "_blank", "noopener,noreferrer")],
-      [fa ? "مشاهده LinkedIn" : "Open LinkedIn", () => window.open("https://linkedin.com/in/amirali-satvati", "_blank", "noopener,noreferrer")],
-      [fa ? "حمایت از من" : "Buy me a coffee", () => window.open("https://www.coffeebede.com/amiralisatvati", "_blank", "noopener,noreferrer")],
-      [fa ? "کپی ایمیل" : "Copy email", () => navigator.clipboard?.writeText("amirali.satvati@gmail.com").then(() => toast(fa ? "ایمیل کپی شد" : "Email copied")).catch(() => toast(fa ? "امکان کپی وجود ندارد" : "Copy is unavailable"))],
-      [fa ? "تغییر پوسته" : "Toggle theme", () => $("#theme")?.click()],
-      [fa ? "تغییر زبان" : "Switch language", () => $("#lang")?.click()]
-    ];
-    let filtered = actions, selected = 0;
-    const render = () => {
-      list.replaceChildren();
-      filtered.forEach((action, index) => {
-        const item = document.createElement("li");
-        item.textContent = action[0];
-        if (index === selected) item.classList.add("sel");
-        item.addEventListener("click", () => run(index));
-        list.appendChild(item);
-      });
-    };
-    const run = index => {
-      const action = filtered[index];
-      if (!action) return;
-      palette.classList.remove("open");
-      action[1]();
-    };
-    const openPalette = () => {
-      palette.classList.add("open"); input.value = "";
-      filtered = actions; selected = 0; render(); input.focus();
-    };
-    addEventListener("keydown", event => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault(); openPalette();
-      } else if (event.key === "Escape") palette.classList.remove("open");
-    });
-    palette.addEventListener("click", event => {
-      if (event.target === palette) palette.classList.remove("open");
-    });
-    input.addEventListener("input", () => {
-      filtered = actions.filter(action => action[0].toLowerCase().includes(input.value.toLowerCase()));
-      selected = 0; render();
-    });
-    input.addEventListener("keydown", event => {
-      if (event.key === "ArrowDown") { event.preventDefault(); selected = Math.min(filtered.length - 1, selected + 1); render(); }
-      else if (event.key === "ArrowUp") { event.preventDefault(); selected = Math.max(0, selected - 1); render(); }
-      else if (event.key === "Enter") run(selected);
-    });
-    const actionContainer = document.querySelector("nav .wrap>div:last-child");
-    if (actionContainer && !actionContainer.querySelector("[data-palette-trigger]")) {
-      const button = document.createElement("button");
-      button.className = "btn"; button.type = "button"; button.dataset.paletteTrigger = "true";
-      button.textContent = fa ? "فرمان‌ها" : "Ctrl K"; button.setAttribute("aria-label", fa ? "باز کردن فهرست فرمان‌ها" : "Open command palette");
-      button.addEventListener("click", openPalette); actionContainer.prepend(button);
-    }
-  }
-})();
   // Command palette: rebuild labels in the current language and only expose valid destinations.
   const palette=$("#pal"),input=$("#pin"),list=$("#plist");
   if(palette&&input&&list){
@@ -354,6 +291,7 @@
       trigger.setAttribute("aria-label",isFa()?"باز کردن فهرست فرمان‌ها":"Open command palette");
       trigger.setAttribute("aria-haspopup","dialog");
       trigger.setAttribute("aria-controls","pal");
+      trigger.setAttribute("aria-expanded",String(palette.classList.contains("open")));
     };
     syncTrigger();
     trigger?.addEventListener("click",openPalette);
