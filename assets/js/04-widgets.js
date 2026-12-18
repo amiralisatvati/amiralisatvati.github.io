@@ -242,7 +242,7 @@
         link.textContent = repo.name || "Untitled repository";
         heading.appendChild(link);
         const description = document.createElement("p");
-        description.textContent = repo.description || "No description yet.";
+        description.textContent = (isPersian() ? "مخزن عمومی پروژه؛ برای جزئیات فنی، مخزن را در GitHub ببینید." : (repo.description || "No description yet."));
         card.append(heading, description);
         if (repo.language) {
           const tag = document.createElement("span");
@@ -251,7 +251,7 @@
         const meta = document.createElement("div");
         meta.className = "meta";
         [`★ ${Number(repo.stargazers_count) || 0}`, `⑂ ${Number(repo.forks_count) || 0}`,
-          repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString("en-GB") : "Date unavailable"
+          repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString(isPersian() ? "fa-IR" : "en-GB") : (isPersian() ? "تاریخ نامشخص" : "Date unavailable")
         ].forEach(value => { const item = document.createElement("span"); item.textContent = value; meta.appendChild(item); });
         card.appendChild(meta);
         repoGrid.appendChild(card);
