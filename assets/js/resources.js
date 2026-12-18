@@ -324,6 +324,16 @@
   let query = "";
   let language = document.getElementById("root")?.lang || "en";
 
+  const tagTranslations = {
+    "Clustering":"خوشه‌بندی","Outlier":"نقطه پرت","Classification":"طبقه‌بندی",
+    "Data mining":"داده‌کاوی","Pearson":"پیرسون","Fisher":"فیشر","Correlation":"همبستگی",
+    "Hotelling":"هتلینگ","Independent groups":"گروه‌های مستقل","Repeated measures":"اندازه‌گیری تکراری",
+    "Mann–Whitney":"من–ویتنی","Runs":"آزمون دنباله‌ها","Sign":"علامت","Wilcoxon":"ویلکاکسون",
+    "Nonparametric":"ناپارامتری","Test selection":"انتخاب آزمون","Spearman":"اسپیرمن",
+    "Kendall":"کندال","Monte Carlo":"مونت‌کارلو","Box–Muller":"باکس–مولر","Inference":"استنباط آماری",
+    "Multivariate":"چندمتغیره","Correlation matrix":"ماتریس همبستگی","Confidence region":"ناحیه اطمینان",
+    "Worked examples":"مثال‌های حل‌شده","Compactness":"فشردگی","Analysis":"آنالیز"
+  };
   const normalize = value => String(value || "").toLocaleLowerCase()
     .replace(/[ي]/g, "ی").replace(/[ك]/g, "ک")
     .replace(/[\u064B-\u065F\u0670]/g, "").trim();
@@ -357,7 +367,7 @@
       item.tags.forEach(tag => {
         const node = document.createElement("span");
         node.className = "tag";
-        node.textContent = tag;
+        node.textContent = language === "fa" ? (tagTranslations[tag] || tag) : tag;
         tagRow.appendChild(node);
       });
       const action = document.createElement("div");
