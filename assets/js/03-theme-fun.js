@@ -24,6 +24,8 @@
 
   const applyTheme = dark => {
     document.body.classList.toggle("dark", dark);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = dark ? "#06060f" : "#faf7f2";
     if (themeButton) {
       themeButton.textContent = dark ? "☀️" : "🌙";
       themeButton.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
