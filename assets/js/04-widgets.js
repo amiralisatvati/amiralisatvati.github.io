@@ -159,22 +159,31 @@
   if (topButton) topButton.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
   const greeting = $("#greet");
-  if (greeting) {
+  const root = document.getElementById("root");
+  const isPersian = () => root?.lang === "fa";
+  const updateGreeting = () => {
+    if (!greeting) return;
     const hour = Number(new Intl.DateTimeFormat("en", {
       hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Tehran"
     }).format(new Date()));
-    greeting.textContent = hour < 5 ? "Night owl mode 🦉" :
-      hour < 12 ? "Good morning ☀️" : hour < 18 ? "Good afternoon 🌤️" : "Good evening 🌙";
-  }
+    greeting.textContent = isPersian()
+      ? (hour < 5 ? "شب‌زنده‌دارها بیدارند 🦉" : hour < 12 ? "صبح بخیر ☀️" : hour < 18 ? "روز بخیر 🌤️" : "عصر بخیر 🌙")
+      : (hour < 5 ? "Night owl mode 🦉" : hour < 12 ? "Good morning ☀️" : hour < 18 ? "Good afternoon 🌤️" : "Good evening 🌙");
+  };
+  updateGreeting();
+  if (root && greeting) new MutationObserver(updateGreeting)
+    .observe(root, { attributes:true, attributeFilter:["lang"] });
   const clock = $("#clock");
   if (clock) {
     const updateClock = () => {
-      clock.textContent = new Intl.DateTimeFormat("en-GB", {
+      clock.textContent = new Intl.DateTimeFormat(isPersian() ? "fa-IR" : "en-GB", {
         timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit"
       }).format(new Date());
     };
     updateClock();
     setInterval(updateClock, 30000);
+    if (root) new MutationObserver(updateClock)
+      .observe(root, { attributes:true, attributeFilter:["lang"] });
   }
   const visits = $("#visits");
   if (visits) {
@@ -202,20 +211,24 @@
       const languages = [...new Set(visible.map(repo => repo.language).filter(Boolean))];
       const chips = $("#chips");
       if (chips) {
-        ["All", ...languages].forEach((language, index) => {
+        ["__all__", ...languages].forEach((language, index) => {
           const button = document.createElement("button");
           button.className = "chip" + (index === 0 ? " on" : "");
           button.type = "button";
-          button.textContent = language;
+          button.textContent = language === "__all__" ? (isPersian() ? "همه" : "All") : language;
           button.dataset.language = language;
           button.addEventListener("click", () => {
-            $$(".chip").forEach(item => item.classList.toggle("on", item === button));
-            $$("#repos .card").forEach(card => {
-              card.classList.toggle("hide", language !== "All" && card.dataset.language !== language);
+            $(".chip").forEach(item => item.classList.toggle("on", item === button));
+            $("#repos .card").forEach(card => {
+              card.classList.toggle("hide", button.dataset.language !== "__all__" && card.dataset.language !== button.dataset.language);
             });
           });
           chips.appendChild(button);
         });
+        if (root) new MutationObserver(() => {
+          const all = chips.querySelector('[data-language="__all__"]');
+          if (all) all.textContent = isPersian() ? "همه" : "All";
+        }).observe(root, { attributes:true, attributeFilter:["lang"] });
       }
       repoGrid.replaceChildren();
       visible.forEach(repo => {
@@ -229,7 +242,7 @@
         link.textContent = repo.name || "Untitled repository";
         heading.appendChild(link);
         const description = document.createElement("p");
-        description.textContent = repo.description || "No description yet.";
+        description.textContent = (isPersian() ? "مخزن عمومی پروژه؛ برای جزئیات فنی، مخزن را در GitHub ببینید." : (repo.description || "No description yet."));
         card.append(heading, description);
         if (repo.language) {
           const tag = document.createElement("span");
@@ -238,73 +251,40 @@
         const meta = document.createElement("div");
         meta.className = "meta";
         [`★ ${Number(repo.stargazers_count) || 0}`, `⑂ ${Number(repo.forks_count) || 0}`,
-          repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString("en-GB") : "Date unavailable"
+          repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString(isPersian() ? "fa-IR" : "en-GB") : (isPersian() ? "تاریخ نامشخص" : "Date unavailable")
         ].forEach(value => { const item = document.createElement("span"); item.textContent = value; meta.appendChild(item); });
         card.appendChild(meta);
         repoGrid.appendChild(card);
       });
       if (!visible.length) {
         const empty = document.createElement("div"); empty.className = "card";
-        empty.textContent = "No public repositories to show."; repoGrid.appendChild(empty);
+        empty.textContent = isPersian() ? "مخزن عمومی برای نمایش پیدا نشد." : "No public repositories to show."; repoGrid.appendChild(empty);
       }
     }).catch(() => {
       repoGrid.replaceChildren();
       const card = document.createElement("div"); card.className = "card";
-      const message = document.createElement("p"); message.textContent = "GitHub is unavailable right now. ";
+      const message = document.createElement("p"); message.textContent = isPersian() ? "در حال حاضر دسترسی به GitHub ممکن نیست. " : "GitHub is unavailable right now. ";
       const link = document.createElement("a"); link.href = "https://github.com/amiralisatvati";
-      link.textContent = "Open GitHub profile"; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = fa ? "مشاهده نمایه GitHub" : "Open GitHub profile"; link.target = "_blank"; link.rel = "noopener noreferrer";
       message.appendChild(link); card.appendChild(message); repoGrid.appendChild(card);
-    });
-  }
-
-  // Terminal output is text-only; typed commands cannot inject markup.
-  const output = $("#tout"), terminalForm = $("#tf"), terminalInput = $("#ti");
-  if (output && terminalForm && terminalInput) {
-    const commands = {
-      help: "Commands: whoami, skills, projects, education, contact, github, donate, theme, cat, clear",
-      whoami: "Amir Ali Satvati — Statistics student & data analyst.",
-      skills: "R, Python, Power BI, Excel, regression, simulation, data mining, survival analysis.",
-      projects: "RView, statistical analysis, simulation, Power BI dashboards, machine-learning notebooks.",
-      education: "B.Sc. Statistics, Ferdowsi University of Mashhad.",
-      contact: "amirali.satvati@gmail.com | linkedin.com/in/amirali-satvati",
-      cat: "/\\_/\\\n( o.o )  meow!\n > ^ <"
-    };
-    terminalForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const command = terminalInput.value.trim().toLowerCase().slice(0, 80);
-      terminalInput.value = "";
-      if (!command) return;
-      if (command === "clear") { output.replaceChildren(); return; }
-      const line = document.createElement("div");
-      line.className = "c"; line.textContent = "$ " + command;
-      const result = document.createElement("div");
-      if (command === "theme") {
-        const themeButton = $("#theme"); if (themeButton) themeButton.click();
-        result.textContent = "Theme toggled.";
-      } else if (command === "github" || command === "donate") {
-        const url = command === "github" ? "https://github.com/amiralisatvati" : "https://www.coffeebede.com/amiralisatvati";
-        result.textContent = "Opening " + url;
-        window.open(url, "_blank", "noopener,noreferrer");
-      } else result.textContent = commands[command] || "command not found: " + command;
-      output.append(line, result);
-      output.scrollTop = output.scrollHeight;
     });
   }
 
   // Command palette
   const palette = $("#pal"), input = $("#pin"), list = $("#plist");
   if (palette && input && list) {
+    const fa = document.getElementById("root")?.lang === "fa";
     const actions = [
-      ["Go to Projects", () => location.hash = "#projects"],
-      ["Go to Live GitHub", () => location.hash = "#live"],
-      ["Go to Terminal", () => location.hash = "#terminal"],
-      ["Open Certificates", () => location.href = "/certificates.html"],
-      ["Open GitHub profile", () => window.open("https://github.com/amiralisatvati", "_blank", "noopener,noreferrer")],
-      ["Open LinkedIn", () => window.open("https://linkedin.com/in/amirali-satvati", "_blank", "noopener,noreferrer")],
-      ["Buy me a coffee", () => window.open("https://www.coffeebede.com/amiralisatvati", "_blank", "noopener,noreferrer")],
-      ["Copy email", () => navigator.clipboard?.writeText("amirali.satvati@gmail.com").then(() => toast("Email copied")).catch(() => toast("Copy is unavailable"))],
-      ["Toggle theme", () => $("#theme")?.click()],
-      ["Switch language", () => $("#lang")?.click()]
+      [fa ? "رفتن به پروژه‌ها" : "Go to Projects", () => location.hash = "#projects"],
+      [fa ? "رفتن به مخازن GitHub" : "Go to Live GitHub", () => location.hash = "#live"],
+      [fa ? "رفتن به جزوه‌ها" : "Go to Articles", () => location.hash = "#articles"],
+      [fa ? "مشاهده گواهی‌ها" : "Open Certificates", () => location.href = "/certificates.html"],
+      [fa ? "مشاهده نمایه GitHub" : "Open GitHub profile", () => window.open("https://github.com/amiralisatvati", "_blank", "noopener,noreferrer")],
+      [fa ? "مشاهده LinkedIn" : "Open LinkedIn", () => window.open("https://linkedin.com/in/amirali-satvati", "_blank", "noopener,noreferrer")],
+      [fa ? "حمایت از من" : "Buy me a coffee", () => window.open("https://www.coffeebede.com/amiralisatvati", "_blank", "noopener,noreferrer")],
+      [fa ? "کپی ایمیل" : "Copy email", () => navigator.clipboard?.writeText("amirali.satvati@gmail.com").then(() => toast(fa ? "ایمیل کپی شد" : "Email copied")).catch(() => toast(fa ? "امکان کپی وجود ندارد" : "Copy is unavailable"))],
+      [fa ? "تغییر پوسته" : "Toggle theme", () => $("#theme")?.click()],
+      [fa ? "تغییر زبان" : "Switch language", () => $("#lang")?.click()]
     ];
     let filtered = actions, selected = 0;
     const render = () => {
@@ -348,7 +328,7 @@
     if (actionContainer && !actionContainer.querySelector("[data-palette-trigger]")) {
       const button = document.createElement("button");
       button.className = "btn"; button.type = "button"; button.dataset.paletteTrigger = "true";
-      button.textContent = "Ctrl K"; button.setAttribute("aria-label", "Open command palette");
+      button.textContent = fa ? "فرمان‌ها" : "Ctrl K"; button.setAttribute("aria-label", fa ? "باز کردن فهرست فرمان‌ها" : "Open command palette");
       button.addEventListener("click", openPalette); actionContainer.prepend(button);
     }
   }

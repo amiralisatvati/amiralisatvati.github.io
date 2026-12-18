@@ -1,4 +1,4 @@
-const CACHE_NAME = "portfolio-v6";
+const CACHE_NAME = "portfolio-v7";
 const CORE_URLS = [
   "/", "/index.html", "/projects.html", "/certificates.html", "/resources.html",
   "/posts/index.html", "/manifest.json",

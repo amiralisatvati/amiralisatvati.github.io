@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" dir="ltr" id="root">
+<html lang="fa" dir="rtl" id="root">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning Resources | Amir Ali Satvati</title>
-  <meta name="description" content="Persian and English study notes on statistics, nonparametric tests, multivariate analysis, machine learning and simulation by Amir Ali Satvati.">
+  <title>کتابخانه جزوه‌ها و مقاله‌های درسی | امیرعلی سطوتی</title>
+  <meta name="description" content="کتابخانه جزوه‌ها و مقاله‌های درسی آمار، آزمون‌های ناپارامتری، آمار چندمتغیره، یادگیری ماشین، شبیه‌سازی و ریاضیات.">
   <link rel="canonical" href="https://amiralisatvati.github.io/resources.html">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
@@ -43,13 +43,13 @@
 </head>
 <body>
   <div id="bar"></div><div id="glow"></div><div id="toast" role="status" aria-live="polite"></div>
-  <div id="cattools" aria-label="Cat controls">
-    <button class="btn" id="fishb" type="button" title="Feed the cat" aria-label="Feed the cat">🐟</button>
-    <button class="btn" id="skinb" type="button" title="Change cat colour" aria-label="Change cat colour">🎨</button>
-    <button class="btn" id="sndb" type="button" title="Toggle cat sound" aria-label="Toggle cat sound">🔊</button>
+  <div id="cattools" aria-label="کنترل‌های گربه" data-i18n-aria="cat_controls_aria">
+    <button class="btn" id="fishb" type="button" title="غذا دادن به گربه" aria-label="غذا دادن به گربه" data-i18n-title="cat_feed_title" data-i18n-aria="cat_feed_aria">🐟</button>
+    <button class="btn" id="skinb" type="button" title="تغییر رنگ گربه" aria-label="تغییر رنگ گربه" data-i18n-title="cat_skin_title" data-i18n-aria="cat_skin_aria">🎨</button>
+    <button class="btn" id="sndb" type="button" title="فعال یا غیرفعال کردن صدای گربه" aria-label="فعال یا غیرفعال کردن صدای گربه" data-i18n-title="cat_sound_title" data-i18n-aria="cat_sound_aria">🔊</button>
   </div>
-  <button class="btn" id="theme" type="button" title="Dark / light theme" aria-label="Toggle colour theme">🌙</button>
-  <nav aria-label="Main navigation">
+  <button class="btn" id="theme" type="button" title="حالت روشن یا تاریک" aria-label="تغییر پوسته رنگی" data-i18n-title="theme_title" data-i18n-aria="theme_aria">🌙</button>
+  <nav aria-label="ناوبری اصلی" data-i18n-aria="navigation_aria">
     <div class="wrap">
       <a href="/" class="logo">Amir Ali<i>.</i></a>
       <ul>
@@ -67,8 +67,8 @@
     </div>
   </nav>
   <div id="mmenu">
-    <a href="/#about">About</a><a href="/#skills">Skills</a><a href="/projects.html">Projects</a>
-    <a href="/certificates.html">Certificates</a><a href="/resources.html">Resources</a><a href="/#contact">Contact</a>
+    <a href="/#about" data-i18n="n_about">درباره من</a><a href="/#skills" data-i18n="n_skills">مهارت‌ها</a><a href="/projects.html" data-i18n="n_projects">پروژه‌ها</a>
+    <a href="/certificates.html" data-i18n="n_certs">گواهی‌ها</a><a href="/resources.html" data-i18n="n_res">منابع آموزشی</a><a href="/#articles" data-i18n="nav_articles">جزوه‌ها</a><a href="/#contact" data-i18n="ct_t">تماس</a>
   </div>
 
   <main>
@@ -90,12 +90,13 @@
         <p class="lead" data-i18n="resources_filter_intro">Search by topic or filter the library by subject. Each card opens the full note.</p>
         <label class="sr-only" for="resource-search" data-i18n="resources_search_label">Search study notes</label>
         <input id="resource-search" class="page-search" type="search" autocomplete="off" placeholder="Search: SVM, correlation, Friedman…" data-i18n-placeholder="resources_search_placeholder">
-        <div class="filter-row" id="resource-filters" aria-label="Filter learning resources">
+        <div class="filter-row" id="resource-filters" aria-label="فیلتر جزوه‌ها" data-i18n-aria="filter_resources_aria">
           <button type="button" data-filter="all" aria-pressed="true" data-i18n="filter_all">All</button>
           <button type="button" data-filter="ml" aria-pressed="false" data-i18n="resources_ml">Machine learning</button>
           <button type="button" data-filter="multivar" aria-pressed="false" data-i18n="resources_multivar">Multivariate statistics</button>
           <button type="button" data-filter="nonparam" aria-pressed="false" data-i18n="resources_nonparam">Nonparametric statistics</button>
-          <button type="button" data-filter="simulation" aria-pressed="false" data-i18n="resources_simulation">Simulation</button>
+          <button type="button" data-filter="simulation" aria-pressed="false" data-i18n="resources_simulation">شبیه‌سازی</button>
+          <button type="button" data-filter="math" aria-pressed="false" data-i18n="resources_math">ریاضی و توپولوژی</button>
         </div>
         <p id="resource-count" class="meta" role="status" aria-live="polite"></p>
         <div id="resources-grid" class="page-grid" aria-live="polite"></div>

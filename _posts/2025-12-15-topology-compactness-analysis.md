@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "جزوه توپولوژی: فشردگی و تحلیل فضاهای متریک"
+permalink: /posts/topology-compactness-analysis/
 date: 2025-12-15
 categories: [Mathematics, Topology]
 tags: [topology, compactness, metric-spaces]
