@@ -7,6 +7,10 @@ const failures = [];
 const pass = message => console.log("✓ " + message);
 const fail = message => failures.push(message);
 const exists = file => fs.existsSync(file);
+const jekyllRoutes = {
+  "/posts/correlation-tests/": "posts/correlation-tests.html",
+  "/posts/topology-compactness-analysis/": "_posts/2025-12-15-topology-compactness-analysis.md"
+};
 
 const requiredPages = [
   "index.html",
@@ -74,8 +78,9 @@ for (const page of requiredPages) {
     if (!["https:", "http:"].includes(url.protocol) || url.hostname !== "portfolio.local") continue;
     let pathname = decodeURIComponent(url.pathname);
     if (pathname === "/") pathname = "/index.html";
-    if (pathname.endsWith("/")) pathname += "index.html";
-    const target = path.join(root, pathname.replace(/^\//, ""));
+    const sourcePath = jekyllRoutes[pathname] ||
+      (pathname.endsWith("/") ? pathname + "index.html" : pathname).replace(/^\//, "");
+    const target = path.join(root, sourcePath);
     if (!exists(target)) fail("Broken local reference in " + page + ": " + raw);
     if (url.hash) {
       const targetIds = pageIds.get(pathname) ||
@@ -114,11 +119,7 @@ for (const file of ["manifest.json", "site.webmanifest"]) {
 }
 
 const resourceScript = fs.readFileSync(path.join(root, "assets/js/resources.js"), "utf8");
-const jekyllRoutes = {
-  "/posts/correlation-tests/": "posts/correlation-tests.html",
-  "/posts/topology-compactness-analysis/": "_posts/2025-12-15-topology-compactness-analysis.md"
-};
-for (const match of resourceScript.matchAll(/url:\s*["'](\/[^"']+)["']/g)) {
+for (const match of resourceScript.matchAll(/["']?url["']?\s*:\s*["'](\/[^"']+)["']/g)) {
   const route = match[1];
   const source = jekyllRoutes[route] || route.replace(/^\//, "");
   const target = path.join(root, source);
@@ -148,10 +149,7 @@ const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 for (const match of sitemap.matchAll(/<loc>(https:\/\/amiralisatvati\.github\.io[^<]+)<\/loc>/g)) {
   const url = new URL(match[1]);
   let pathname = decodeURIComponent(url.pathname);
-  const routeSource = {
-    "/posts/correlation-tests/": "_posts/../posts/correlation-tests.html",
-    "/posts/topology-compactness-analysis/": "_posts/2025-12-15-topology-compactness-analysis.md"
-  }[pathname];
+  const routeSource = jekyllRoutes[pathname];
   if (routeSource) {
     if (!exists(path.join(root, routeSource))) fail("Sitemap route has no source file: " + match[1]);
     continue;
