@@ -158,6 +158,29 @@ for (const filename of articleFiles) {
       !/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(articleHtml)) {
     fail("Article page is missing its main heading: " + filename);
   }
+  const articleIds = new Set([...articleHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
+  for (const match of articleHtml.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
+    const raw = match[1].trim();
+    if (!raw || raw.startsWith("#")) continue;
+    let url;
+    try {
+      url = new URL(raw, "https://portfolio.local/posts/" + filename);
+    } catch {
+      fail("Invalid article URL in " + filename + ": " + raw);
+      continue;
+    }
+    if (url.hostname !== "portfolio.local") continue;
+    const route = decodeURIComponent(url.pathname);
+    const sourcePath = jekyllRoutes[route] ||
+      (route === "/" ? "index.html" : route.endsWith("/") ? route + "index.html" : route).replace(/^\//, "");
+    if (!exists(path.join(root, sourcePath))) {
+      fail("Broken local article reference in " + filename + ": " + raw);
+    }
+    if (url.hash) {
+      const anchor = decodeURIComponent(url.hash.slice(1));
+      if (!articleIds.has(anchor)) fail("Missing in-article anchor " + raw + " in " + filename);
+    }
+  }
 }
 pass("Article content placeholder scan");
 
