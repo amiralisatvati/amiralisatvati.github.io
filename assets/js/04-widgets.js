@@ -252,59 +252,26 @@
       const card = document.createElement("div"); card.className = "card";
       const message = document.createElement("p"); message.textContent = "GitHub is unavailable right now. ";
       const link = document.createElement("a"); link.href = "https://github.com/amiralisatvati";
-      link.textContent = "Open GitHub profile"; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = fa ? "مشاهده نمایه GitHub" : "Open GitHub profile"; link.target = "_blank"; link.rel = "noopener noreferrer";
       message.appendChild(link); card.appendChild(message); repoGrid.appendChild(card);
-    });
-  }
-
-  // Terminal output is text-only; typed commands cannot inject markup.
-  const output = $("#tout"), terminalForm = $("#tf"), terminalInput = $("#ti");
-  if (output && terminalForm && terminalInput) {
-    const commands = {
-      help: "Commands: whoami, skills, projects, education, contact, github, donate, theme, cat, clear",
-      whoami: "Amir Ali Satvati — Statistics student & data analyst.",
-      skills: "R, Python, Power BI, Excel, regression, simulation, data mining, survival analysis.",
-      projects: "RView, statistical analysis, simulation, Power BI dashboards, machine-learning notebooks.",
-      education: "B.Sc. Statistics, Ferdowsi University of Mashhad.",
-      contact: "amirali.satvati@gmail.com | linkedin.com/in/amirali-satvati",
-      cat: "/\\_/\\\n( o.o )  meow!\n > ^ <"
-    };
-    terminalForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const command = terminalInput.value.trim().toLowerCase().slice(0, 80);
-      terminalInput.value = "";
-      if (!command) return;
-      if (command === "clear") { output.replaceChildren(); return; }
-      const line = document.createElement("div");
-      line.className = "c"; line.textContent = "$ " + command;
-      const result = document.createElement("div");
-      if (command === "theme") {
-        const themeButton = $("#theme"); if (themeButton) themeButton.click();
-        result.textContent = "Theme toggled.";
-      } else if (command === "github" || command === "donate") {
-        const url = command === "github" ? "https://github.com/amiralisatvati" : "https://www.coffeebede.com/amiralisatvati";
-        result.textContent = "Opening " + url;
-        window.open(url, "_blank", "noopener,noreferrer");
-      } else result.textContent = commands[command] || "command not found: " + command;
-      output.append(line, result);
-      output.scrollTop = output.scrollHeight;
     });
   }
 
   // Command palette
   const palette = $("#pal"), input = $("#pin"), list = $("#plist");
   if (palette && input && list) {
+    const fa = document.getElementById("root")?.lang === "fa";
     const actions = [
-      ["Go to Projects", () => location.hash = "#projects"],
-      ["Go to Live GitHub", () => location.hash = "#live"],
-      ["Go to Terminal", () => location.hash = "#terminal"],
-      ["Open Certificates", () => location.href = "/certificates.html"],
+      [fa ? "رفتن به پروژه‌ها" : "Go to Projects", () => location.hash = "#projects"],
+      [fa ? "رفتن به مخازن GitHub" : "Go to Live GitHub", () => location.hash = "#live"],
+      [fa ? "رفتن به جزوه‌ها" : "Go to Articles", () => location.hash = "#articles"],
+      [fa ? "مشاهده گواهی‌ها" : "Open Certificates", () => location.href = "/certificates.html"],
       ["Open GitHub profile", () => window.open("https://github.com/amiralisatvati", "_blank", "noopener,noreferrer")],
-      ["Open LinkedIn", () => window.open("https://linkedin.com/in/amirali-satvati", "_blank", "noopener,noreferrer")],
-      ["Buy me a coffee", () => window.open("https://www.coffeebede.com/amiralisatvati", "_blank", "noopener,noreferrer")],
-      ["Copy email", () => navigator.clipboard?.writeText("amirali.satvati@gmail.com").then(() => toast("Email copied")).catch(() => toast("Copy is unavailable"))],
-      ["Toggle theme", () => $("#theme")?.click()],
-      ["Switch language", () => $("#lang")?.click()]
+      [fa ? "مشاهده LinkedIn" : "Open LinkedIn", () => window.open("https://linkedin.com/in/amirali-satvati", "_blank", "noopener,noreferrer")],
+      [fa ? "حمایت از من" : "Buy me a coffee", () => window.open("https://www.coffeebede.com/amiralisatvati", "_blank", "noopener,noreferrer")],
+      [fa ? "کپی ایمیل" : "Copy email", () => navigator.clipboard?.writeText("amirali.satvati@gmail.com").then(() => toast(fa ? "ایمیل کپی شد" : "Email copied")).catch(() => toast(fa ? "امکان کپی وجود ندارد" : "Copy is unavailable"))],
+      [fa ? "تغییر پوسته" : "Toggle theme", () => $("#theme")?.click()],
+      [fa ? "تغییر زبان" : "Switch language", () => $("#lang")?.click()]
     ];
     let filtered = actions, selected = 0;
     const render = () => {
@@ -348,7 +315,7 @@
     if (actionContainer && !actionContainer.querySelector("[data-palette-trigger]")) {
       const button = document.createElement("button");
       button.className = "btn"; button.type = "button"; button.dataset.paletteTrigger = "true";
-      button.textContent = "Ctrl K"; button.setAttribute("aria-label", "Open command palette");
+      button.textContent = fa ? "فرمان‌ها" : "Ctrl K"; button.setAttribute("aria-label", fa ? "باز کردن فهرست فرمان‌ها" : "Open command palette");
       button.addEventListener("click", openPalette); actionContainer.prepend(button);
     }
   }
