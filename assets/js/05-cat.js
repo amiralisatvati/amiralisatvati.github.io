@@ -1,7 +1,9 @@
 (function(){
 const $=s=>document.querySelector(s);
 const SK=[{n:'orange',a:'#e4572e',b:'#c8431d',c:'#f2a65a'},{n:'black',a:'#2b2b33',b:'#18181d',c:'#6a6a78'},{n:'gray',a:'#8d96a3',b:'#6c7380',c:'#c9ced6'},{n:'white',a:'#f6f1ea',b:'#d9d0c3',c:'#ffffff'},{n:'cream',a:'#e6c9a0',b:'#a67c52',c:'#f6e7d0'}];
-let skin=+localStorage.catSkin||0,sound=localStorage.catSnd!=='off';
+const storage={get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,value)}catch{}}};
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let skin=Number(storage.get('catSkin'))||0,sound=storage.get('catSnd')!=='off';
 const LINES={"en": {"idle": ["I run on R and caffeine ☕", "p-value < 0.05? Treat!", "Mean, median, mode… and fish", "404: Fish not found", "Amir's code compiles. Mostly.", "Normally distributed naps", "Hire Amir. I'll purr-sonally thank you", "I only do paws-itive correlations", "Regression to the meow-n", "Outliers get extra fish", "Statistically, I'm always right", "Meow-te Carlo simulation, anyone?"], "eat": ["Om nom nom 🐟", "Significant snack found!", "Fish: 1, Hunger: 0", "Best dataset ever", "More fish = higher R² 📈", "Delicious. 5 stars ★★★★★"], "perch": ["hop!", "Nice view from this card 👀", "King of the DOM 👑", "Sitting on a statistically significant spot", "Don't mind me, just a cat in the HTML"], "wake": ["I wasn't sleeping, I was cross-validating", "*yawn* where's my fish?", "Back from the null hypothesis zone", "Five more minutes… (n = 5)"], "pet": ["purrrr~", "Right there. That's the sweet spot.", "Careful, I'm an outlier in affection", "Do it again, p = 0.01"], "jump": ["wheee!", "Parkour!", "Jump outlier!", "Nine lives, n = 1"], "full": ["Too much fish! Overfitting 🐟", "I can't eat any more!"], "skin": ["New coat, same cat", "Fresh fur, who dis?", "Colour changed (p < .05)"]}, "fa": {"idle": ["با R و کافئین کار می‌کنم ☕", "p-value کمتر از ۰٫۰۵؟ ماهی بده!", "میانگین، میانه، مد… و ماهی", "خطای ۴۰۴: ماهی پیدا نشد", "کد امیرعلی کامپایل می‌شه. تقریباً همیشه!", "چرت‌های نرمال‌توزیع‌شده", "امیرعلی رو استخدام کن، من شخصاً میو می‌گم", "فقط همبستگی مثبت قبول دارم", "رگرسیون به سمت میو‌ن 😹", "داده‌های پرت ماهی اضافه می‌گیرن", "از نظر آماری همیشه حق با منه", "شبیه‌سازی مونت‌میو‌کارلو می‌خوای؟"], "eat": ["نوش جان! 🐟", "لقمه معنادار پیدا شد!", "ماهی ۱، گرسنگی ۰", "بهترین دیتاست عمرم", "ماهی بیشتر = R² بالاتر 📈", "خوشمزه بود، ۵ ستاره ★★★★★"], "perch": ["می‌پرم!", "از این کارت منظره‌اش حرف نداره 👀", "پادشاه DOM 👑", "نشستم روی یه نقطه معنادار", "به من توجه نکن، فقط یه گربه تو HTMLم"], "wake": ["نخوابیده بودم، اعتبارسنجی متقابل می‌کردم", "*خمیازه* ماهی من کو؟", "از منطقه فرض صفر برگشتم", "پنج دقیقه دیگه… (n = 5)"], "pet": ["پررررر~", "همونجا! نقطه عالیه", "حواست باشه، من داده پرتِ محبتم", "دوباره بکن، p = 0.01"], "jump": ["ویییی!", "پارکور!", "پرش پرت!", "نه جون دارم، n = 1"], "full": ["ماهی زیاد شد! بیش‌برازش 🐟", "دیگه جا ندارم!"], "skin": ["کت جدید، همون گربه", "خز تازه، شما؟", "رنگ عوض شد (p < .05)"]}};
 const lang=()=>document.getElementById('root').lang==='fa'?'fa':'en';
 const G={mx:innerWidth/2,my:innerHeight-80,last:Date.now(),fish:[],laser:null,tx:200};
@@ -21,10 +23,13 @@ const nf=cx=>G.fish.reduce((b,f)=>Math.abs(f.x-cx)<Math.abs(b-cx)?f.x:b,G.fish[0
 function pickPlat(){const a=[...document.querySelectorAll('.card,.stat,.btn,.blob,h2,.chip')].filter(e=>{const r=e.getBoundingClientRect();return r.top>140&&r.top<innerHeight-120&&r.width>70&&!e.closest('.cat2')});return a.length?a[Math.floor(Math.random()*a.length)]:null}
 class Cat{
 constructor(scale,leader,x){this.s=scale;this.leader=leader;this.W=130*scale;this.H=96*scale;this.x=x;this.y=0;this.vy=0;this.dir=1;this.idle=0;this.perchEl=null;this.state='';this.hov=0;this.pf=.5;this.pt=0;this.free=false;
-this.el=document.createElement('div');this.el.className='cat2';this.el.innerHTML=svg()+'<div class="bub"></div>';document.body.appendChild(this.el);
+this.el=document.createElement('div');this.el.className='cat2';this.el.innerHTML=svg()+'<div class="bub"></div>';
+this.el.setAttribute('role','button');this.el.setAttribute('tabindex','0');this.el.setAttribute('aria-label','Interactive portfolio cat');document.body.appendChild(this.el);
 this.flip=this.el.querySelector('.flip');this.pup=this.el.querySelector('.pup');this.bub=this.el.querySelector('.bub');this.skin(skin);
 this.el.querySelector('svg').style.cssText=`width:${this.W}px;height:${this.H}px`;
-this.el.addEventListener('click',e=>{e.stopPropagation();this.jump(16);this.say();meow();heart(this.x+this.W/2,innerHeight-this.y-this.H);});
+const pet= e => {e.stopPropagation();this.jump(16);this.say();meow();heart(this.x+this.W/2,innerHeight-this.y-this.H)};
+this.el.addEventListener('click',pet);
+this.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet(e)}});
 this.el.addEventListener('mouseenter',()=>{this.hov=Date.now()});this.el.addEventListener('mouseleave',()=>{this.hov=0});
 setInterval(()=>{this.blink()},3200+Math.random()*2000)}
 skin(i){const k=SK[i%SK.length];this.el.style.setProperty('--c1',k.a);this.el.style.setProperty('--c2',k.b);this.el.style.setProperty('--c3',k.c)}
@@ -61,23 +66,29 @@ this.pup.style.transform=`translate(${ex/m*1.5*this.dir}px,${ey/m*1.2}px)`}
 }
 const main=new Cat(1,null,60);
 setTimeout(()=>main.say(lang()==='fa'?'سلام! من گربه‌ام':'Hi! I’m the site cat'),1500);
-function loop(){main.step();requestAnimationFrame(loop)}loop();
+let animationFrame=0;
+function loop(){if(document.hidden||reduceMotion){animationFrame=0;return}main.step();animationFrame=requestAnimationFrame(loop)}
+function startLoop(){if(!reduceMotion&&!document.hidden&&!animationFrame)animationFrame=requestAnimationFrame(loop)}
+function stopLoop(){if(animationFrame){cancelAnimationFrame(animationFrame);animationFrame=0}}
+startLoop();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else startLoop()});
+if(reduceMotion)main.el.style.transform='translate(60px,0px)';
 addEventListener('mousemove',e=>{G.mx=e.clientX;G.my=e.clientY;G.tx=e.clientX-main.W/2;G.last=Date.now();
  if(main.perchEl&&!main.free){const r=main.perchEl.getBoundingClientRect();if(e.clientX<r.left-90||e.clientX>r.right+90||e.clientY<r.top-140||e.clientY>r.bottom+90){main.perchEl=null}}
  if(main.state==='sit'||main.state==='groom'||main.state==='sleep')main.set('')});
 addEventListener('touchstart',e=>{const t=e.touches[0];G.mx=t.clientX;G.my=t.clientY;G.tx=t.clientX-main.W/2;G.last=Date.now()},{passive:true});
-setInterval(()=>{if(Date.now()-G.last>350&&!main.perchEl&&!G.fish.length){const el=document.elementFromPoint(G.mx,G.my);if(!el||el.closest('.cat2'))return;const c=el.closest('.card,.stat,.btn,.blob,h2,.chip');if(c){const r=c.getBoundingClientRect();if(r.top>130&&r.top<innerHeight-120&&Math.abs(r.width)<900){main.perchEl=c;main.free=false;main.set('');main.say(null,'perch')}}}},350);
-setInterval(()=>{if(Math.random()<.5&&!main.state.match(/sleep/))main.say()},14000);
+setInterval(()=>{if(document.hidden||Date.now()-G.last<=350||main.perchEl||G.fish.length)return;{const el=document.elementFromPoint(G.mx,G.my);if(!el||el.closest('.cat2'))return;const c=el.closest('.card,.stat,.btn,.blob,h2,.chip');if(c){const r=c.getBoundingClientRect();if(r.top>130&&r.top<innerHeight-120&&Math.abs(r.width)<900){main.perchEl=c;main.free=false;main.set('');main.say(null,'perch')}}}},350);
+setInterval(()=>{if(!document.hidden&&!main.state.match(/sleep/)&&Math.random()<.5)main.say()},14000);
 document.addEventListener('click',e=>{if(e.target.closest('a,button,input,.cat2,#pal,.card,.chip'))return;if(G.fish.length)return;
  const d=document.createElement('div');d.className='laser';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);G.laser={x:e.clientX,el:d};main.perchEl=null;main.idle=0;main.set('');
  setTimeout(()=>{d.remove();if(G.laser&&G.laser.el===d)G.laser=null},2600)});
 function feed(px){if(G.fish.length>=5){main.say(null,'full');return}let x=Math.max(40,Math.min(innerWidth-40,px));for(let t=0;t<8&&G.fish.some(f=>Math.abs(f.x-x)<70);t++)x=Math.max(40,Math.min(innerWidth-40,x+(Math.random()<.5?-1:1)*(70+Math.random()*120)));const d=document.createElement('div');d.className='fishd';d.textContent='🐟';d.style.left=(x-13)+'px';document.body.appendChild(d);G.fish.push({x,el:d});main.perchEl=null;main.idle=0;main.set('')}
 $('#fishb').onclick=e=>{e.stopPropagation();feed(innerWidth*(.08+Math.random()*.84))};
 addEventListener('keydown',e=>{if((e.code==='KeyF'||e.key.toLowerCase()==='f')&&!/input|textarea/i.test(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey)feed(G.mx)});
-$('#skinb').onclick=e=>{e.stopPropagation();skin=(skin+1)%SK.length;localStorage.catSkin=skin;main.skin(skin);main.say(null,'skin');meow()};
+$('#skinb').onclick=e=>{e.stopPropagation();skin=(skin+1)%SK.length;storage.set('catSkin',String(skin));main.skin(skin);main.say(null,'skin');meow()};
 const sb=$('#sndb');const us=()=>sb.innerHTML=sound?'&#128266;':'&#128263;';us();
-sb.onclick=e=>{e.stopPropagation();sound=!sound;localStorage.catSnd=sound?'on':'off';us();if(sound)meow()};
+sb.onclick=e=>{e.stopPropagation();sound=!sound;storage.set('catSnd',sound?'on':'off');us();if(sound)meow()};
 const TT={en:{fishb:'Feed the cat (F)',skinb:'Change cat colour',sndb:'Cat sound',theme:'Dark / Light',top:'Back to top'},fa:{fishb:'غذا دادن به گربه (کلید F یا ب)',skinb:'تغییر رنگ گربه',sndb:'صدای گربه',theme:'حالت شب / روز',top:'بالای صفحه'}};
 function tr(){const L=lang();for(const k in TT[L]){const e=document.getElementById(k);if(e)e.title=TT[L][k]}}
-tr();new MutationObserver(()=>{tr();main.say(lang()==='fa'?'میو! فارسی شد':'meow! English now')}).observe(document.getElementById('root'),{attributes:true,attributeFilter:['lang']});
+tr();const langRoot=document.getElementById('root');if(langRoot)new MutationObserver(()=>{tr();main.say(lang()==='fa'?'میو! فارسی شد':'meow! English now')}).observe(langRoot,{attributes:true,attributeFilter:['lang']});
 })();
