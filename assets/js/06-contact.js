@@ -1,0 +1,1 @@
+(function(){const cp=document.getElementById("cpmail");if(cp)cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("amirali.satvati@gmail.com");cp.querySelector("b").textContent="Copied!"}})();
