@@ -45,7 +45,7 @@
       "Canva Animation Workshop"
     ]
   };
-  const languageRoot = $("#root");
+  const marqueeLanguageRoot = $("#root");
   const renderMarquee = (selector, values) => {
     const track = $(selector);
     if (!track) return;
@@ -58,12 +58,12 @@
   };
   const renderMarquees = () => {
     renderMarquee("#mq", skills);
-    renderMarquee("#mqcerts", certificateNames[languageRoot?.lang === "fa" ? "fa" : "en"]);
+    renderMarquee("#mqcerts", certificateNames[marqueeLanguageRoot?.lang === "fa" ? "fa" : "en"]);
   };
   renderMarquees();
-  if (languageRoot) {
+  if (marqueeLanguageRoot) {
     new MutationObserver(renderMarquees)
-      .observe(languageRoot, { attributes:true, attributeFilter:["lang"] });
+      .observe(marqueeLanguageRoot, { attributes:true, attributeFilter:["lang"] });
   }
 
   const ring = $("#ring");
