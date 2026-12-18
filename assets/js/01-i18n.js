@@ -33,7 +33,7 @@ const root=document.getElementById('root');
 const btn=document.getElementById('lang');
 const base={};
 const placeholders={};
-document.querySelectorAll('[data-i18n]').forEach(el=>{base[el.dataset.i18n]=el.textContent});
+document.querySelectorAll('[data-i18n]').forEach(el=>{base[el.dataset.i18n]=el.innerHTML});
 document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{placeholders[el.dataset.i18nPlaceholder]=el.getAttribute('placeholder')||''});
 let fa=!!root&&root.lang==='fa';
 function applyLanguage(){
@@ -43,7 +43,7 @@ function applyLanguage(){
   if(btn){btn.textContent=fa?'EN':'FA';btn.setAttribute('aria-label',fa?'Switch to English':'تغییر زبان به فارسی')}
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key=el.dataset.i18n;
-    el.textContent=fa&&T.fa[key]?T.fa[key]:(base[key]??el.textContent);
+    if(fa&&T.fa[key])el.textContent=T.fa[key];else if(!fa&&base[key]!==undefined)el.innerHTML=base[key];
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
     const key=el.dataset.i18nPlaceholder;
