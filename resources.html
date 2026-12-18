@@ -43,13 +43,13 @@
 </head>
 <body>
   <div id="bar"></div><div id="glow"></div><div id="toast" role="status" aria-live="polite"></div>
-  <div id="cattools" aria-label="Cat controls">
-    <button class="btn" id="fishb" type="button" title="Feed the cat" aria-label="Feed the cat">🐟</button>
-    <button class="btn" id="skinb" type="button" title="Change cat colour" aria-label="Change cat colour">🎨</button>
-    <button class="btn" id="sndb" type="button" title="Toggle cat sound" aria-label="Toggle cat sound">🔊</button>
+  <div id="cattools" aria-label="کنترل‌های گربه" data-i18n-aria="cat_controls_aria">
+    <button class="btn" id="fishb" type="button" title="غذا دادن به گربه" aria-label="غذا دادن به گربه" data-i18n-title="cat_feed_title" data-i18n-aria="cat_feed_aria">🐟</button>
+    <button class="btn" id="skinb" type="button" title="تغییر رنگ گربه" aria-label="تغییر رنگ گربه" data-i18n-title="cat_skin_title" data-i18n-aria="cat_skin_aria">🎨</button>
+    <button class="btn" id="sndb" type="button" title="فعال یا غیرفعال کردن صدای گربه" aria-label="فعال یا غیرفعال کردن صدای گربه" data-i18n-title="cat_sound_title" data-i18n-aria="cat_sound_aria">🔊</button>
   </div>
-  <button class="btn" id="theme" type="button" title="Dark / light theme" aria-label="Toggle colour theme">🌙</button>
-  <nav aria-label="Main navigation">
+  <button class="btn" id="theme" type="button" title="حالت روشن یا تاریک" aria-label="تغییر پوسته رنگی" data-i18n-title="theme_title" data-i18n-aria="theme_aria">🌙</button>
+  <nav aria-label="ناوبری اصلی" data-i18n-aria="navigation_aria">
     <div class="wrap">
       <a href="/" class="logo">Amir Ali<i>.</i></a>
       <ul>
@@ -90,7 +90,7 @@
         <p class="lead" data-i18n="resources_filter_intro">Search by topic or filter the library by subject. Each card opens the full note.</p>
         <label class="sr-only" for="resource-search" data-i18n="resources_search_label">Search study notes</label>
         <input id="resource-search" class="page-search" type="search" autocomplete="off" placeholder="Search: SVM, correlation, Friedman…" data-i18n-placeholder="resources_search_placeholder">
-        <div class="filter-row" id="resource-filters" aria-label="Filter learning resources">
+        <div class="filter-row" id="resource-filters" aria-label="فیلتر جزوه‌ها" data-i18n-aria="filter_resources_aria">
           <button type="button" data-filter="all" aria-pressed="true" data-i18n="filter_all">All</button>
           <button type="button" data-filter="ml" aria-pressed="false" data-i18n="resources_ml">Machine learning</button>
           <button type="button" data-filter="multivar" aria-pressed="false" data-i18n="resources_multivar">Multivariate statistics</button>
