@@ -1,0 +1,26 @@
+name: Publish Noqte Maks
+on:
+  push:
+    paths:
+      - ".publish/noqte-maks-release.zip"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract website
+        run: |
+          unzip -o .publish/noqte-maks-release.zip -d .
+          rm -f .publish/noqte-maks-release.zip
+          rmdir .publish 2>/dev/null || true
+      - name: Commit website files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add noqte-maks/
+          git commit -m "Publish Noqte Maks website"
+          git push
