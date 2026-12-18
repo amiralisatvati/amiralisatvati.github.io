@@ -67,11 +67,11 @@
       timer = setTimeout(tick, deleting ? 38 : 75);
     };
     tick();
-    root.addEventListener("languagechange", () => {
+    new MutationObserver(() => {
       clearTimeout(timer);
       charIndex = 0;
       deleting = false;
       tick();
-    });
+    }).observe(root, { attributes:true, attributeFilter:["lang"] });
   }
 })();
