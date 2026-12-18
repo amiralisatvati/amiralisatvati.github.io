@@ -177,10 +177,10 @@
           "url": "/posts/correlation-tests/"
       },
       {
-          "title": "Multivariate Statistics and Correlation",
-          "fa": "آمار چندمتغیره و همبستگی",
-          "desc": "Connections between correlation, multivariate structure and statistical interpretation.",
-          "faDesc": "ارتباط همبستگی با ساختار چندمتغیره و تفسیر آماری.",
+          "title": "Multivariate Correlation — Full Note Link",
+          "fa": "پیوند نسخه کامل جزوه همبستگی چندمتغیره",
+          "desc": "This legacy page redirects to the complete multivariate correlation note.",
+          "faDesc": "این نشانی قدیمی به نسخه کامل و اصلی جزوه همبستگی چندمتغیره هدایت می‌شود.",
           "tags": [
               "Multivariate",
               "Correlation"
