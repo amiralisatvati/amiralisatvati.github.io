@@ -1,212 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr" id="root">
 <head>
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amir Ali Satvati | Statistics & Data Analysis</title>
-<meta name="description" content="Amir Ali Satvati is a Statistics B.Sc. student at Ferdowsi University of Mashhad, focused on statistical analysis, R, Python, Power BI and data visualization.">
-<link rel="canonical" href="https://amiralisatvati.github.io/">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Amir Ali Satvati | Statistics & Data Analysis">
-<meta property="og:description" content="Statistics student and data analyst working with R, Python, Power BI and applied statistical methods.">
-<meta property="og:url" content="https://amiralisatvati.github.io/">
-<meta property="og:image" content="https://amiralisatvati.github.io/assets/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Amir Ali Satvati | Statistics & Data Analysis">
-<meta name="twitter:description" content="Statistics student and data analyst working with R, Python and Power BI.">
-<meta name="twitter:image" content="https://amiralisatvati.github.io/assets/og-image.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Amir Ali Satvati","url":"https://amiralisatvati.github.io/","email":"mailto:amirali.satvati@gmail.com","sameAs":["https://github.com/amiralisatvati","https://linkedin.com/in/amirali-satvati"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Ferdowsi University of Mashhad"},"knowsAbout":["Statistics","R programming","Python","Power BI","Data analysis","Data visualization"]}
-</script>
-<link rel="icon" href="/assets/icon-192x192.png">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#faf7f2">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/01-base.css">
-<link rel="stylesheet" href="assets/css/02-motion.css">
-<link rel="stylesheet" href="assets/css/03-widgets.css">
-<link rel="stylesheet" href="assets/css/04-cat.css">
-<link rel="stylesheet" href="assets/css/05-theme.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amir Ali Satvati | Statistics &amp; Data Analysis</title>
+  <meta name="description" content="Amir Ali Satvati is a Statistics student at Ferdowsi University of Mashhad, interested in statistical analysis, R, Python and Power BI.">
+  <link rel="canonical" href="https://amiralisatvati.github.io/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#faf8f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amir Ali Satvati | Statistics &amp; Data Analysis">
+  <meta property="og:description" content="Statistics student working with data analysis, R, Python and Power BI.">
+  <meta property="og:url" content="https://amiralisatvati.github.io/">
+  <meta property="og:image" content="https://amiralisatvati.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Amir Ali Satvati | Statistics &amp; Data Analysis">
+  <meta name="twitter:description" content="Statistics student working with data analysis, R, Python and Power BI.">
+  <meta name="twitter:image" content="https://amiralisatvati.github.io/assets/og-image.jpg">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Amir Ali Satvati","url":"https://amiralisatvati.github.io/","email":"mailto:amirali.satvati@gmail.com","sameAs":["https://github.com/amiralisatvati","https://linkedin.com/in/amirali-satvati"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Ferdowsi University of Mashhad"},"knowsAbout":["Statistics","R programming","Python","Power BI","Data analysis","Data visualization"]}
+  </script>
+  <link rel="icon" href="/assets/icon-192x192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/01-base.css">
+  <link rel="stylesheet" href="assets/css/09-minimal.css">
 </head>
 <body>
+  <nav aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo">Amir Ali<span>.</span></a>
+      <ul class="desktop-nav">
+        <li><a href="#about" data-i18n="n_about">About</a></li>
+        <li><a href="#skills" data-i18n="n_skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="n_projects">Projects</a></li>
+        <li><a href="#education" data-i18n="n_edu">Education</a></li>
+        <li><a href="#contact" data-i18n="ct_t">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="utility-btn" id="theme" type="button" aria-label="Switch to dark theme" aria-pressed="false">☾</button>
+        <button class="utility-btn lang-btn" id="lang" type="button" aria-label="Switch language">FA</button>
+        <button class="utility-btn menu-btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">☰</button>
+      </div>
+    </div>
+  </nav>
 
-<div id="pre"><b>&lt;/&gt;</b><i id="prebar"></i><small id="pret">0%</small></div>
-<canvas id="net" aria-hidden="true"></canvas><div id="ring" aria-hidden="true"></div><div id="toast" role="status" aria-live="polite"></div>
-<div class="swatches" title="Accent color" aria-label="Choose accent colour"><button style="background:#e4572e" data-c="#e4572e"></button><button style="background:#1f6f78" data-c="#1f6f78"></button><button style="background:#7c4dff" data-c="#7c4dff"></button><button style="background:#d81b60" data-c="#d81b60"></button></div>
-<button class="btn" id="top" title="Top" aria-label="Back to top">&uarr;</button>
-<div id="pal" role="dialog" aria-modal="true" aria-label="Command palette"><div class="box"><label class="sr-only" for="pin">Search commands</label><input id="pin" placeholder="Type a command…  (Ctrl/⌘ + K)" autocomplete="off"><ul id="plist"></ul></div></div>
-<div id="cattools"><button class="btn" id="fishb" type="button" title="Feed the cat (F)" aria-label="Feed the cat">&#128031;</button><button class="btn" id="skinb" type="button" title="Change cat colour" aria-label="Change cat colour">&#127912;</button><button class="btn" id="sndb" type="button" title="Sound" aria-label="Toggle cat sound">&#128266;</button></div><div id="bar"></div><div id="glow"></div>
-<div id="cat" title="Meow!"><div id="bubble">meow!</div>
-<svg viewBox="0 0 84 62"><g class="flip" id="flip"><g class="body">
-<path class="tail" d="M10 36 C-4 30 -2 12 8 14" fill="none" stroke="#e4572e" stroke-width="6" stroke-linecap="round"/>
-<rect class="leg l1" x="18" y="40" width="7" height="18" rx="3.5" fill="#c8431d"/>
-<rect class="leg l2" x="28" y="40" width="7" height="18" rx="3.5" fill="#e4572e"/>
-<rect class="leg l3" x="50" y="40" width="7" height="18" rx="3.5" fill="#c8431d"/>
-<rect class="leg l4" x="60" y="40" width="7" height="18" rx="3.5" fill="#e4572e"/>
-<ellipse cx="38" cy="36" rx="30" ry="15" fill="#e4572e"/>
-<path d="M26 24 q4 6 0 12 M38 22 q4 7 0 14 M50 24 q4 6 0 12" stroke="#c8431d" stroke-width="3" fill="none" stroke-linecap="round"/>
-<circle cx="68" cy="26" r="13" fill="#e4572e"/>
-<path d="M58 17 L58 5 L68 13Z M72 13 L80 5 L80 18Z" fill="#e4572e"/>
-<path d="M60 14 L60 9 L65 13Z M75 13 L78 9 L78 16Z" fill="#f2a65a"/>
-<g class="eyeo"><circle cx="64" cy="25" r="2.4" fill="#1c1917"/><circle cx="74" cy="25" r="2.4" fill="#1c1917"/></g>
-<g class="eyec"><path d="M61.5 25 h5 M71.5 25 h5" stroke="#1c1917" stroke-width="2" stroke-linecap="round"/></g>
-<path d="M67 29 l2 2 l2 -2Z" fill="#1c1917"/>
-<path d="M59 30 h-8 M59 33 h-7 M79 30 h8 M79 33 h7" stroke="#1c1917" stroke-width=".8"/>
-</g></g>
-<text class="z" x="58" y="0">z</text><text class="z" x="68" y="-8" style="animation-delay:.6s">Z</text>
-</svg></div>
-<button class="btn" id="theme" title="Dark / Light" aria-label="Toggle colour theme">&#127769;</button>
+  <div id="mmenu" aria-label="Mobile navigation">
+    <a href="#about" data-i18n="n_about">About</a>
+    <a href="#skills" data-i18n="n_skills">Skills</a>
+    <a href="#projects" data-i18n="n_projects">Projects</a>
+    <a href="#education" data-i18n="n_edu">Education</a>
+    <a href="#contact" data-i18n="ct_t">Contact</a>
+    <a href="/certificates.html" data-i18n="n_certs">Certificates</a>
+    <a href="/resources.html" data-i18n="n_res">Resources</a>
+  </div>
 
+  <main>
+    <header class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="h_tag">Statistics · Data Analysis</p>
+        <h1><span data-i18n="h_hi">Hi, I'm</span><br><em data-i18n="h_name">Amir Ali Satvati</em></h1>
+        <p class="hero-intro" data-i18n="h_desc">Final-year B.Sc. Statistics student at Ferdowsi University of Mashhad. I work with R, Python and Power BI to explore data and communicate useful findings.</p>
+        <div class="hero-actions">
+          <a class="btn primary-btn" href="#projects" data-i18n="h_btn1">View selected projects</a>
+          <a class="text-link" href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="availability" data-i18n="quiet_availability">Open to internships and entry-level opportunities</p>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="/assets/profile.jpg" alt="Portrait of Amir Ali Satvati" fetchpriority="high" decoding="async">
+      </div>
+    </header>
 
-<nav aria-label="Main navigation"><div class="wrap">
-<a href="#" class="logo">Amir Ali<i>.</i></a>
-<ul>
-<li><a href="#about" data-i18n="n_about">About</a></li>
-<li><a href="#skills" data-i18n="n_skills">Skills</a></li>
-<li><a href="#projects" data-i18n="n_projects">Projects</a></li>
-<li><a href="/certificates.html" data-i18n="n_certs">Certificates</a></li>
-<li><a href="/resources.html" data-i18n="n_res">Resources</a></li>
-<li><a href="#terminal">Terminal</a></li>
-<li><a href="#contact">Contact</a></li>
-<li><a href="#education" data-i18n="n_edu">Education</a></li>
-</ul>
-<div style="display:flex;gap:8px"><a class="btn" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener">&#9749;</a><button class="btn" id="lang" type="button" aria-label="Switch language">FA</button><button class="btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button></div>
-</div></nav>
-<div id="mmenu" aria-label="Mobile navigation"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a><a href="/certificates.html">Certificates</a><a href="/resources.html">Resources</a><a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener">☕ Coffeebede</a></div>
+    <section id="about" class="section">
+      <div class="wrap narrow">
+        <p class="section-kicker" data-i18n="quiet_about_kicker">A little about me</p>
+        <h2 data-i18n="n_about">About</h2>
+        <p class="section-intro" data-i18n="a_text">I have hands-on experience with academic and personal projects covering statistical analysis, data visualization, programming and applied data work.</p>
+        <div class="facts">
+          <div><span data-i18n="quiet_focus_label">Focus</span><strong data-i18n="quiet_focus_value">Statistics &amp; data analysis</strong></div>
+          <div><span data-i18n="quiet_tools_label">Tools</span><strong>R · Python · Power BI</strong></div>
+          <div><span data-i18n="quiet_university_label">University</span><strong>Ferdowsi University of Mashhad</strong></div>
+        </div>
+      </div>
+    </section>
 
-<div class="wrap hero">
-<div>
-<small data-i18n="h_tag">Statistics · Data Analysis · Data Science</small>
-<span id="type"></span>
-<h1><span data-i18n="h_hi">Hi, I'm</span> <em data-i18n="h_name">Amir Ali Satvati</em></h1>
-<p data-i18n="h_desc">Final-year B.Sc. Statistics student at Ferdowsi University of Mashhad. I analyze data with R, Python and Power BI, and I'm looking for internships or entry-level roles in data analysis and data science.</p>
-<div class="row">
-<a class="btn p" href="/projects.html" data-i18n="h_btn1">View Projects</a>
-<a class="btn" href="https://github.com/amiralisatvati" target="_blank" rel="noopener">GitHub</a>
-<a class="btn" href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener">LinkedIn</a>
-</div>
-<div class="mini"><div><b class="c2" data-t="12">0</b><span data-i18n="m1">Public repos</span></div><div><b class="c2" data-t="10">0</b><span data-i18n="m2">Certificates</span></div><div><b class="c2" data-t="6">0</b><span data-i18n="m3">Featured projects</span></div></div>
-<div class="status"><i></i><span data-i18n="m4">Open to internships and entry-level roles</span></div></div>
-<div class="blob"><img src="/assets/profile.jpg" alt="Portrait of Amir Ali Satvati" fetchpriority="high" decoding="async" onerror="var p=this.parentNode;this.remove();p.textContent='AS'"></div>
-</div>
+    <section id="skills" class="section section-muted">
+      <div class="wrap">
+        <p class="section-kicker" data-i18n="quiet_skills_kicker">What I work with</p>
+        <h2 data-i18n="n_skills">Skills</h2>
+        <div class="skills-grid">
+          <article class="skill-item">
+            <h3 data-i18n="quiet_skill1_title">Programming</h3>
+            <p>R · Python · SQL basics</p>
+          </article>
+          <article class="skill-item">
+            <h3 data-i18n="quiet_skill2_title">Statistics</h3>
+            <p data-i18n="quiet_skill2_text">Statistical analysis · Regression · Hypothesis testing · Simulation</p>
+          </article>
+          <article class="skill-item">
+            <h3 data-i18n="quiet_skill3_title">Data &amp; reporting</h3>
+            <p>Power BI · Excel · Data visualization</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="about"><div class="wrap">
-<h2 data-i18n="n_about">About</h2>
-<p style="color:var(--mut);max-width:780px" data-i18n="a_text">I have hands-on experience with academic and personal projects covering image processing, web scraping, social network analysis and machine learning. I completed the Commonwealth Bank data analyst virtual experience on Forage (Feb 2025). I also design with Adobe Photoshop and have taught student workshops.</p>
-<div class="hl"><div><small>Focus</small>Statistics &amp; data analysis</div><div><small>Stack</small>R · Python · Power BI</div><div><small>University</small>Ferdowsi, Mashhad</div><div><small>Looking for</small>Internship / entry-level</div></div>
-</div></section>
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="quiet_projects_kicker">Selected work</p>
+            <h2 data-i18n="ft_t">Featured projects</h2>
+          </div>
+          <a class="text-link all-projects" href="/projects.html" data-i18n="quiet_all_projects">All projects <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="projects-grid">
+          <a class="project-item" href="https://tahlilgary.com/powerbi-portfolio/project/hr-management-amirali-satvati" target="_blank" rel="noopener">
+            <span class="project-type">Power BI</span>
+            <h3>HR Analytics Dashboard</h3>
+            <p data-i18n="quiet_project_hr">An interactive dashboard for exploring human-resources indicators and workforce trends.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-item" href="https://github.com/amiralisatvati/RView" target="_blank" rel="noopener">
+            <span class="project-type">R package</span>
+            <h3>RView</h3>
+            <p data-i18n="quiet_project_rview">A package for creating structured, interactive HTML reports from R objects, with Persian and English support.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-item" href="https://github.com/amiralisatvati/quantile-regression-presentation-v2" target="_blank" rel="noopener">
+            <span class="project-type">Statistics · Web</span>
+            <h3>Quantile Regression</h3>
+            <p data-i18n="quiet_project_qr">An interactive teaching presentation explaining quantile regression through examples, charts and formulas.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
+    <section id="education" class="section section-muted">
+      <div class="wrap narrow education-row">
+        <div>
+          <p class="section-kicker" data-i18n="quiet_education_kicker">Academic background</p>
+          <h2 data-i18n="n_edu">Education</h2>
+          <h3 data-i18n="quiet_edu_title">B.Sc. in Statistics</h3>
+          <p data-i18n="quiet_edu_body">Ferdowsi University of Mashhad · Final year</p>
+        </div>
+        <div class="more-links">
+          <a href="/certificates.html" data-i18n="n_certs">Certificates</a>
+          <a href="/resources.html" data-i18n="n_res">Learning resources</a>
+        </div>
+      </div>
+    </section>
 
-<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+    <section id="contact" class="section">
+      <div class="wrap narrow contact-row">
+        <div>
+          <p class="section-kicker" data-i18n="quiet_contact_kicker">Get in touch</p>
+          <h2 data-i18n="ct_t">Contact</h2>
+          <p class="section-intro" data-i18n="quiet_contact_intro">For collaboration, data projects or entry-level opportunities, feel free to reach out.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:amirali.satvati@gmail.com">Email <span>↗</span></a>
+          <a href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/amiralisatvati" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<section id="skills"><div class="wrap">
-<h2 data-i18n="n_skills">Skills</h2>
-<div class="grid">
-<div class="card"><h3>Programming</h3><p>R (RStudio, RMarkdown, Shiny, magick, igraph, rvest), Python (Jupyter, scikit-learn)</p></div>
-<div class="card"><h3>Statistics &amp; ML</h3><p>Regression, inferential statistics, Monte Carlo simulation, data mining, experimental design, survival analysis, multivariate methods</p></div>
-<div class="card"><h3>Visualization</h3><p>Power BI (dashboards, KPIs), RMarkdown/HTML, Excel</p></div>
-<div class="card"><h3>Tools &amp; Design</h3><p>Git/GitHub, Jupyter Notebook, Adobe Photoshop, Canva</p></div>
-</div></div></section>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© Amir Ali Satvati</span>
+      <div>
+        <a href="/certificates.html" data-i18n="n_certs">Certificates</a>
+        <a href="/resources.html" data-i18n="n_res">Resources</a>
+        <a href="mailto:amirali.satvati@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
 
-<section id="projects"><div class="wrap">
-<h2 data-i18n="ft_t">Featured Projects</h2>
-<div class="bento">
-<a class="card f big" href="https://github.com/amiralisatvati/quantile-regression-presentation-v2" target="_blank" rel="noopener"><div class="fi">🎞️</div><h3>Quantile Regression Presentation</h3><p data-i18n="f1">33-slide interactive web presentation on quantile regression for Ferdowsi University: glassmorphism UI, dark/light themes, particle background, keyboard navigation, SVG charts and formulas.</p><div><span class="tag">33 slides</span><span class="tag">HTML · CSS · JS</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f big" href="https://github.com/amiralisatvati/RView" target="_blank" rel="noopener"><div class="fi">📦</div><h3>RView — R package</h3><p data-i18n="f2">Composable HTML reports for R objects: 30 public functions, 10 insight components and bilingual (Persian/English) help. The README reports 846 testthat expectations and R CMD check with 0 errors and 0 warnings on a pre-release review build.</p><div><span class="tag">R package</span><span class="tag">846 tests</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f " href="https://amiralisatvati.github.io/noqte-maks/" target="_blank" rel="noopener"><div class="fi">📜</div><h3>Noqte Maks</h3><p data-i18n="f3">A Persian literary notebook: 35 texts, an offline Hafez fortune (fal) with 10 full ghazals, favourites, share cards and a PWA with service worker. Pure HTML/CSS/JS, no backend.</p><div><span class="tag">PWA</span><span class="tag">Persian · RTL</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f " href="https://github.com/amiralisatvati/Data-Analysis-Project" target="_blank" rel="noopener"><div class="fi">🕸️</div><h3>Data Analysis with R</h3><p data-i18n="f4">Image processing and GIFs with magick, Persian poems scraped from Ganjoor into word clouds, and social network visualisation with igraph.</p><div><span class="tag">R</span><span class="tag">igraph</span><span class="tag">rvest</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f " href="https://github.com/amiralisatvati/university-simulation-project" target="_blank" rel="noopener"><div class="fi">🎲</div><h3>Simulation in R</h3><p data-i18n="f5">R Markdown reports on random-number generation and the inverse-transform and Box–Muller methods, rendered to HTML.</p><div><span class="tag">R Markdown</span><span class="tag">Simulation</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f " href="https://github.com/amiralisatvati/ml-course-maktabkhooneh" target="_blank" rel="noopener"><div class="fi">🤖</div><h3>Machine Learning Course</h3><p data-i18n="f6">Python notebooks on supervised and unsupervised learning, model evaluation and scikit-learn from the Maktabkhooneh course.</p><div><span class="tag">Python</span><span class="tag">scikit-learn</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-</div>
-<p style="margin-top:26px"><a class="btn" href="https://github.com/amiralisatvati?tab=repositories" target="_blank" rel="noopener" data-i18n="p_all">All repositories →</a></p>
-</div></section>
-
-<section id="live"><div class="wrap live">
-<h2>Latest on GitHub</h2>
-<div class="live-info" id="ginfo"><span id="greet"></span><span>Public repos: <b id="rc">12</b></span><span>Mashhad time: <b id="clock">--:--</b></span><span style="display:none">Visits: <b id="visits">1</b></span></div>
-<div class="chips" id="chips"></div>
-<div class="grid" id="repos"><div class="card"><p>Loading repositories…</p></div></div>
-</div></section>
-
-<section id="journey"><div class="wrap">
-<h2>Journey</h2>
-<div class="tl">
-<div><small>2023 – 2024</small><h3>Statistics Student Association</h3><p>Helped organize scientific events and workshops at Ferdowsi University of Mashhad.</p></div>
-<div><small>Aug 2024</small><h3>Python for Data Science</h3><p>12-hour course with Pars Pajoohan.</p></div>
-<div><small>Feb 2025</small><h3>Commonwealth Bank Data Analyst Experience</h3><p>Forage virtual experience: aggregation, anonymization, data model design.</p></div>
-<div><small>Now</small><h3>Final-year B.Sc. Statistics</h3><p>Building projects in R, Python and Power BI. Looking for internships and entry-level roles.</p></div>
-</div></div></section>
-
-<section id="terminal"><div class="wrap">
-<h2>Terminal</h2>
-<div class="term"><div class="bar"><i></i><i></i><i></i></div>
-<div id="tout">Welcome! Type <span class="c">help</span> to see commands.</div>
-<form id="tf"><span>$</span><input id="ti" autocomplete="off" spellcheck="false" aria-label="terminal"></form></div>
-</div></section>
-
-<section id="education"><div class="wrap">
-<h2 data-i18n="n_edu">Education &amp; Activities</h2>
-<div class="grid">
-<div class="card"><h3>B.Sc. Statistics — Ferdowsi University of Mashhad</h3><p data-i18n="e1">8th-semester student. Key courses: Survival Analysis, Simulation, Continuous Multivariate Methods II, Data Mining, Statistical Quality Control, Regression I.</p></div>
-<div class="card"><h3 data-i18n="e2t">Statistics Student Association</h3><p data-i18n="e2">Active member; helped organize scientific events and workshops (2023–2024). Photoshop workshop instructor at the Summer Business School, University of Mazandaran.</p></div>
-<div class="card"><h3 data-i18n="n_certs">Certificates</h3><p data-i18n="e3">Python, R, Power BI, Generative AI for data analysis and more.</p><p style="margin-top:12px"><a class="btn p" href="/certificates.html" data-i18n="e3b">See certificates list</a></p></div>
-</div></div></section>
-
-
-<section id="skills2"><div class="wrap">
-<h2 data-i18n="sk2_t">Activities &amp; Soft Skills</h2>
-<div class="grid">
-<div class="card"><h3>Graphic design</h3><p>Adobe Photoshop; instructor of a Photoshop workshop at the Summer Business School, University of Mazandaran.</p></div>
-<div class="card"><h3>Teamwork &amp; time management</h3><p>Active member of the Statistics Student Association, Ferdowsi University of Mashhad (2023–2024).</p></div>
-<div class="card"><h3>Self-directed learning</h3><p>Continuous engagement in complementary courses and workshops; Machine Learning course (Maktabkhooneh, about 25% completed).</p></div>
-<div class="card"><h3>Other courses</h3><p>Probability III, Mathematical Statistics III, Sampling Methods III, Stochastic Processes, Research Methods, English for Statistics.</p></div>
-</div></div></section>
-
-<section id="certs"><div class="wrap">
-<h2 data-i18n="n_certs">Certificates</h2>
-<div class="cl">
-<div><b>Data Science Introduction Virtual Experience</b><span>Commonwealth Bank / Forage · Feb 2025</span></div>
-<div><b>Python for Data Science</b><span>Pars Pajoohan · 12 h · Aug 2024</span></div>
-<div><b>Data Analysis with Python Workshop</b><span>Vali-Asr University of Rafsanjan · 12 h</span></div>
-<div><b>R Programming in RStudio Workshop</b><span>Ferdowsi University of Mashhad · 12 h</span></div>
-<div><b>Power BI Workshop</b><span>3rd Data Science Seminar, Ferdowsi University of Mashhad · 4 h</span></div>
-<div><b>Generative AI for Statistical Data Analysis</b><span>3rd Data Science Seminar · 4 h</span></div>
-<div><b>Learn Power BI Twice as Fast with AI</b><span>Maktabkhooneh · 31 h</span></div>
-<div><b>The Art of Problem Solving with Data</b><span>Maktabkhooneh · 12 h</span></div>
-<div><b>Summer Business School</b><span>University of Mazandaran · 40 h · soft skills, ideation, management, marketing</span></div>
-<div><b>Canva Animation Workshop</b><span>IEEE Student Branch, Shahid Beheshti University</span></div>
-</div>
-<p style="margin-top:18px"><a class="btn p" href="/certificates.html" data-i18n="e3b">See certificates list</a></p>
-</div></section>
-
-<section id="contact"><div class="wrap">
-<h2 data-i18n="ct_t">Contact</h2>
-<div class="contact">
-<a href="mailto:amirali.satvati@gmail.com"><span>✉️</span><span><b>Email</b>amirali.satvati@gmail.com</span></a>
-<a href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener"><span>💼</span><span><b>LinkedIn</b>amirali-satvati</span></a>
-<a href="https://github.com/amiralisatvati" target="_blank" rel="noopener"><span>🐙</span><span><b>GitHub</b>amiralisatvati</span></a>
-<button id="cpmail"><span>📋</span><span><b>Copy</b>email address</span></button>
-<a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener"><span>☕</span><span><b>Support</b>Coffeebede</span></a>
-<div style="padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card)"><b style="font-size:.8rem;color:var(--mut)">Location</b>Mashhad, Iran</div>
-</div></div></section>
-
-<section><div class="wrap"><div class="band">
-<h2 data-i18n="d_t">Support my work</h2>
-<p data-i18n="d_d">If you find my projects or resources useful, you can buy me a coffee.</p>
-<a class="btn" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener">&#9749; Coffeebede</a>
-</div></div></section>
-
-<footer><div class="wrap fg"><div>&copy; Amir Ali Satvati · Mashhad, Iran<br><small style="color:var(--mut)">Built with HTML, CSS, JavaScript and one very busy cat 🐈</small></div><div class="fl"><a href="mailto:amirali.satvati@gmail.com">Email</a><a href="https://github.com/amiralisatvati" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener">Coffeebede</a></div></div></footer>
-
-<script src="assets/js/01-i18n.js" defer></script>
-<script src="assets/js/02-effects.js" defer></script>
-<script src="assets/js/03-theme-fun.js" defer></script>
-<script src="assets/js/04-widgets.js" defer></script>
-<script src="assets/js/05-cat.js" defer></script>
-<script src="assets/js/06-contact.js" defer></script>
-<script src="assets/js/07-nav.js" defer></script>
+  <script src="assets/js/01-i18n.js" defer></script>
+  <script src="assets/js/07-nav.js" defer></script>
+  <script src="assets/js/08-minimal.js" defer></script>
   <script src="/pwa-setup.js" defer></script>
 </body>
 </html>
