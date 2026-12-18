@@ -159,22 +159,31 @@
   if (topButton) topButton.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
   const greeting = $("#greet");
-  if (greeting) {
+  const root = document.getElementById("root");
+  const isPersian = () => root?.lang === "fa";
+  const updateGreeting = () => {
+    if (!greeting) return;
     const hour = Number(new Intl.DateTimeFormat("en", {
       hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Tehran"
     }).format(new Date()));
-    greeting.textContent = hour < 5 ? "Night owl mode 🦉" :
-      hour < 12 ? "Good morning ☀️" : hour < 18 ? "Good afternoon 🌤️" : "Good evening 🌙";
-  }
+    greeting.textContent = isPersian()
+      ? (hour < 5 ? "شب‌زنده‌دارها بیدارند 🦉" : hour < 12 ? "صبح بخیر ☀️" : hour < 18 ? "روز بخیر 🌤️" : "عصر بخیر 🌙")
+      : (hour < 5 ? "Night owl mode 🦉" : hour < 12 ? "Good morning ☀️" : hour < 18 ? "Good afternoon 🌤️" : "Good evening 🌙");
+  };
+  updateGreeting();
+  if (root && greeting) new MutationObserver(updateGreeting)
+    .observe(root, { attributes:true, attributeFilter:["lang"] });
   const clock = $("#clock");
   if (clock) {
     const updateClock = () => {
-      clock.textContent = new Intl.DateTimeFormat("en-GB", {
+      clock.textContent = new Intl.DateTimeFormat(isPersian() ? "fa-IR" : "en-GB", {
         timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit"
       }).format(new Date());
     };
     updateClock();
     setInterval(updateClock, 30000);
+    if (root) new MutationObserver(updateClock)
+      .observe(root, { attributes:true, attributeFilter:["lang"] });
   }
   const visits = $("#visits");
   if (visits) {
@@ -202,20 +211,24 @@
       const languages = [...new Set(visible.map(repo => repo.language).filter(Boolean))];
       const chips = $("#chips");
       if (chips) {
-        ["All", ...languages].forEach((language, index) => {
+        ["__all__", ...languages].forEach((language, index) => {
           const button = document.createElement("button");
           button.className = "chip" + (index === 0 ? " on" : "");
           button.type = "button";
-          button.textContent = language;
+          button.textContent = language === "__all__" ? (isPersian() ? "همه" : "All") : language;
           button.dataset.language = language;
           button.addEventListener("click", () => {
-            $$(".chip").forEach(item => item.classList.toggle("on", item === button));
-            $$("#repos .card").forEach(card => {
-              card.classList.toggle("hide", language !== "All" && card.dataset.language !== language);
+            $(".chip").forEach(item => item.classList.toggle("on", item === button));
+            $("#repos .card").forEach(card => {
+              card.classList.toggle("hide", button.dataset.language !== "__all__" && card.dataset.language !== button.dataset.language);
             });
           });
           chips.appendChild(button);
         });
+        if (root) new MutationObserver(() => {
+          const all = chips.querySelector('[data-language="__all__"]');
+          if (all) all.textContent = isPersian() ? "همه" : "All";
+        }).observe(root, { attributes:true, attributeFilter:["lang"] });
       }
       repoGrid.replaceChildren();
       visible.forEach(repo => {
@@ -245,12 +258,12 @@
       });
       if (!visible.length) {
         const empty = document.createElement("div"); empty.className = "card";
-        empty.textContent = "No public repositories to show."; repoGrid.appendChild(empty);
+        empty.textContent = isPersian() ? "مخزن عمومی برای نمایش پیدا نشد." : "No public repositories to show."; repoGrid.appendChild(empty);
       }
     }).catch(() => {
       repoGrid.replaceChildren();
       const card = document.createElement("div"); card.className = "card";
-      const message = document.createElement("p"); message.textContent = "GitHub is unavailable right now. ";
+      const message = document.createElement("p"); message.textContent = isPersian() ? "در حال حاضر دسترسی به GitHub ممکن نیست. " : "GitHub is unavailable right now. ";
       const link = document.createElement("a"); link.href = "https://github.com/amiralisatvati";
       link.textContent = fa ? "مشاهده نمایه GitHub" : "Open GitHub profile"; link.target = "_blank"; link.rel = "noopener noreferrer";
       message.appendChild(link); card.appendChild(message); repoGrid.appendChild(card);
@@ -266,7 +279,7 @@
       [fa ? "رفتن به مخازن GitHub" : "Go to Live GitHub", () => location.hash = "#live"],
       [fa ? "رفتن به جزوه‌ها" : "Go to Articles", () => location.hash = "#articles"],
       [fa ? "مشاهده گواهی‌ها" : "Open Certificates", () => location.href = "/certificates.html"],
-      ["Open GitHub profile", () => window.open("https://github.com/amiralisatvati", "_blank", "noopener,noreferrer")],
+      [fa ? "مشاهده نمایه GitHub" : "Open GitHub profile", () => window.open("https://github.com/amiralisatvati", "_blank", "noopener,noreferrer")],
       [fa ? "مشاهده LinkedIn" : "Open LinkedIn", () => window.open("https://linkedin.com/in/amirali-satvati", "_blank", "noopener,noreferrer")],
       [fa ? "حمایت از من" : "Buy me a coffee", () => window.open("https://www.coffeebede.com/amiralisatvati", "_blank", "noopener,noreferrer")],
       [fa ? "کپی ایمیل" : "Copy email", () => navigator.clipboard?.writeText("amirali.satvati@gmail.com").then(() => toast(fa ? "ایمیل کپی شد" : "Email copied")).catch(() => toast(fa ? "امکان کپی وجود ندارد" : "Copy is unavailable"))],
