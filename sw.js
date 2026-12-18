@@ -1,4 +1,4 @@
-const CACHE_NAME = "portfolio-v4";
+const CACHE_NAME = "portfolio-v5";
 const CORE_URLS = [
   "/", "/index.html", "/projects.html", "/certificates.html", "/resources.html",
   "/posts/index.html", "/manifest.json",
@@ -9,7 +9,7 @@ const CORE_URLS = [
   "/assets/js/01-i18n.js", "/assets/js/02-effects.js",
   "/assets/js/03-theme-fun.js", "/assets/js/04-widgets.js",
   "/assets/js/05-cat.js", "/assets/js/06-contact.js",
-  "/assets/js/07-nav.js", "/assets/js/08-minimal.js", "/assets/js/projects.js",
+  "/assets/js/07-nav.js", "/assets/js/08-minimal.js", "/assets/js/00-clean-url.js", "/assets/js/projects.js",
   "/assets/js/resources.js", "/assets/js/certificates.js",
   "/pwa-setup.js"
 ];
