@@ -101,16 +101,42 @@
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch {} }
   };
-  const savedAccent = storage.get("acc");
-  if (savedAccent && /^#[0-9a-f]{6}$/i.test(savedAccent)) {
-    document.documentElement.style.setProperty("--acc", savedAccent);
-  }
+  const palettes = {
+    "#e4572e": { secondary:"#1f6f78", tertiary:"#f2a65a" },
+    "#1f6f78": { secondary:"#22d3ee", tertiary:"#f2a65a" },
+    "#7c4dff": { secondary:"#22d3ee", tertiary:"#ff4d9a" },
+    "#d81b60": { secondary:"#8b5cf6", tertiary:"#ff7a45" }
+  };
+  const aliases = {
+    "#bd5b3e":"#e4572e",
+    "#267c78":"#1f6f78",
+    "#7856a6":"#7c4dff",
+    "#c45172":"#d81b60"
+  };
+  const applyPalette = (primary, persist=false) => {
+    const palette = palettes[primary];
+    if (!palette) return;
+    [document.documentElement, document.body].forEach(node => {
+      node.style.setProperty("--acc", primary);
+      node.style.setProperty("--acc2", palette.secondary);
+      node.style.setProperty("--acc3", palette.tertiary);
+    });
+    $$(".swatches button").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.c.toLowerCase() === primary));
+    });
+    if (persist) {
+      storage.set("acc", primary);
+      const reverse = { "#e4572e":"#bd5b3e", "#1f6f78":"#267c78", "#7c4dff":"#7856a6", "#d81b60":"#c45172" };
+      storage.set("portfolio-accent", reverse[primary]);
+    }
+    toast(document.documentElement.lang === "fa" ? "ترکیب رنگ تغییر کرد." : "Colour palette changed.");
+  };
+  const savedAccent = storage.get("acc") || storage.get("portfolio-accent");
+  const selectedAccent = palettes[savedAccent] ? savedAccent : (aliases[savedAccent] || "#e4572e");
+  applyPalette(selectedAccent);
   $$(".swatches button").forEach(button => button.addEventListener("click", () => {
-    const color = button.dataset.c;
-    if (!/^#[0-9a-f]{6}$/i.test(color || "")) return;
-    document.documentElement.style.setProperty("--acc", color);
-    storage.set("acc", color);
-    toast("Accent changed");
+    const color = (button.dataset.c || "").toLowerCase();
+    applyPalette(color, true);
   }));
 
   // Magnetic motion is disabled for touch and reduced-motion users.
