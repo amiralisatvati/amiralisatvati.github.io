@@ -1,4 +1,93 @@
 const T={fa:{
+nav_articles:"جزوه‌ها",
+cmd_search_label:"جست‌وجوی فرمان‌ها",
+cmd_placeholder:"جست‌وجوی فرمان… (Ctrl/⌘ + K)",
+focus_label:"حوزه تمرکز",
+focus_value:"آمار و تحلیل داده",
+stack_label:"ابزارها",
+university_label:"دانشگاه",
+university_value:"فردوسی، مشهد",
+career_label:"هدف شغلی",
+career_value:"کارآموزی / موقعیت ابتدایی",
+skill_programming_title:"برنامه‌نویسی",
+skill_programming_desc:"R (RStudio، R Markdown، Shiny، magick، igraph، rvest) و Python (Jupyter، scikit-learn)",
+skill_statistics_title:"آمار و یادگیری ماشین",
+skill_statistics_desc:"رگرسیون، آمار استنباطی، شبیه‌سازی مونت‌کارلو، داده‌کاوی، طرح آزمایش‌ها، تحلیل بقا و روش‌های چندمتغیره",
+skill_visualization_title:"مصورسازی داده",
+skill_visualization_desc:"داشبورد و شاخص‌های کلیدی عملکرد در Power BI، گزارش‌سازی با R Markdown و HTML، اکسل",
+skill_tools_title:"ابزارها و طراحی",
+skill_tools_desc:"Git و GitHub، Jupyter Notebook، Adobe Photoshop و Canva",
+project_quantile_title:"ارائه رگرسیون کوانتایل",
+project_rview_title:"RView — بستهٔ R",
+project_noqte_title:"نقطه‌مکس",
+project_data_r_title:"تحلیل داده با R",
+project_simulation_title:"شبیه‌سازی با R",
+project_ml_title:"دوره یادگیری ماشین",
+tag_33slides:"۳۳ اسلاید",
+tag_rpackage:"بستهٔ R",
+tag_846:"۸۴۶ آزمون",
+tag_persian_rtl:"فارسی · راست‌به‌چپ",
+tag_simulation:"شبیه‌سازی",
+articles_title:"مقاله‌ها و جزوه‌های درسی",
+articles_intro:"جزوه‌ها و مقاله‌هایی که برای درس‌های دانشگاهی و مرور مباحث آمار، شبیه‌سازی و یادگیری ماشین آماده کرده‌ام.",
+article_svm_title:"جزوه جامع ماشین بردار پشتیبان (SVM)",
+article_svm_desc:"مفاهیم مرز تصمیم، حاشیه، کرنل و نمونه‌های امتحانی.",
+article_nonparam_title:"مروری بر آزمون‌های ناپارامتری",
+article_nonparam_desc:"انتخاب آزمون مناسب با توجه به نوع داده و طرح مطالعه.",
+article_rank_title:"همبستگی رتبه‌ای اسپیرمن و کندال",
+article_rank_desc:"تعریف، محاسبه و تفسیر ضرایب همبستگی رتبه‌ای.",
+article_hotelling_title:"آزمون هتلینگ T²",
+article_hotelling_desc:"مقایسه بردارهای میانگین و نواحی اطمینان چندمتغیره.",
+article_simulation_title:"تولید اعداد تصادفی و شبیه‌سازی",
+article_simulation_desc:"مولدهای هم‌نهشتی خطی، تبدیل معکوس و باکس–مولر.",
+article_clustering_title:"فضای ویژگی و خوشه‌بندی",
+article_clustering_desc:"خوشه‌بندی، DBSCAN، تشخیص نقاط پرت و مهندسی ویژگی.",
+tag_ml:"یادگیری ماشین",
+tag_statistics:"آمار",
+tag_multivar:"آمار چندمتغیره",
+articles_library:"ورود به کتابخانه جزوه‌ها",
+articles_archive:"آرشیو همه مقاله‌ها",
+live_title:"آخرین مخازن در GitHub",
+live_repos:"مخازن عمومی:",
+live_time:"ساعت مشهد:",
+live_loading:"در حال دریافت اطلاعات GitHub…",
+journey_title:"مسیر تحصیلی و حرفه‌ای",
+journey_association:"انجمن علمی آمار",
+journey_association_desc:"در برگزاری رویدادها و کارگاه‌های علمی دانشگاه فردوسی مشهد مشارکت داشتم.",
+journey_python:"پایتون برای علم داده",
+journey_python_desc:"دوره ۱۲ ساعته با پارس پژوهان.",
+journey_forage:"تجربه تحلیلگر داده در Commonwealth Bank",
+journey_forage_desc:"تجربه مجازی Forage؛ تجمیع داده، ناشناس‌سازی و طراحی مدل داده.",
+journey_degree:"دانشجوی کارشناسی آمار",
+journey_degree_desc:"در حال توسعه پروژه با R، Python و Power BI و جست‌وجوی فرصت‌های کارآموزی و شغلی ابتدایی.",
+education_degree:"کارشناسی آمار — دانشگاه فردوسی مشهد",
+soft_graphic:"طراحی گرافیک",
+soft_graphic_desc:"طراحی با Adobe Photoshop و تدریس کارگاه فتوشاپ در مدرسه تابستانه کسب‌وکار دانشگاه مازندران.",
+soft_team:"کار تیمی و مدیریت زمان",
+soft_team_desc:"عضویت فعال در انجمن علمی آمار دانشگاه فردوسی مشهد و همکاری در فعالیت‌های علمی (۲۰۲۳ تا ۲۰۲۴).",
+soft_learning:"یادگیری مستقل",
+soft_learning_desc:"پیگیری دوره‌ها و کارگاه‌های تکمیلی؛ دوره یادگیری ماشین مکتب‌خونه.",
+soft_courses:"دروس و زمینه‌های تکمیلی",
+soft_courses_desc:"احتمال ۳، آمار ریاضی ۳، نمونه‌گیری ۳، فرایندهای تصادفی، روش تحقیق و زبان تخصصی آمار.",
+cert_forage:"تجربه مجازی مقدماتی علم داده",
+cert_python:"پایتون برای علم داده",
+cert_data_python:"کارگاه تحلیل داده با Python",
+cert_r:"کارگاه برنامه‌نویسی R در RStudio",
+cert_powerbi:"کارگاه Power BI",
+cert_ai:"هوش مصنوعی مولد برای تحلیل آماری داده",
+cert_powerbi_ai:"یادگیری سریع‌تر Power BI با کمک هوش مصنوعی",
+cert_problem:"هنر حل مسئله با داده",
+cert_summer:"مدرسه تابستانه کسب‌وکار",
+cert_canva:"کارگاه انیمیشن‌سازی با Canva",
+contact_email:"ایمیل",
+contact_copy:"کپی",
+contact_email_address:"نشانی ایمیل",
+contact_support:"حمایت",
+contact_location:"موقعیت",
+contact_mashhad:"مشهد، ایران",
+footer_note:"ساخته‌شده با HTML، CSS و JavaScript و همراهی یک گربه پرمشغله 🐈",
+resources_math:"ریاضی و توپولوژی",
+
 n_about:"درباره من",n_skills:"مهارت‌ها",n_projects:"پروژه‌ها",n_edu:"تحصیلات و فعالیت‌ها",n_certs:"گواهی‌ها",n_res:"منابع",
 h_tag:"آمار · تحلیل داده · علم داده",h_hi:"سلام، من",h_name:"امیرعلی سطوتی",
 h_desc:"دانشجوی سال آخر کارشناسی آمار دانشگاه فردوسی مشهد. با R، پایتون و Power BI داده تحلیل می‌کنم و دنبال کارآموزی یا موقعیت‌های ابتدایی تحلیل داده و علم داده هستم.",
@@ -39,6 +128,10 @@ const root=document.getElementById('root');
 const btn=document.getElementById('lang');
 const base={};
 const placeholders={};
+const titleBase={};
+const ariaBase={};
+document.querySelectorAll('[data-i18n-title]').forEach(el=>{titleBase[el.dataset.i18nTitle]=el.getAttribute('title')||''});
+document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ariaBase[el.dataset.i18nAria]=el.getAttribute('aria-label')||''});
 document.querySelectorAll('[data-i18n]').forEach(el=>{base[el.dataset.i18n]=el.innerHTML});
 document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{placeholders[el.dataset.i18nPlaceholder]=el.getAttribute('placeholder')||''});
 let fa=!!root&&root.lang==='fa';
@@ -54,6 +147,14 @@ function applyLanguage(){
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
     const key=el.dataset.i18nPlaceholder;
     el.setAttribute('placeholder',fa&&T.fa[key]?T.fa[key]:(placeholders[key]??''));
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{
+    const key=el.dataset.i18nTitle;
+    el.setAttribute('title',fa&&T.fa[key]?T.fa[key]:(titleBase[key]??''));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
+    const key=el.dataset.i18nAria;
+    el.setAttribute('aria-label',fa&&T.fa[key]?T.fa[key]:(ariaBase[key]??''));
   });
 }
 if(btn)btn.addEventListener('click',()=>{fa=!fa;applyLanguage()});
