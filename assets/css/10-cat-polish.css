@@ -1,0 +1,38 @@
+/* Keep the original playful portfolio while making the hero photo and cat controls feel intentional. */
+.blob {
+  width: min(100%, 330px);
+  aspect-ratio: 4 / 5;
+  justify-self: center;
+  border: 5px solid rgba(255, 255, 255, .72);
+  box-shadow: 0 24px 56px rgba(28, 25, 23, .18), 0 0 0 1px rgba(228, 87, 46, .14);
+}
+.blob img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+body.dark .blob {
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .34), 0 0 56px rgba(139, 92, 246, .16);
+}
+#cattools button {
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(28, 25, 23, .12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+#cattools button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(28, 25, 23, .18);
+}
+@media (max-width: 760px) {
+  .blob {
+    width: min(72vw, 250px);
+    max-width: 250px;
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+}

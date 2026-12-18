@@ -1,11 +1,11 @@
-const CACHE_NAME = "portfolio-v5";
+const CACHE_NAME = "portfolio-v6";
 const CORE_URLS = [
   "/", "/index.html", "/projects.html", "/certificates.html", "/resources.html",
   "/posts/index.html", "/manifest.json",
-  "/assets/icon-192x192.png", "/assets/icon-512x512.png",
+  "/assets/icon-192x192.png", "/assets/icon-512x512.png", "/assets/favicon-cat.svg",
   "/assets/css/01-base.css", "/assets/css/02-motion.css",
   "/assets/css/03-widgets.css", "/assets/css/04-cat.css",
-  "/assets/css/05-theme.css", "/assets/css/08-subpages.css", "/assets/css/09-minimal.css",
+  "/assets/css/05-theme.css", "/assets/css/08-subpages.css", "/assets/css/09-minimal.css", "/assets/css/10-cat-polish.css",
   "/assets/js/01-i18n.js", "/assets/js/02-effects.js",
   "/assets/js/03-theme-fun.js", "/assets/js/04-widgets.js",
   "/assets/js/05-cat.js", "/assets/js/06-contact.js",
