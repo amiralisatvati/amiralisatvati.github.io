@@ -16,26 +16,76 @@
     requestAnimationFrame(() => pre.classList.add("done"));
   }
 
-  const skills = ["R", "Python", "Power BI", "Regression", "Monte Carlo",
-    "Data Mining", "Shiny", "scikit-learn", "igraph", "Survival Analysis", "Excel", "Git"];
-  const marquee = $("#mq");
-  if (marquee) {
-    [...skills, ...skills].forEach(skill => {
+  const skills = ["R", "Python", "Power BI", "SPSS", "Statistical Analysis",
+    "Regression", "Monte Carlo", "Data Mining", "Shiny", "scikit-learn",
+    "igraph", "Survival Analysis", "R Markdown", "Excel", "Git & GitHub"];
+  const certificateNames = {
+    fa: [
+      "تجربه مجازی مقدماتی علم داده · Forage",
+      "پایتون برای علم داده",
+      "کارگاه تحلیل داده با پایتون",
+      "کارگاه برنامه‌نویسی R در RStudio",
+      "کارگاه Power BI",
+      "هوش مصنوعی مولد برای تحلیل آماری داده‌ها",
+      "یادگیری سریع‌تر Power BI با کمک هوش مصنوعی",
+      "هنر حل مسئله با داده",
+      "مدرسه تابستانه کسب‌وکار",
+      "کارگاه پویانمایی با Canva"
+    ],
+    en: [
+      "Data Science Introduction Virtual Experience",
+      "Python for Data Science",
+      "Data Analysis with Python Workshop",
+      "R Programming in RStudio Workshop",
+      "Power BI Workshop",
+      "Generative AI for Statistical Data Analysis",
+      "Learn Power BI Twice as Fast with AI",
+      "The Art of Problem Solving with Data",
+      "Summer Business School",
+      "Canva Animation Workshop"
+    ]
+  };
+  const marqueeLanguageRoot = $("#root");
+  const renderMarquee = (selector, values) => {
+    const track = $(selector);
+    if (!track) return;
+    track.replaceChildren();
+    [...values, ...values].forEach(value => {
       const item = document.createElement("span");
-      item.textContent = skill;
-      marquee.appendChild(item);
+      item.textContent = value;
+      track.appendChild(item);
     });
+  };
+  const renderMarquees = () => {
+    renderMarquee("#mq", skills);
+    renderMarquee("#mqcerts", certificateNames[marqueeLanguageRoot?.lang === "fa" ? "fa" : "en"]);
+  };
+  renderMarquees();
+  if (marqueeLanguageRoot) {
+    new MutationObserver(renderMarquees)
+      .observe(marqueeLanguageRoot, { attributes:true, attributeFilter:["lang"] });
   }
 
   const ring = $("#ring");
   if (ring) {
-    addEventListener("mousemove", event => {
-      ring.style.left = event.clientX + "px";
-      ring.style.top = event.clientY + "px";
-    }, { passive: true });
-    document.addEventListener("mouseover", event => {
-      ring.classList.toggle("big", !!event.target.closest("a,button,.card,.chip"));
+    let x = 0, y = 0, cursorFrame = 0;
+    addEventListener("pointermove", event => {
+      x = event.clientX;
+      y = event.clientY;
+      if (cursorFrame) return;
+      cursorFrame = requestAnimationFrame(() => {
+        ring.style.left = x + "px";
+        ring.style.top = y + "px";
+        ring.classList.add("ready");
+        cursorFrame = 0;
+      });
+    }, { passive:true });
+    document.addEventListener("pointerover", event => {
+      ring.classList.toggle("big", !!event.target.closest?.("a,button,.card,.chip"));
     });
+    document.addEventListener("pointerdown", () => ring.classList.add("pressed"));
+    addEventListener("pointerup", () => ring.classList.remove("pressed"));
+    addEventListener("blur", () => ring.classList.remove("ready","pressed","big"));
   }
 
   const canvas = $("#net");
@@ -43,7 +93,7 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (canvas && context && !reduceMotion) {
     let points=[],mouseX=-999,mouseY=-999,frame=0;
-    const pointCount=matchMedia("(max-width:760px)").matches?18:34;
+    const pointCount=matchMedia("(max-width:760px)").matches?36:72;
     const resize=()=>{
       const ratio=Math.min(devicePixelRatio||1,1.5);
       canvas.width=Math.floor(innerWidth*ratio);
@@ -53,7 +103,9 @@
       context.setTransform(ratio,0,0,ratio,0,0);
       points=Array.from({length:pointCount},()=>({
         x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-        vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28
+        vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+        phase:Math.random()*Math.PI*2,twinkle:.55+Math.random()*1.35,
+        size:.65+Math.random()*1.05
       }));
     };
     const draw=()=>{
@@ -62,23 +114,27 @@
       context.clearRect(0,0,innerWidth,innerHeight);
       context.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#e4572e";
       const color=context.fillStyle;
+      const time=performance.now()/1000;
       points.forEach((point,index)=>{
         point.x+=point.vx;point.y+=point.vy;
         if(point.x<0||point.x>innerWidth)point.vx*=-1;
         if(point.y<0||point.y>innerHeight)point.vy*=-1;
-        context.globalAlpha=.38;
-        context.beginPath();context.arc(point.x,point.y,1.35,0,Math.PI*2);context.fill();
+        const twinkle=.22+.58*(.5+.5*Math.sin(time*point.twinkle+point.phase));
+        context.globalAlpha=twinkle;
+        context.shadowColor=color;context.shadowBlur=point.size*3.4;
+        context.beginPath();context.arc(point.x,point.y,point.size,0,Math.PI*2);context.fill();
+        context.shadowBlur=0;
         for(let j=index+1;j<points.length;j++){
           const other=points[j],distance=Math.hypot(point.x-other.x,point.y-other.y);
-          if(distance<112){
-            context.globalAlpha=(1-distance/112)*.18;
+          if(distance<94){
+            context.globalAlpha=(1-distance/94)*.11;
             context.strokeStyle=color;context.beginPath();
             context.moveTo(point.x,point.y);context.lineTo(other.x,other.y);context.stroke();
           }
         }
         const distance=Math.hypot(point.x-mouseX,point.y-mouseY);
-        if(distance<125){
-          context.globalAlpha=(1-distance/125)*.2;
+        if(distance<135){
+          context.globalAlpha=(1-distance/135)*.15;
           context.strokeStyle=color;context.beginPath();
           context.moveTo(point.x,point.y);context.lineTo(mouseX,mouseY);context.stroke();
         }
