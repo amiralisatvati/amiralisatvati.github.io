@@ -12,7 +12,8 @@ const requiredPages = [
   "index.html",
   "projects.html",
   "certificates.html",
-  "resources.html"
+  "resources.html",
+  "posts/index.html"
 ];
 
 const pageIds = new Map();
@@ -40,6 +41,25 @@ for (const page of requiredPages) {
     .map(match => match[1]).filter((id, index, list) => list.indexOf(id) !== index);
   if (duplicateIds.length) fail(page + " has duplicate IDs: " + [...new Set(duplicateIds)].join(", "));
   pass("HTML metadata and IDs: " + page);
+  for (const match of html.matchAll(/href=["']#([^"']+)["']/gi)) {
+    const anchor = decodeURIComponent(match[1]);
+    if (anchor && !ids.has(anchor)) fail("Missing in-page anchor #" + anchor + " in " + page);
+  }
+  if (page === "index.html" && /id=["']terminal["']|href=["']#terminal["']/i.test(html)) {
+    fail("Homepage still contains the removed terminal section or navigation link");
+  }
+  if (page === "index.html" && !/<html[^>]+lang=["']fa["'][^>]+dir=["']rtl["']/i.test(html)) {
+    fail("Homepage should open in Persian and right-to-left layout");
+  }
+  if (page === "index.html") {
+    const translations = fs.readFileSync(path.join(root, "assets/js/01-i18n.js"), "utf8");
+    for (const match of html.matchAll(/data-i18n=["']([^"']+)["']/g)) {
+      const key = match[1];
+      if (!new RegExp("(?:^|[,\\n])\\s*" + key + "\\s*:").test(translations)) {
+        fail("Missing Persian translation for homepage key: " + key);
+      }
+    }
+  }
 
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
     const raw = match[1].trim();
@@ -94,16 +114,48 @@ for (const file of ["manifest.json", "site.webmanifest"]) {
 }
 
 const resourceScript = fs.readFileSync(path.join(root, "assets/js/resources.js"), "utf8");
+const jekyllRoutes = {
+  "/posts/correlation-tests/": "posts/correlation-tests.html",
+  "/posts/topology-compactness-analysis/": "_posts/2025-12-15-topology-compactness-analysis.md"
+};
 for (const match of resourceScript.matchAll(/url:\s*["'](\/[^"']+)["']/g)) {
-  const target = path.join(root, match[1].replace(/^\//, ""));
-  if (!exists(target)) fail("Resource card points to missing file: " + match[1]);
+  const route = match[1];
+  const source = jekyllRoutes[route] || route.replace(/^\//, "");
+  const target = path.join(root, source);
+  if (!exists(target)) fail("Resource card points to missing article source: " + route);
 }
 pass("Learning resource destinations");
+
+const archiveHtml = fs.readFileSync(path.join(root, "posts/index.html"), "utf8");
+const articleFiles = fs.readdirSync(path.join(root, "posts"))
+  .filter(name => name.endsWith(".html") && name !== "index.html");
+for (const filename of articleFiles) {
+  const route = filename === "correlation-tests.html"
+    ? "/posts/correlation-tests/"
+    : "/posts/" + filename;
+  if (!archiveHtml.includes('href="' + route + '"')) {
+    fail("Article archive is missing an existing article: " + route);
+  }
+}
+const topologyPost = fs.readFileSync(path.join(root, "_posts/2025-12-15-topology-compactness-analysis.md"), "utf8");
+if (!/permalink:\s*\/posts\/topology-compactness-analysis\//.test(topologyPost) ||
+    !archiveHtml.includes('href="/posts/topology-compactness-analysis/"')) {
+  fail("Topology course note is missing its stable archive URL");
+}
+pass("Article archive coverage: " + (articleFiles.length + 1) + " articles");
 
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 for (const match of sitemap.matchAll(/<loc>(https:\/\/amiralisatvati\.github\.io[^<]+)<\/loc>/g)) {
   const url = new URL(match[1]);
   let pathname = decodeURIComponent(url.pathname);
+  const routeSource = {
+    "/posts/correlation-tests/": "_posts/../posts/correlation-tests.html",
+    "/posts/topology-compactness-analysis/": "_posts/2025-12-15-topology-compactness-analysis.md"
+  }[pathname];
+  if (routeSource) {
+    if (!exists(path.join(root, routeSource))) fail("Sitemap route has no source file: " + match[1]);
+    continue;
+  }
   if (pathname === "/") pathname = "/index.html";
   if (pathname.endsWith("/")) pathname += "index.html";
   if (!exists(path.join(root, pathname.replace(/^\//, "")))) {
