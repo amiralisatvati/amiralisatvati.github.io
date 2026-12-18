@@ -1,0 +1,54 @@
+#cat,#bubble,.paw{display:none!important}
+.cat2{position:fixed;bottom:0;left:0;z-index:42;pointer-events:auto;cursor:pointer;will-change:transform;user-select:none;-webkit-user-select:none}
+.cat2 svg{display:block;overflow:visible}
+.cat2 .leg{transform-box:fill-box;transform-origin:50% 0}
+.cat2.walk .l1,.cat2.walk .l4{animation:leg .34s ease-in-out infinite}
+.cat2.walk .l2,.cat2.walk .l3{animation:leg .34s ease-in-out infinite reverse}
+.cat2.run .l1,.cat2.run .l4{animation:leg .2s ease-in-out infinite}
+.cat2.run .l2,.cat2.run .l3{animation:leg .2s ease-in-out infinite reverse}
+.cat2 .tail{transform-box:fill-box;transform-origin:10% 90%;animation:tail 1.6s ease-in-out infinite}
+.cat2.run .tail{animation-duration:.5s}
+.cat2 .legs{transform-box:fill-box;transform-origin:50% 0;transition:transform .25s}
+.cat2.sit .legs,.cat2.sleep .legs{transform:translateY(7px) scaleY(.4)}
+.cat2 .bodyg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.cat2.sit .bodyg{transform:rotate(-14deg) translateY(4px)}
+.cat2.sleep .bodyg{transform:scale(1.02,.82) translateY(8px)}
+.cat2.sleep .tail{animation:none;transform:rotate(30deg)}
+.cat2 .head{transform-box:fill-box;transform-origin:50% 100%}
+.cat2.groom .head{animation:groom .5s ease-in-out infinite}
+@keyframes groom{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg) translateY(5px)}}
+.cat2.pounce .bodyg{animation:pounce .5s ease-out}
+@keyframes pounce{30%{transform:scale(1.18,.78)}}
+.cat2 .eyeo{display:block}.cat2 .eyec{display:none}
+.cat2.sleep .eyeo,.cat2.blink .eyeo{display:none}.cat2.sleep .eyec,.cat2.blink .eyec{display:block}
+.cat2 .zz{display:none;font:800 15px sans-serif;fill:var(--acc2)}
+.cat2.sleep .zz{display:block;animation:zz 2s infinite}
+.cat2 .bub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%) scale(0);transform-origin:50% 100%;background:#fff;color:#1c1917;border:1.5px solid #1c1917;border-radius:12px;padding:3px 11px;font:700 .8rem Inter,Vazirmatn,sans-serif;white-space:nowrap;transition:.2s;pointer-events:none}
+.cat2 .bub.show{transform:translateX(-50%) scale(1)}
+body.dark .cat2 .bub{background:#1d1916;color:#f3ede4;border-color:#f3ede4}
+.heart{position:fixed;font-size:18px;z-index:60;pointer-events:none;animation:heart 1.4s ease-out forwards}
+@keyframes heart{to{transform:translate(var(--hx),-70px) scale(1.4);opacity:0}}
+.fishd{position:fixed;bottom:2px;font-size:26px;z-index:41;pointer-events:none;animation:fishin .4s ease-out}
+@keyframes fishin{from{transform:translateY(-260px) rotate(-40deg);opacity:0}}
+.laser{position:fixed;width:14px;height:14px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 14px 5px rgba(255,45,45,.65);z-index:61;pointer-events:none;transform:translate(-50%,-50%);animation:lz 2.6s forwards}
+@keyframes lz{to{opacity:0}}
+#cattools{position:fixed;right:18px;bottom:130px;display:flex;flex-direction:column;gap:8px;z-index:45}
+#cattools button{width:46px;height:46px;border-radius:50%;padding:0;font-size:1.15rem;background:var(--card)}
+@media(max-width:760px){#cattools{bottom:140px}}
+
+.labbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.labbox canvas{width:100%;height:auto;aspect-ratio:2/1;background:var(--bg);border:1px solid var(--line);border-radius:14px;display:block;touch-action:none}
+#lctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+#lctl label{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+#lctl input[type=range]{accent-color:var(--acc)}
+#lctl select{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+#lout{font-weight:600}#lout .big{font-size:1.9rem;color:var(--acc);font-weight:800;display:block}
+#ldesc{color:var(--mut);margin-bottom:12px;font-size:.95rem}
+.btn.s{padding:6px 14px;font-size:.85rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.contact a,.contact button{display:flex;gap:10px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:inherit;color:var(--ink);cursor:pointer;text-align:start}
+.contact a:hover,.contact button:hover{border-color:var(--acc);transform:translateY(-3px)}
+.contact b{display:block;font-size:.8rem;color:var(--mut);font-weight:600}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.cl div{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.cl b{display:block;font-size:.95rem}.cl span{font-size:.82rem;color:var(--mut)}
