@@ -2,6 +2,8 @@
   const cat = document.getElementById("cat");
   const bubble = document.getElementById("bubble");
   const themeButton = document.getElementById("theme");
+  const root = document.getElementById("root");
+  const isPersian = () => root?.lang === "fa";
   const storage = {
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch {} }
@@ -28,18 +30,20 @@
     if (themeMeta) themeMeta.content = dark ? "#06060f" : "#faf7f2";
     if (themeButton) {
       themeButton.textContent = dark ? "☀️" : "🌙";
-      themeButton.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      themeButton.setAttribute("aria-label", isPersian() ? (dark ? "تغییر به حالت روشن" : "تغییر به حالت تاریک") : (dark ? "Switch to light theme" : "Switch to dark theme"));
       themeButton.setAttribute("aria-pressed", String(dark));
     }
   };
 
   applyTheme(storage.get("theme") !== "light");
+  if (root) new MutationObserver(() => applyTheme(document.body.classList.contains("dark")))
+    .observe(root, { attributes:true, attributeFilter:["lang"] });
   if (themeButton) {
     themeButton.addEventListener("click", () => {
       const dark = !document.body.classList.contains("dark");
       applyTheme(dark);
       storage.set("theme", dark ? "dark" : "light");
-      say(dark ? "Night mode" : "Day mode");
+      say(isPersian() ? (dark ? "حالت شب فعال شد" : "حالت روز فعال شد") : (dark ? "Night mode" : "Day mode"));
     });
   }
 
