@@ -1,4 +1,5 @@
-const T={fa:{
+const T={fa:{sk2_t:"فعالیت‌ها و مهارت‌های نرم",
+
 nav_articles:"جزوه‌ها",
 cmd_search_label:"جست‌وجوی فرمان‌ها",
 cmd_placeholder:"جست‌وجوی فرمان… (Ctrl/⌘ + K)",
