@@ -1,12 +1,13 @@
 {
   "name": "Amir Ali Satvati Portfolio",
   "short_name": "AA Portfolio",
-  "description": "Statistics student and data analyst portfolio: statistical analysis, data visualization, and software projects.",
+  "description": "Statistics student and data analyst portfolio: statistical analysis, data visualization, programming and learning resources.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#faf7f2",
-  "theme_color": "#e4572e",
+  "background_color": "#06060f",
+  "theme_color": "#06060f",
   "orientation": "any",
   "icons": [
     { "src": "/assets/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
