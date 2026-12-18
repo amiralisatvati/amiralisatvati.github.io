@@ -313,7 +313,6 @@
           "category": "math",
           "url": "/posts/topology-compactness-analysis/"
       }
-  ]
   ];
 
   const search = document.getElementById("resource-search");
