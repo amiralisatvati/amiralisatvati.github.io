@@ -18,7 +18,27 @@ function svg(){return `<svg width="130" height="96" viewBox="0 0 84 62"><g class
 <path d="M67 29 l2 2 l2 -2Z" fill="#e0788a"/><path d="M59 30 h-8 M59 33 h-7 M79 30 h8 M79 33 h7" stroke="#1c1917" stroke-width=".7" opacity=".7"/></g>
 </g></g><text class="zz" x="62" y="2">z</text><text class="zz" x="72" y="-8" style="animation-delay:.6s">Z</text></svg>`}
 function heart(x,y,e){const h=document.createElement('div');h.className='heart';h.textContent=e||'❤';h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--hx',(Math.random()*40-20)+'px');document.body.appendChild(h);setTimeout(()=>h.remove(),1400)}
-function meow(){if(!sound)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(520,a.currentTime);o.frequency.linearRampToValueAtTime(880,a.currentTime+.18);o.frequency.linearRampToValueAtTime(430,a.currentTime+.55);f.type='lowpass';f.frequency.value=1800;g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.22,a.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.6);o.connect(f);f.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.62)}catch(e){}}
+let audioContext=null;
+function meow(){
+ if(!sound)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+  const a=audioContext,o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();
+  o.type="sawtooth";
+  o.frequency.setValueAtTime(520,a.currentTime);
+  o.frequency.linearRampToValueAtTime(880,a.currentTime+.18);
+  o.frequency.linearRampToValueAtTime(430,a.currentTime+.55);
+  f.type="lowpass";f.frequency.value=1800;
+  g.gain.setValueAtTime(.0001,a.currentTime);
+  g.gain.exponentialRampToValueAtTime(.16,a.currentTime+.08);
+  g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.6);
+  o.connect(f);f.connect(g);g.connect(a.destination);
+  o.start();o.stop(a.currentTime+.62);
+ }catch(e){}
+}
 const nf=cx=>G.fish.reduce((b,f)=>Math.abs(f.x-cx)<Math.abs(b-cx)?f.x:b,G.fish[0].x);
 function pickPlat(){const a=[...document.querySelectorAll('.card,.stat,.btn,.blob,h2,.chip')].filter(e=>{const r=e.getBoundingClientRect();return r.top>140&&r.top<innerHeight-120&&r.width>70&&!e.closest('.cat2')});return a.length?a[Math.floor(Math.random()*a.length)]:null}
 class Cat{
@@ -88,7 +108,28 @@ addEventListener('keydown',e=>{if((e.code==='KeyF'||e.key.toLowerCase()==='f')&&
 $('#skinb').onclick=e=>{e.stopPropagation();skin=(skin+1)%SK.length;storage.set('catSkin',String(skin));main.skin(skin);main.say(null,'skin');meow()};
 const sb=$('#sndb');const us=()=>sb.innerHTML=sound?'&#128266;':'&#128263;';us();
 sb.onclick=e=>{e.stopPropagation();sound=!sound;storage.set('catSnd',sound?'on':'off');us();if(sound)meow()};
-const TT={en:{fishb:'Feed the cat (F)',skinb:'Change cat colour',sndb:'Cat sound',theme:'Dark / Light',top:'Back to top'},fa:{fishb:'غذا دادن به گربه (کلید F یا ب)',skinb:'تغییر رنگ گربه',sndb:'صدای گربه',theme:'حالت شب / روز',top:'بالای صفحه'}};
-function tr(){const L=lang();for(const k in TT[L]){const e=document.getElementById(k);if(e)e.title=TT[L][k]}}
+const TT={
+ en:{
+  fishb:['Feed the cat (F)','Feed the cat'],
+  skinb:['Change cat colour','Change the cat colour'],
+  sndb:['Toggle cat sound','Toggle cat sound'],
+  theme:['Light or dark theme','Toggle colour theme'],
+  top:['Back to top','Back to top']
+ },
+ fa:{
+  fishb:['غذا دادن به گربه (کلید F)','غذا دادن به گربه'],
+  skinb:['تغییر رنگ گربه','تغییر رنگ گربه'],
+  sndb:['فعال یا غیرفعال کردن صدا','فعال یا غیرفعال کردن صدای گربه'],
+  theme:['حالت روشن یا تاریک','تغییر پوسته رنگی'],
+  top:['بازگشت به بالا','بازگشت به بالای صفحه']
+ }
+};
+function tr(){
+ const L=lang();
+ for(const k in TT[L]){
+  const e=document.getElementById(k);
+  if(e){e.title=TT[L][k][0];e.setAttribute('aria-label',TT[L][k][1]);}
+ }
+}
 tr();const langRoot=document.getElementById('root');if(langRoot)new MutationObserver(()=>{tr();main.say(lang()==='fa'?'میو! فارسی شد':'meow! English now')}).observe(langRoot,{attributes:true,attributeFilter:['lang']});
 })();
