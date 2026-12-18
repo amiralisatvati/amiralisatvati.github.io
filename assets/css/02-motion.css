@@ -1,0 +1,52 @@
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.hero h1 em{background:linear-gradient(90deg,var(--acc),#f2a65a,var(--acc2),var(--acc));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:300% 0}}
+.blob{animation:morph 9s ease-in-out infinite,floaty 6s ease-in-out infinite;box-shadow:0 30px 60px rgba(228,87,46,.25)}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/45% 40% 60% 55%}50%{border-radius:58% 42% 40% 60%/55% 60% 40% 45%}}
+@keyframes floaty{50%{transform:translateY(-14px)}}
+#type{color:var(--acc2);font-weight:700;min-height:1.7em;display:block;margin-bottom:10px}
+#type::after{content:"|";margin-inline-start:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:50}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(228,87,46,.13),transparent 65%);transform:translate(-50%,-50%);z-index:0;transition:left .15s,top .15s}
+.card{transform-style:preserve-3d;will-change:transform}
+.tag{transition:.2s}.card:hover .tag{background:var(--acc2);color:#fff}
+.btn.p{position:relative;overflow:hidden}
+.btn.p::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sheen 3.2s infinite}
+@keyframes sheen{to{left:140%}}
+.band .btn{animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,221,0,.55)}70%{box-shadow:0 0 0 16px rgba(255,221,0,0)}100%{box-shadow:0 0 0 0 rgba(255,221,0,0)}}
+nav ul a{position:relative}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--acc);transition:.25s}
+nav ul a:hover::after{width:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(hover:none){#glow{display:none}}
+
+#cat{position:fixed;bottom:0;left:40px;width:84px;height:62px;z-index:40;cursor:pointer;pointer-events:auto;will-change:transform;user-select:none}
+#cat svg{width:100%;height:100%;overflow:visible}
+#cat .flip{transform-origin:50% 50%;transition:transform .15s}
+#cat .leg{transform-box:fill-box;transform-origin:50% 0}
+#cat.walk .l1,#cat.walk .l4{animation:leg .32s ease-in-out infinite}
+#cat.walk .l2,#cat.walk .l3{animation:leg .32s ease-in-out infinite reverse}
+@keyframes leg{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}}
+#cat .tail{transform-box:fill-box;transform-origin:10% 90%;animation:tail 1.6s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(18deg)}}
+#cat.jump .body{animation:stretch .6s ease-out}
+@keyframes stretch{40%{transform:scale(1.12,.88)}}
+#cat .z{display:none;font:700 14px sans-serif;fill:var(--acc2)}
+#cat.sleep .z{display:block;animation:zz 2s infinite}
+#cat.sleep .eyeo{display:none}#cat:not(.sleep) .eyec{display:none}
+@keyframes zz{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+#bubble{position:absolute;bottom:68px;left:50%;transform:translateX(-50%) scale(0);background:#fff;color:#1c1917;border:1.5px solid #1c1917;border-radius:12px;padding:3px 10px;font:700 .8rem Inter,sans-serif;white-space:nowrap;transition:.2s}
+#bubble.show{transform:translateX(-50%) scale(1)}
+#theme{position:fixed;right:18px;bottom:18px;z-index:45;width:46px;height:46px;border-radius:50%;padding:0;font-size:1.2rem}
+body.dark{--bg:#14110f;--ink:#f3ede4;--mut:#b2a99d;--line:#2d2723;--card:#1d1916;--acc2:#5fc4cf}
+body.dark nav{background:rgba(20,17,15,.92)}
+body.dark .band{background:#241f1b}
+body.dark .tag{background:#233a3d;color:#8fe0e8}
+body.dark #bubble{background:#1d1916;color:#f3ede4;border-color:#f3ede4}
+.confetti{position:fixed;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall 1.4s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.paw{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--acc);opacity:.35;z-index:1;pointer-events:none;animation:paw 1.8s forwards}
+@keyframes paw{to{opacity:0}}
