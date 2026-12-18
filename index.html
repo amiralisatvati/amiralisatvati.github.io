@@ -1,229 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl" id="root">
 <head>
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="/assets/js/00-clean-url.js"></script>
-<title>امیرعلی سطوتی | آمار و تحلیل داده</title>
-<meta name="description" content="دانشجوی کارشناسی آمار دانشگاه فردوسی مشهد، علاقه‌مند به تحلیل آماری، برنامه‌نویسی با R و Python و مصورسازی داده با Power BI.">
-<link rel="canonical" href="https://amiralisatvati.github.io/">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="امیرعلی سطوتی | آمار و تحلیل داده">
-<meta property="og:description" content="نمونه‌کارهای دانشگاهی و عملی در آمار، تحلیل داده، R، Python و Power BI.">
-<meta property="og:url" content="https://amiralisatvati.github.io/">
-<meta property="og:image" content="https://amiralisatvati.github.io/assets/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="امیرعلی سطوتی | آمار و تحلیل داده">
-<meta name="twitter:description" content="نمونه‌کارهای آمار، تحلیل داده، برنامه‌نویسی و مصورسازی داده.">
-<meta name="twitter:image" content="https://amiralisatvati.github.io/assets/og-image.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Amir Ali Satvati","url":"https://amiralisatvati.github.io/","email":"mailto:amirali.satvati@gmail.com","sameAs":["https://github.com/amiralisatvati","https://linkedin.com/in/amirali-satvati"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Ferdowsi University of Mashhad"},"knowsAbout":["Statistics","R programming","Python","Power BI","Data analysis","Data visualization"]}
-</script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon-cat.svg">
-<link rel="alternate icon" type="image/png" href="/assets/icon-192x192.png">
-<link rel="apple-touch-icon" href="/assets/icon-192x192.png">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#faf7f2">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/01-base.css">
-<link rel="stylesheet" href="assets/css/02-motion.css">
-<link rel="stylesheet" href="assets/css/03-widgets.css">
-<link rel="stylesheet" href="assets/css/04-cat.css">
-<link rel="stylesheet" href="assets/css/05-theme.css">
-<link rel="stylesheet" href="assets/css/10-cat-polish.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>امیرعلی سطوتی | آمار و تحلیل داده</title>
+  <meta name="description" content="نمونه‌کارهای امیرعلی سطوتی در تحلیل آماری، تحلیل داده، Power BI، R و Python.">
+  <link rel="canonical" href="https://amiralisatvati.github.io/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="امیرعلی سطوتی | آمار و تحلیل داده">
+  <meta property="og:description" content="پرتفولیوی پروژه‌های آماری، تحلیل داده و هوش تجاری امیرعلی سطوتی.">
+  <meta property="og:url" content="https://amiralisatvati.github.io/">
+  <meta property="og:image" content="https://amiralisatvati.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="امیرعلی سطوتی | آمار و تحلیل داده">
+  <meta name="twitter:description" content="پروژه‌ها و توانایی‌ها در آمار، تحلیل داده، Power BI، R و Python.">
+  <meta name="twitter:image" content="https://amiralisatvati.github.io/assets/og-image.jpg">
+  <meta name="theme-color" content="#faf8f5">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon-cat.svg">
+  <link rel="alternate icon" type="image/png" href="/assets/icon-192x192.png">
+  <link rel="apple-touch-icon" href="/assets/icon-192x192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/09-minimal.css">
+  <link rel="stylesheet" href="/assets/css/11-portfolio.css">
+  <script src="/assets/js/00-clean-url.js"></script>
+  <script src="/assets/js/01-i18n.js" defer></script>
+  <script src="/assets/js/07-nav.js" defer></script>
+  <script src="/assets/js/08-minimal.js" defer></script>
+  <script src="/assets/js/11-portfolio.js" defer></script>
+  <script src="/pwa-setup.js" defer></script>
 </head>
 <body>
+  <nav aria-label="ناوبری اصلی" data-i18n-aria="portfolio_nav_aria">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/" aria-label="صفحه اصلی امیرعلی">امیرعلی<span>.</span></a>
+      <ul class="desktop-nav">
+        <li><a href="#about" data-i18n="portfolio_nav_about">درباره</a></li>
+        <li><a href="#skills" data-i18n="portfolio_nav_skills">مهارت‌ها</a></li>
+        <li><a href="#projects" data-i18n="portfolio_nav_projects">پروژه‌ها</a></li>
+        <li><a href="#notes" data-i18n="portfolio_nav_notes">جزوه‌ها</a></li>
+        <li><a href="#contact" data-i18n="portfolio_nav_contact">تماس</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="accent-picker" role="group" aria-label="انتخاب رنگ تأکیدی" data-i18n-aria="portfolio_accent_group">
+          <button class="accent-swatch" type="button" data-accent="#bd5b3e" style="--swatch:#bd5b3e" aria-label="رنگ آجری" data-i18n-aria="portfolio_accent_terracotta" aria-pressed="true"></button>
+          <button class="accent-swatch" type="button" data-accent="#267c78" style="--swatch:#267c78" aria-label="رنگ سبزآبی" data-i18n-aria="portfolio_accent_teal" aria-pressed="false"></button>
+          <button class="accent-swatch" type="button" data-accent="#7856a6" style="--swatch:#7856a6" aria-label="رنگ بنفش" data-i18n-aria="portfolio_accent_violet" aria-pressed="false"></button>
+          <button class="accent-swatch" type="button" data-accent="#c45172" style="--swatch:#c45172" aria-label="رنگ رز" data-i18n-aria="portfolio_accent_rose" aria-pressed="false"></button>
+        </div>
+        <button class="utility-btn" id="lang" type="button" aria-label="تغییر زبان به انگلیسی">EN</button>
+        <button class="utility-btn" id="theme" type="button" title="حالت روشن یا تاریک" aria-label="تغییر پوسته رنگی" data-i18n-aria="portfolio_theme_aria" aria-pressed="false">☾</button>
+        <button class="utility-btn menu-btn" id="burger" type="button" aria-label="باز کردن منو" data-i18n-aria="portfolio_menu_aria" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div id="mmenu">
+        <a href="#about" data-i18n="portfolio_nav_about">درباره</a>
+        <a href="#skills" data-i18n="portfolio_nav_skills">مهارت‌ها</a>
+        <a href="#projects" data-i18n="portfolio_nav_projects">پروژه‌ها</a>
+        <a href="#notes" data-i18n="portfolio_nav_notes">جزوه‌ها</a>
+        <a href="#contact" data-i18n="portfolio_nav_contact">تماس</a>
+        <a href="/certificates.html" data-i18n="portfolio_nav_certificates">گواهی‌ها</a>
+      </div>
+    </div>
+  </nav>
 
-<div id="pre"><b>&lt;/&gt;</b><i id="prebar"></i><small id="pret">0%</small></div>
-<canvas id="net" aria-hidden="true"></canvas><div id="ring" aria-hidden="true"></div><div id="toast" role="status" aria-live="polite"></div>
-<div class="swatches" title="رنگ تأکیدی" aria-label="انتخاب رنگ تأکیدی"><button style="background:#e4572e" data-c="#e4572e"></button><button style="background:#1f6f78" data-c="#1f6f78"></button><button style="background:#7c4dff" data-c="#7c4dff"></button><button style="background:#d81b60" data-c="#d81b60"></button></div>
-<button class="btn" id="top" title="بازگشت به بالا" aria-label="بازگشت به بالای صفحه">&uarr;</button>
-<div id="pal" role="dialog" aria-modal="true" aria-label="فهرست فرمان‌ها"><div class="box"><label class="sr-only" for="pin" data-i18n="cmd_search_label">جست‌وجوی فرمان‌ها</label><input id="pin" placeholder="جست‌وجوی فرمان… (Ctrl/⌘ + K)" data-i18n-placeholder="cmd_placeholder" autocomplete="off"><ul id="plist"></ul></div></div>
-<div id="cattools"><button class="btn" id="fishb" type="button" title="غذا دادن به گربه" aria-label="غذا دادن به گربه">&#128031;</button><button class="btn" id="skinb" type="button" title="تغییر رنگ گربه" aria-label="تغییر رنگ گربه">&#127912;</button><button class="btn" id="sndb" type="button" title="صدای گربه" aria-label="فعال یا غیرفعال کردن صدای گربه">&#128266;</button></div><div id="bar"></div><div id="glow"></div>
-<div id="cat" title="Meow!"><div id="bubble">meow!</div>
-<svg viewBox="0 0 84 62"><g class="flip" id="flip"><g class="body">
-<path class="tail" d="M10 36 C-4 30 -2 12 8 14" fill="none" stroke="#e4572e" stroke-width="6" stroke-linecap="round"/>
-<rect class="leg l1" x="18" y="40" width="7" height="18" rx="3.5" fill="#c8431d"/>
-<rect class="leg l2" x="28" y="40" width="7" height="18" rx="3.5" fill="#e4572e"/>
-<rect class="leg l3" x="50" y="40" width="7" height="18" rx="3.5" fill="#c8431d"/>
-<rect class="leg l4" x="60" y="40" width="7" height="18" rx="3.5" fill="#e4572e"/>
-<ellipse cx="38" cy="36" rx="30" ry="15" fill="#e4572e"/>
-<path d="M26 24 q4 6 0 12 M38 22 q4 7 0 14 M50 24 q4 6 0 12" stroke="#c8431d" stroke-width="3" fill="none" stroke-linecap="round"/>
-<circle cx="68" cy="26" r="13" fill="#e4572e"/>
-<path d="M58 17 L58 5 L68 13Z M72 13 L80 5 L80 18Z" fill="#e4572e"/>
-<path d="M60 14 L60 9 L65 13Z M75 13 L78 9 L78 16Z" fill="#f2a65a"/>
-<g class="eyeo"><circle cx="64" cy="25" r="2.4" fill="#1c1917"/><circle cx="74" cy="25" r="2.4" fill="#1c1917"/></g>
-<g class="eyec"><path d="M61.5 25 h5 M71.5 25 h5" stroke="#1c1917" stroke-width="2" stroke-linecap="round"/></g>
-<path d="M67 29 l2 2 l2 -2Z" fill="#1c1917"/>
-<path d="M59 30 h-8 M59 33 h-7 M79 30 h8 M79 33 h7" stroke="#1c1917" stroke-width=".8"/>
-</g></g>
-<text class="z" x="58" y="0">z</text><text class="z" x="68" y="-8" style="animation-delay:.6s">Z</text>
-</svg></div>
-<button class="btn" id="theme" title="حالت روشن یا تاریک" aria-label="تغییر پوسته رنگی">&#127769;</button>
+  <main>
+    <header class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="portfolio_hero_kicker">آمار · تحلیل داده · هوش تجاری</p>
+        <h1 id="hero-title">
+          <span data-i18n="portfolio_hero_greeting">سلام، من</span>
+          <em data-i18n="portfolio_hero_name">امیرعلی سطوتی</em>
+        </h1>
+        <p class="hero-intro" data-i18n="portfolio_hero_intro">دانشجوی کارشناسی آمار در دانشگاه فردوسی مشهد؛ علاقه‌مند به تبدیل داده به بینش قابل‌استفاده با روش‌های آماری، R، Python و Power BI.</p>
+        <div class="hero-actions">
+          <a class="btn primary-btn" href="#projects" data-i18n="portfolio_hero_projects">مشاهده پروژه‌ها</a>
+          <a class="text-link" href="https://github.com/amiralisatvati" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="text-link" href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+        <p class="availability" data-i18n="portfolio_availability">آماده بررسی فرصت‌های کارآموزی و موقعیت‌های ابتدایی تحلیل داده و BI هستم.</p>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="/assets/profile.jpg" alt="تصویر پرتره امیرعلی سطوتی" fetchpriority="high" decoding="async">
+      </div>
+    </header>
 
+    <section class="section section-muted" id="about">
+      <div class="wrap">
+        <p class="section-kicker" data-i18n="portfolio_about_kicker">معرفی کوتاه</p>
+        <h2 data-i18n="portfolio_about_title">تمرکز من روی حل مسئله با داده است.</h2>
+        <p class="section-intro" data-i18n="portfolio_about_text">در پروژه‌های دانشگاهی و شخصی، از تحلیل آماری و برنامه‌نویسی تا ساخت داشبورد و گزارش‌های قابل‌فهم کار کرده‌ام. به مسئله، روش تحلیل و نحوه ارائه نتیجه به‌اندازه خود کدنویسی توجه می‌کنم.</p>
+        <div class="facts">
+          <div><span data-i18n="portfolio_fact_degree_label">تحصیلات</span><strong data-i18n="portfolio_fact_degree">کارشناسی آمار</strong></div>
+          <div><span data-i18n="portfolio_fact_university_label">دانشگاه</span><strong data-i18n="portfolio_fact_university">دانشگاه فردوسی مشهد</strong></div>
+          <div><span data-i18n="portfolio_fact_focus_label">حوزه مورد علاقه</span><strong data-i18n="portfolio_fact_focus">تحلیل داده و هوش تجاری</strong></div>
+        </div>
+      </div>
+    </section>
 
-<nav aria-label="ناوبری اصلی"><div class="wrap">
-<a href="#" class="logo">امیرعلی<i>.</i></a>
-<ul>
-<li><a href="#about" data-i18n="n_about">About</a></li>
-<li><a href="#skills" data-i18n="n_skills">Skills</a></li>
-<li><a href="#projects" data-i18n="n_projects">Projects</a></li>
-<li><a href="/certificates.html" data-i18n="n_certs">Certificates</a></li>
-<li><a href="/resources.html" data-i18n="n_res">منابع آموزشی</a></li>
-<li><a href="#articles" data-i18n="nav_articles">جزوه‌ها</a></li>
-<li><a href="#contact" data-i18n="ct_t">تماس</a></li>
-<li><a href="#education" data-i18n="n_edu">Education</a></li>
-</ul>
-<div style="display:flex;gap:8px"><a class="btn" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener">&#9749;</a><button class="btn" id="lang" type="button" aria-label="Switch language">FA</button><button class="btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button></div>
-</div></nav>
-<div id="mmenu" aria-label="منوی موبایل"><a href="#about" data-i18n="n_about">درباره من</a><a href="#skills" data-i18n="n_skills">مهارت‌ها</a><a href="#projects" data-i18n="n_projects">پروژه‌ها</a><a href="#articles" data-i18n="nav_articles">جزوه‌ها</a><a href="#contact" data-i18n="ct_t">تماس</a><a href="/certificates.html" data-i18n="n_certs">گواهی‌ها</a><a href="/resources.html" data-i18n="n_res">منابع آموزشی</a><a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener">☕ حمایت مالی</a></div>
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="portfolio_skills_kicker">ابزارها و توانایی‌ها</p>
+            <h2 data-i18n="portfolio_skills_title">مهارت‌ها</h2>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-item">
+            <h3 data-i18n="portfolio_skill_programming">برنامه‌نویسی</h3>
+            <p>R · Python · RStudio · Jupyter · R Markdown</p>
+          </article>
+          <article class="skill-item">
+            <h3 data-i18n="portfolio_skill_statistics">روش‌های آماری</h3>
+            <p data-i18n="portfolio_skill_statistics_text">رگرسیون · آزمون فرض · آمار ناپارامتری · شبیه‌سازی · آمار چندمتغیره</p>
+          </article>
+          <article class="skill-item">
+            <h3 data-i18n="portfolio_skill_bi">هوش تجاری و گزارش‌سازی</h3>
+            <p>Power BI · DAX · Excel · HTML Reports · Data Visualization</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<div class="wrap hero">
-<div>
-<small data-i18n="h_tag">Statistics · Data Analysis · Data Science</small>
-<span id="type"></span>
-<h1><span data-i18n="h_hi">Hi, I'm</span> <em data-i18n="h_name">Amir Ali Satvati</em></h1>
-<p data-i18n="h_desc">Final-year B.Sc. Statistics student at Ferdowsi University of Mashhad. I analyze data with R, Python and Power BI, and I'm looking for internships or entry-level roles in data analysis and data science.</p>
-<div class="row">
-<a class="btn p" href="/projects.html" data-i18n="h_btn1">View Projects</a>
-<a class="btn" href="https://github.com/amiralisatvati" target="_blank" rel="noopener">GitHub</a>
-<a class="btn" href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener">LinkedIn</a>
-</div>
-<div class="mini"><div><b class="c2" data-t="12">0</b><span data-i18n="m1">Public repos</span></div><div><b class="c2" data-t="10">0</b><span data-i18n="m2">Certificates</span></div><div><b class="c2" data-t="6">0</b><span data-i18n="m3">Featured projects</span></div></div>
-<div class="status"><i></i><span data-i18n="m4">Open to internships and entry-level roles</span></div></div>
-<div class="blob"><img src="/assets/profile.jpg" alt="تصویر پرتره امیرعلی سطوتی" fetchpriority="high" decoding="async" onerror="var p=this.parentNode;this.remove();p.textContent='AS'"></div>
-</div>
+    <section class="section section-muted" id="projects">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="portfolio_projects_kicker">نمونه‌کارهای منتخب</p>
+            <h2 data-i18n="portfolio_projects_title">پروژه‌ها</h2>
+          </div>
+          <a class="text-link all-projects" href="/projects.html" data-i18n="portfolio_all_projects">همه پروژه‌ها ↗</a>
+        </div>
+        <div class="projects-grid">
+          <a class="project-item" href="https://tahlilgary.com/powerbi-portfolio/project/hr-management-amirali-satvati" target="_blank" rel="noopener noreferrer">
+            <span class="project-type">Power BI · DAX</span>
+            <h3 data-i18n="portfolio_project_hr_title">داشبورد تحلیل منابع انسانی</h3>
+            <p data-i18n="portfolio_project_hr_text">داشبوردی تعاملی با داده‌های نمونه برای بررسی شاخص‌های نیروی انسانی، جذب و وضعیت کارکنان.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-item" href="https://github.com/amiralisatvati/RView" target="_blank" rel="noopener noreferrer">
+            <span class="project-type">R · HTML</span>
+            <h3 data-i18n="portfolio_project_rview_title">RView — بسته گزارش‌سازی برای R</h3>
+            <p data-i18n="portfolio_project_rview_text">بسته‌ای برای ساخت گزارش‌های HTML ساختاریافته و تعاملی از اشیای R با پشتیبانی فارسی و انگلیسی.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-item" href="https://github.com/amiralisatvati/quantile-regression-presentation-v2" target="_blank" rel="noopener noreferrer">
+            <span class="project-type">Statistics · Interactive</span>
+            <h3 data-i18n="portfolio_project_quantile_title">ارائه تعاملی رگرسیون کوانتایل</h3>
+            <p data-i18n="portfolio_project_quantile_text">ارائه آموزشی ۳۳ اسلایدی با فرمول‌ها، نمودارهای SVG و ناوبری صفحه‌کلید برای توضیح رگرسیون کوانتایل.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-<section id="about"><div class="wrap">
-<h2 data-i18n="n_about">About</h2>
-<p style="color:var(--mut);max-width:780px" data-i18n="a_text">I have hands-on experience with academic and personal projects covering image processing, web scraping, social network analysis and machine learning. I completed the Commonwealth Bank data analyst virtual experience on Forage (Feb 2025). I also design with Adobe Photoshop and have taught student workshops.</p>
-<div class="hl"><div><small data-i18n="focus_label">حوزه تمرکز</small><span data-i18n="focus_value">آمار و تحلیل داده</span></div><div><small data-i18n="stack_label">ابزارها</small><span>R · Python · Power BI</span></div><div><small data-i18n="university_label">دانشگاه</small><span data-i18n="university_value">فردوسی، مشهد</span></div><div><small data-i18n="career_label">هدف شغلی</small><span data-i18n="career_value">کارآموزی / موقعیت ابتدایی</span></div></div>
-</div></section>
+    <section class="section" id="notes">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="portfolio_notes_kicker">یادداشت‌ها و مطالب دانشگاهی</p>
+            <h2 data-i18n="portfolio_notes_title">جزوه‌های درسی</h2>
+          </div>
+          <a class="text-link all-projects" href="/resources.html" data-i18n="portfolio_all_notes">کتابخانه کامل ↗</a>
+        </div>
+        <div class="notes-grid">
+          <a class="note-item" href="/posts/svm-exam-guide.html">
+            <span data-i18n="portfolio_note_type_ml">یادگیری ماشین</span>
+            <strong data-i18n="portfolio_note_svm">ماشین بردار پشتیبان (SVM)</strong>
+            <small data-i18n="portfolio_note_read">مطالعه جزوه ←</small>
+          </a>
+          <a class="note-item" href="/posts/friedman-test.html">
+            <span data-i18n="portfolio_note_type_stats">آمار ناپارامتری</span>
+            <strong data-i18n="portfolio_note_friedman">آزمون فریدمن</strong>
+            <small data-i18n="portfolio_note_read">مطالعه جزوه ←</small>
+          </a>
+          <a class="note-item" href="/posts/simulation-random-number-generation.html">
+            <span data-i18n="portfolio_note_type_sim">شبیه‌سازی</span>
+            <strong data-i18n="portfolio_note_simulation">تولید اعداد تصادفی و شبیه‌سازی</strong>
+            <small data-i18n="portfolio_note_read">مطالعه جزوه ←</small>
+          </a>
+        </div>
+      </div>
+    </section>
 
+    <section class="section section-muted" id="contact">
+      <div class="wrap contact-row">
+        <div>
+          <p class="section-kicker" data-i18n="portfolio_contact_kicker">ارتباط و همکاری</p>
+          <h2 data-i18n="portfolio_contact_title">درباره یک پروژه صحبت کنیم؟</h2>
+          <p class="section-intro" data-i18n="portfolio_contact_text">برای فرصت‌های شغلی، همکاری در پروژه‌های داده و گفت‌وگو درباره تحلیل آماری، از راه‌های زیر با من در ارتباط باشید.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:amirali.satvati@gmail.com"><span>Email</span>amirali.satvati@gmail.com ↗</a>
+          <a href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>amirali-satvati ↗</a>
+          <a href="https://github.com/amiralisatvati" target="_blank" rel="noopener noreferrer"><span>GitHub</span>amiralisatvati ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<div class="marq" aria-hidden="true"><div id="mq"></div></div>
-
-<section id="skills"><div class="wrap">
-<h2 data-i18n="n_skills">Skills</h2>
-<div class="grid">
-<div class="card"><h3 data-i18n="skill_programming_title">برنامه‌نویسی</h3><p data-i18n="skill_programming_desc">R (RStudio، R Markdown، Shiny، magick، igraph، rvest) و Python (Jupyter، scikit-learn)</p></div>
-<div class="card"><h3 data-i18n="skill_statistics_title">آمار و یادگیری ماشین</h3><p data-i18n="skill_statistics_desc">رگرسیون، آمار استنباطی، شبیه‌سازی مونت‌کارلو، داده‌کاوی، طرح آزمایش‌ها، تحلیل بقا و روش‌های چندمتغیره</p></div>
-<div class="card"><h3 data-i18n="skill_visualization_title">مصورسازی داده</h3><p data-i18n="skill_visualization_desc">داشبورد و شاخص‌های کلیدی عملکرد در Power BI، گزارش‌سازی با R Markdown و HTML، اکسل</p></div>
-<div class="card"><h3 data-i18n="skill_tools_title">ابزارها و طراحی</h3><p data-i18n="skill_tools_desc">Git و GitHub، Jupyter Notebook، Adobe Photoshop و Canva</p></div>
-</div></div></section>
-
-<section id="projects"><div class="wrap">
-<h2 data-i18n="ft_t">Featured Projects</h2>
-<div class="bento">
-<a class="card f big" href="https://github.com/amiralisatvati/quantile-regression-presentation-v2" target="_blank" rel="noopener"><div class="fi">🎞️</div><h3 data-i18n="project_quantile_title">ارائه رگرسیون کوانتایل</h3><p data-i18n="f1">33-slide interactive web presentation on quantile regression for Ferdowsi University: glassmorphism UI, dark/light themes, particle background, keyboard navigation, SVG charts and formulas.</p><div><span class="tag" data-i18n="tag_33slides">۳۳ اسلاید</span><span class="tag">HTML · CSS · JS</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f big" href="https://github.com/amiralisatvati/RView" target="_blank" rel="noopener"><div class="fi">📦</div><h3 data-i18n="project_rview_title">RView — بستهٔ R</h3><p data-i18n="f2">Composable HTML reports for R objects: 30 public functions, 10 insight components and bilingual (Persian/English) help. The README reports 846 testthat expectations and R CMD check with 0 errors and 0 warnings on a pre-release review build.</p><div><span class="tag" data-i18n="tag_rpackage">بستهٔ R</span><span class="tag" data-i18n="tag_846">۸۴۶ آزمون</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f " href="https://amiralisatvati.github.io/noqte-maks/" target="_blank" rel="noopener"><div class="fi">📜</div><h3 data-i18n="project_noqte_title">نقطه‌مکس</h3><p data-i18n="f3">A Persian literary notebook: 35 texts, an offline Hafez fortune (fal) with 10 full ghazals, favourites, share cards and a PWA with service worker. Pure HTML/CSS/JS, no backend.</p><div><span class="tag">PWA</span><span class="tag" data-i18n="tag_persian_rtl">فارسی · راست‌به‌چپ</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f " href="https://github.com/amiralisatvati/Data-Analysis-Project" target="_blank" rel="noopener"><div class="fi">🕸️</div><h3 data-i18n="project_data_r_title">تحلیل داده با R</h3><p data-i18n="f4">Image processing and GIFs with magick, Persian poems scraped from Ganjoor into word clouds, and social network visualisation with igraph.</p><div><span class="tag">R</span><span class="tag">igraph</span><span class="tag">rvest</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f " href="https://github.com/amiralisatvati/university-simulation-project" target="_blank" rel="noopener"><div class="fi">🎲</div><h3 data-i18n="project_simulation_title">شبیه‌سازی با R</h3><p data-i18n="f5">R Markdown reports on random-number generation and the inverse-transform and Box–Muller methods, rendered to HTML.</p><div><span class="tag">R Markdown</span><span class="tag" data-i18n="tag_simulation">شبیه‌سازی</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-<a class="card f " href="https://github.com/amiralisatvati/ml-course-maktabkhooneh" target="_blank" rel="noopener"><div class="fi">🤖</div><h3 data-i18n="project_ml_title">دوره یادگیری ماشین</h3><p data-i18n="f6">Python notebooks on supervised and unsupervised learning, model evaluation and scikit-learn from the Maktabkhooneh course.</p><div><span class="tag">Python</span><span class="tag">scikit-learn</span></div><span class="go" data-i18n="f_open">Open ↗</span></a>
-</div>
-<p style="margin-top:26px"><a class="btn" href="https://github.com/amiralisatvati?tab=repositories" target="_blank" rel="noopener" data-i18n="p_all">All repositories →</a></p>
-</div></section>
-
-
-<section id="articles"><div class="wrap">
-<h2 data-i18n="articles_title">مقاله‌ها و جزوه‌های درسی</h2>
-<p style="color:var(--mut);max-width:780px;margin-bottom:22px" data-i18n="articles_intro">جزوه‌ها و مقاله‌هایی که برای درس‌های دانشگاهی و مرور مباحث آمار، شبیه‌سازی و یادگیری ماشین آماده کرده‌ام.</p>
-<div class="grid">
-<a class="card" href="/posts/svm-exam-guide.html"><h3 data-i18n="article_svm_title">جزوه جامع ماشین بردار پشتیبان (SVM)</h3><p data-i18n="article_svm_desc">مفاهیم مرز تصمیم، حاشیه، کرنل و نمونه‌های امتحانی.</p><span class="tag" data-i18n="tag_ml">یادگیری ماشین</span></a>
-<a class="card" href="/posts/nonparametric-tests.html"><h3 data-i18n="article_nonparam_title">مروری بر آزمون‌های ناپارامتری</h3><p data-i18n="article_nonparam_desc">انتخاب آزمون مناسب با توجه به نوع داده و طرح مطالعه.</p><span class="tag" data-i18n="tag_statistics">آمار</span></a>
-<a class="card" href="/posts/spearman-kendall-full.html"><h3 data-i18n="article_rank_title">همبستگی رتبه‌ای اسپیرمن و کندال</h3><p data-i18n="article_rank_desc">تعریف، محاسبه و تفسیر ضرایب همبستگی رتبه‌ای.</p><span class="tag" data-i18n="tag_multivar">آمار چندمتغیره</span></a>
-<a class="card" href="/posts/hotelling-t2.html"><h3 data-i18n="article_hotelling_title">آزمون هتلینگ T²</h3><p data-i18n="article_hotelling_desc">مقایسه بردارهای میانگین و نواحی اطمینان چندمتغیره.</p><span class="tag" data-i18n="tag_multivar">آمار چندمتغیره</span></a>
-<a class="card" href="/posts/simulation-random-number-generation.html"><h3 data-i18n="article_simulation_title">تولید اعداد تصادفی و شبیه‌سازی</h3><p data-i18n="article_simulation_desc">مولدهای هم‌نهشتی خطی، تبدیل معکوس و باکس–مولر.</p><span class="tag" data-i18n="tag_simulation">شبیه‌سازی</span></a>
-<a class="card" href="/posts/feature-space-clustering.html"><h3 data-i18n="article_clustering_title">فضای ویژگی و خوشه‌بندی</h3><p data-i18n="article_clustering_desc">خوشه‌بندی، DBSCAN، تشخیص نقاط پرت و مهندسی ویژگی.</p><span class="tag" data-i18n="tag_ml">یادگیری ماشین</span></a>
-</div>
-<p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-<a class="btn p" href="/resources.html" data-i18n="articles_library">ورود به کتابخانه جزوه‌ها</a>
-<a class="btn" href="/posts/" data-i18n="articles_archive">آرشیو همه مقاله‌ها</a>
-</p>
-</div></section>
-
-<section id="live"><div class="wrap live">
-<h2 data-i18n="live_title">آخرین مخازن در GitHub</h2>
-<div class="live-info" id="ginfo"><span id="greet"></span><span><span data-i18n="live_repos">مخازن عمومی:</span> <b id="rc">12</b></span><span><span data-i18n="live_time">ساعت مشهد:</span> <b id="clock">--:--</b></span><span style="display:none">بازدیدها: <b id="visits">۱</b></span></div>
-<div class="chips" id="chips"></div>
-<div class="grid" id="repos"><div class="card"><p data-i18n="live_loading">در حال دریافت اطلاعات GitHub…</p></div></div>
-</div></section>
-
-<section id="journey"><div class="wrap">
-<h2 data-i18n="journey_title">مسیر تحصیلی و حرفه‌ای</h2>
-<div class="tl">
-<div><small>2023 – 2024</small><h3 data-i18n="journey_association">انجمن علمی آمار</h3><p data-i18n="journey_association_desc">در برگزاری رویدادها و کارگاه‌های علمی دانشگاه فردوسی مشهد مشارکت داشتم.</p></div>
-<div><small>اوت ۲۰۲۴</small><h3 data-i18n="journey_python">پایتون برای علم داده</h3><p data-i18n="journey_python_desc">دوره ۱۲ ساعته با پارس پژوهان.</p></div>
-<div><small>فوریه ۲۰۲۵</small><h3 data-i18n="journey_forage">تجربه تحلیلگر داده در Commonwealth Bank</h3><p data-i18n="journey_forage_desc">تجربه مجازی Forage؛ تجمیع داده، ناشناس‌سازی و طراحی مدل داده.</p></div>
-<div><small>Now</small><h3 data-i18n="journey_degree">دانشجوی کارشناسی آمار</h3><p data-i18n="journey_degree_desc">در حال توسعه پروژه با R، Python و Power BI و جست‌وجوی فرصت‌های کارآموزی و شغلی ابتدایی.</p></div>
-</div></div></section>
-
-
-
-<section id="education"><div class="wrap">
-<h2 data-i18n="n_edu">Education &amp; Activities</h2>
-<div class="grid">
-<div class="card"><h3 data-i18n="education_degree">کارشناسی آمار — دانشگاه فردوسی مشهد</h3><p data-i18n="e1">8th-semester student. Key courses: Survival Analysis, Simulation, Continuous Multivariate Methods II, Data Mining, Statistical Quality Control, Regression I.</p></div>
-<div class="card"><h3 data-i18n="e2t">Statistics Student Association</h3><p data-i18n="e2">Active member; helped organize scientific events and workshops (2023–2024). Photoshop workshop instructor at the Summer Business School, University of Mazandaran.</p></div>
-<div class="card"><h3 data-i18n="n_certs">Certificates</h3><p data-i18n="e3">Python, R, Power BI, Generative AI for data analysis and more.</p><p style="margin-top:12px"><a class="btn p" href="/certificates.html" data-i18n="e3b">See certificates list</a></p></div>
-</div></div></section>
-
-
-<section id="skills2"><div class="wrap">
-<h2 data-i18n="sk2_t">Activities &amp; Soft Skills</h2>
-<div class="grid">
-<div class="card"><h3 data-i18n="soft_graphic">طراحی گرافیک</h3><p data-i18n="soft_graphic_desc">طراحی با Adobe Photoshop و تدریس کارگاه فتوشاپ در مدرسه تابستانه کسب‌وکار دانشگاه مازندران.</p></div>
-<div class="card"><h3 data-i18n="soft_team">کار تیمی و مدیریت زمان</h3><p data-i18n="soft_team_desc">عضویت فعال در انجمن علمی آمار دانشگاه فردوسی مشهد و همکاری در فعالیت‌های علمی (۲۰۲۳ تا ۲۰۲۴).</p></div>
-<div class="card"><h3 data-i18n="soft_learning">یادگیری مستقل</h3><p data-i18n="soft_learning_desc">پیگیری دوره‌ها و کارگاه‌های تکمیلی؛ دوره یادگیری ماشین مکتب‌خونه.</p></div>
-<div class="card"><h3 data-i18n="soft_courses">دروس و زمینه‌های تکمیلی</h3><p data-i18n="soft_courses_desc">احتمال ۳، آمار ریاضی ۳، نمونه‌گیری ۳، فرایندهای تصادفی، روش تحقیق و زبان تخصصی آمار.</p></div>
-</div></div></section>
-
-<section id="certs"><div class="wrap">
-<h2 data-i18n="n_certs">Certificates</h2>
-<div class="cl">
-<div><b data-i18n="cert_forage">تجربه مجازی مقدماتی علم داده</b><span>Commonwealth Bank / Forage · فوریه ۲۰۲۵</span></div>
-<div><b data-i18n="cert_python">پایتون برای علم داده</b><span>پارس پژوهان · ۱۲ ساعت · اوت ۲۰۲۴</span></div>
-<div><b data-i18n="cert_data_python">کارگاه تحلیل داده با Python</b><span>دانشگاه ولی‌عصر رفسنجان · ۱۲ ساعت</span></div>
-<div><b data-i18n="cert_r">کارگاه برنامه‌نویسی R در RStudio</b><span>دانشگاه فردوسی مشهد · ۱۲ ساعت</span></div>
-<div><b data-i18n="cert_powerbi">کارگاه Power BI</b><span>سومین سمینار علم داده، دانشگاه فردوسی مشهد · ۴ ساعت</span></div>
-<div><b data-i18n="cert_ai">هوش مصنوعی مولد برای تحلیل آماری داده</b><span>سومین سمینار علم داده · ۴ ساعت</span></div>
-<div><b data-i18n="cert_powerbi_ai">یادگیری سریع‌تر Power BI با کمک هوش مصنوعی</b><span>مکتب‌خونه · ۳۱ ساعت</span></div>
-<div><b data-i18n="cert_problem">هنر حل مسئله با داده</b><span>مکتب‌خونه · ۱۲ ساعت</span></div>
-<div><b data-i18n="cert_summer">مدرسه تابستانه کسب‌وکار</b><span>دانشگاه مازندران · ۴۰ ساعت · مهارت نرم، ایده‌پردازی، مدیریت و بازاریابی</span></div>
-<div><b data-i18n="cert_canva">کارگاه انیمیشن‌سازی با Canva</b><span>شاخه دانشجویی IEEE، دانشگاه شهید بهشتی</span></div>
-</div>
-<p style="margin-top:18px"><a class="btn p" href="/certificates.html" data-i18n="e3b">See certificates list</a></p>
-</div></section>
-
-<section id="contact"><div class="wrap">
-<h2 data-i18n="ct_t">Contact</h2>
-<div class="contact">
-<a href="mailto:amirali.satvati@gmail.com"><span>✉️</span><span><b data-i18n="contact_email">ایمیل</b>amirali.satvati@gmail.com</span></a>
-<a href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener"><span>💼</span><span><b>LinkedIn</b>amirali-satvati</span></a>
-<a href="https://github.com/amiralisatvati" target="_blank" rel="noopener"><span>🐙</span><span><b>GitHub</b>amiralisatvati</span></a>
-<button id="cpmail"><span>📋</span><span><b data-i18n="contact_copy">کپی</b><span data-i18n="contact_email_address">نشانی ایمیل</span></span></button>
-<a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener"><span>☕</span><span><b data-i18n="contact_support">حمایت</b>Coffeebede</span></a>
-<div style="padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card)"><b style="font-size:.8rem;color:var(--mut)" data-i18n="contact_location">موقعیت</b><span data-i18n="contact_mashhad">مشهد، ایران</span></div>
-</div></div></section>
-
-<section><div class="wrap"><div class="band">
-<h2 data-i18n="d_t">Support my work</h2>
-<p data-i18n="d_d">If you find my projects or resources useful, you can buy me a coffee.</p>
-<a class="btn" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener">&#9749; حمایت مالی</a>
-</div></div></section>
-
-<footer><div class="wrap fg"><div>&copy; Amir Ali Satvati · Mashhad, Iran<br><small style="color:var(--mut)" data-i18n="footer_note">ساخته‌شده با HTML، CSS و JavaScript و همراهی یک گربه پرمشغله 🐈</small></div><div class="fl"><a href="mailto:amirali.satvati@gmail.com" data-i18n="contact_email">ایمیل</a><a href="https://github.com/amiralisatvati" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/amirali-satvati" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener">Coffeebede</a></div></div></footer>
-
-<script src="assets/js/01-i18n.js" defer></script>
-<script src="assets/js/02-effects.js" defer></script>
-<script src="assets/js/03-theme-fun.js" defer></script>
-<script src="assets/js/04-widgets.js" defer></script>
-<script src="assets/js/05-cat.js" defer></script>
-<script src="assets/js/06-contact.js" defer></script>
-<script src="assets/js/07-nav.js" defer></script>
-  <script src="/pwa-setup.js" defer></script>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span data-i18n="portfolio_footer">امیرعلی سطوتی · پرتفولیوی آمار و تحلیل داده</span>
+      <div class="more-links">
+        <a href="/certificates.html" data-i18n="portfolio_footer_certificates">گواهی‌ها</a>
+        <a href="/posts/" data-i18n="portfolio_footer_archive">آرشیو مقاله‌ها</a>
+        <a href="/resources.html" data-i18n="portfolio_footer_library">کتابخانه جزوه‌ها</a>
+      </div>
+    </div>
+  </footer>
+  <span id="accent-status" class="sr-only" aria-live="polite"></span>
 </body>
 </html>
