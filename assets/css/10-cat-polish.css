@@ -364,3 +364,20 @@ footer .fl a:hover { color:var(--acc); }
   .reveal { opacity:1 !important; transform:none !important; }
   .blob { animation:none !important; }
 }
+
+
+/* Keep the dark palette tied to the selected accent instead of fixed purple/blue hues. */
+body.dark::before {
+  background:
+    radial-gradient(42% 42% at 18% 18%,color-mix(in srgb,var(--acc) 30%,transparent),transparent 72%),
+    radial-gradient(34% 34% at 82% 18%,color-mix(in srgb,var(--acc2) 28%,transparent),transparent 72%),
+    radial-gradient(40% 40% at 70% 86%,color-mix(in srgb,var(--acc3) 24%,transparent),transparent 72%) !important;
+}
+body.dark .blob {
+  background:conic-gradient(from 160deg,var(--acc),var(--acc3),var(--acc2),var(--acc)) !important;
+}
+h2::after {
+  background:linear-gradient(90deg,var(--acc),var(--acc3),var(--acc2)) !important;
+}
+.skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:620px) { .skills-grid { grid-template-columns:1fr; } }
