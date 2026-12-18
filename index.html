@@ -140,6 +140,9 @@
       <div class="wrap">
         <p class="section-kicker" data-i18n="portfolio_skills_kicker">ابزارها و توانایی‌ها</p>
         <h2 data-i18n="portfolio_skills_title">مهارت‌ها</h2>
+        <div class="marq skill-marq" data-i18n-aria="skills_marquee_aria" aria-label="نوار مهارت‌ها و ابزارها">
+          <div id="mq" aria-hidden="true"></div>
+        </div>
         <div class="grid skills-grid">
           <article class="card">
             <h3 data-i18n="skill_programming_title">برنامه‌نویسی</h3>
@@ -168,28 +171,45 @@
           <h2 data-i18n="portfolio_projects_title">پروژه‌ها</h2>
           <a class="text-link" href="/projects.html" data-i18n="portfolio_all_projects">همه پروژه‌ها ↗</a>
         </div>
-        <div class="bento">
-          <a class="card f" href="https://tahlilgary.com/powerbi-portfolio/project/hr-management-amirali-satvati" target="_blank" rel="noopener noreferrer">
-            <div class="fi" aria-hidden="true">📊</div>
+        <div class="bento project-grid">
+          <article class="card f project-card">
+            <div class="project-head"><div class="fi" aria-hidden="true">📊</div><span class="project-number">01</span></div>
             <h3 data-i18n="portfolio_project_hr_title">داشبورد تحلیل منابع انسانی</h3>
-            <p data-i18n="portfolio_project_hr_text">داشبورد تعاملی Power BI برای بررسی شاخص‌های منابع انسانی، جذب و وضعیت کارکنان.</p>
-            <div><span class="tag">Power BI</span><span class="tag">DAX</span></div>
-            <span class="go" data-i18n="f_open">مشاهده ↗</span>
-          </a>
-          <a class="card f" href="https://github.com/amiralisatvati/RView" target="_blank" rel="noopener noreferrer">
-            <div class="fi" aria-hidden="true">📦</div>
+            <p data-i18n="portfolio_project_hr_text">داشبوردی تعاملی با داده‌های نمونه برای بررسی شاخص‌های نیروی انسانی، جذب و وضعیت کارکنان.</p>
+            <div class="project-tags"><span class="tag">Power BI</span><span class="tag">DAX</span></div>
+            <div class="project-links">
+              <a class="btn p project-link" href="https://tahlilgary.com/powerbi-portfolio/project/hr-management-amirali-satvati" target="_blank" rel="noopener noreferrer"><span data-i18n="portfolio_link_project">مشاهده داشبورد</span> ↗</a>
+            </div>
+          </article>
+          <article class="card f project-card">
+            <div class="project-head"><div class="fi" aria-hidden="true">📦</div><span class="project-number">02</span></div>
             <h3 data-i18n="portfolio_project_rview_title">RView — بسته گزارش‌سازی برای R</h3>
             <p data-i18n="portfolio_project_rview_text">بسته‌ای برای ساخت گزارش‌های HTML ساختاریافته و تعاملی از اشیای R با پشتیبانی فارسی و انگلیسی.</p>
-            <div><span class="tag">R</span><span class="tag">HTML</span></div>
-            <span class="go" data-i18n="f_open">مشاهده ↗</span>
-          </a>
-          <a class="card f" href="https://github.com/amiralisatvati/quantile-regression-presentation-v2" target="_blank" rel="noopener noreferrer">
-            <div class="fi" aria-hidden="true">📈</div>
+            <div class="project-tags"><span class="tag">R</span><span class="tag">HTML</span><span class="tag">Package</span></div>
+            <div class="project-links">
+              <a class="btn p project-link" href="/Riwe/" target="_blank" rel="noopener noreferrer"><span data-i18n="portfolio_link_site">نمایش سایت</span> ↗</a>
+              <a class="btn project-link" href="https://github.com/amiralisatvati/RView" target="_blank" rel="noopener noreferrer"><span data-i18n="portfolio_link_code">مشاهده کد در GitHub</span> ↗</a>
+            </div>
+          </article>
+          <article class="card f project-card">
+            <div class="project-head"><div class="fi" aria-hidden="true">📈</div><span class="project-number">03</span></div>
             <h3 data-i18n="portfolio_project_quantile_title">ارائه تعاملی رگرسیون کوانتایل</h3>
-            <p data-i18n="portfolio_project_quantile_text">ارائه آموزشی تعاملی درباره رگرسیون کوانتایل با فرمول‌ها، نمودارها و ناوبری صفحه‌کلید.</p>
-            <div><span class="tag">Statistics</span><span class="tag">Interactive</span></div>
-            <span class="go" data-i18n="f_open">مشاهده ↗</span>
-          </a>
+            <p data-i18n="portfolio_project_quantile_text">ارائه آموزشی ۳۳ اسلایدی با فرمول‌ها، نمودارهای SVG و ناوبری صفحه‌کلید برای توضیح رگرسیون کوانتایل.</p>
+            <div class="project-tags"><span class="tag">Statistics</span><span class="tag">HTML · CSS · JS</span></div>
+            <div class="project-links">
+              <a class="btn p project-link" href="https://github.com/amiralisatvati/quantile-regression-presentation-v2" target="_blank" rel="noopener noreferrer"><span data-i18n="portfolio_link_code">مشاهده کد در GitHub</span> ↗</a>
+            </div>
+          </article>
+          <article class="card f project-card">
+            <div class="project-head"><div class="fi" aria-hidden="true">✒️</div><span class="project-number">04</span></div>
+            <h3 data-i18n="portfolio_project_noqte_title">نقطه‌مکث — دفتر ادبی فارسی</h3>
+            <p data-i18n="portfolio_project_noqte_text">وب‌سایتی برای خواندن شعر و متن، فال حافظ، ذخیره نوشته‌های دلخواه و ساخت کارت‌های قابل اشتراک‌گذاری؛ با قابلیت استفاده آفلاین.</p>
+            <div class="project-tags"><span class="tag">HTML · CSS · JS</span><span class="tag">PWA</span><span class="tag">RTL</span></div>
+            <div class="project-links">
+              <a class="btn p project-link" href="https://amiralisatvati.github.io/noqte-maks/" target="_blank" rel="noopener noreferrer"><span data-i18n="portfolio_link_site">نمایش سایت</span> ↗</a>
+              <a class="btn project-link" href="https://github.com/amiralisatvati/noqte-maks" target="_blank" rel="noopener noreferrer"><span data-i18n="portfolio_link_code">مشاهده کد در GitHub</span> ↗</a>
+            </div>
+          </article>
         </div>
         <p class="section-more"><a class="btn p" href="/projects.html" data-i18n="portfolio_all_projects">مشاهده همه پروژه‌ها ↗</a></p>
       </div>
@@ -203,6 +223,9 @@
             <h2 data-i18n="home_cert_title">سوابق آموزشی منتخب</h2>
             <p class="section-intro" data-i18n="home_cert_intro">چند نمونه از دوره‌ها و کارگاه‌های گذرانده‌شده؛ فهرست کامل در صفحه گواهی‌ها قرار دارد.</p>
           </div>
+        </div>
+        <div class="marq cert-marq" data-i18n-aria="cert_marquee_aria" aria-label="نوار دوره‌ها و گواهی‌های آموزشی">
+          <div id="mqcerts" aria-hidden="true"></div>
         </div>
         <div class="grid certificate-grid">
           <a class="card credential-preview" href="/certificates.html">
