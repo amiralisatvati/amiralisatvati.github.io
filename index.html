@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/assets/css/04-cat.css">
   <link rel="stylesheet" href="/assets/css/05-theme.css">
   <link rel="stylesheet" href="/assets/css/10-cat-polish.css">
+  <link rel="stylesheet" href="/assets/css/12-profile-timeline.css">
   <script src="/assets/js/00-clean-url.js"></script>
   <script src="/assets/js/01-i18n.js" defer></script>
   <script src="/assets/js/02-effects.js" defer></script>
@@ -69,6 +70,7 @@
       <a href="/" class="logo" aria-label="صفحه اصلی">امیرعلی<i>.</i></a>
       <ul>
         <li><a href="#about" data-i18n="n_about">درباره من</a></li>
+        <li><a href="#activities" data-i18n="n_activities">فعالیت‌ها</a></li>
         <li><a href="#skills" data-i18n="n_skills">مهارت‌ها</a></li>
         <li><a href="#projects" data-i18n="n_projects">پروژه‌ها</a></li>
         <li><a href="#certificates" data-i18n="n_certs">گواهی‌ها</a></li>
@@ -91,6 +93,7 @@
 
   <div id="mmenu" aria-label="منوی موبایل">
     <a href="#about" data-i18n="n_about">درباره من</a>
+    <a href="#activities" data-i18n="n_activities">فعالیت‌ها</a>
     <a href="#skills" data-i18n="n_skills">مهارت‌ها</a>
     <a href="#projects" data-i18n="n_projects">پروژه‌ها</a>
     <a href="#certificates" data-i18n="n_certs">گواهی‌ها</a>
@@ -116,6 +119,31 @@
           <div><b class="c2" data-t="3">0</b><span data-i18n="m3">پروژه منتخب</span></div>
         </div>
         <p class="status"><i aria-hidden="true"></i><span data-i18n="m4">آماده کارآموزی و موقعیت‌های ابتدایی</span></p>
+        <div class="hero-projects">
+          <p class="hero-projects-kicker" data-i18n="hero_projects_kicker">پروژه‌های قابل مشاهده</p>
+          <div class="hero-project-grid">
+            <article class="hero-project">
+              <div class="hero-project-heading">
+                <span class="hero-project-icon" aria-hidden="true">R</span>
+                <div><strong>RView</strong><small data-i18n="hero_rview_desc">بستهٔ گزارش‌سازی و راهنمای فارسی/انگلیسی R</small></div>
+              </div>
+              <div class="hero-project-actions">
+                <a href="/Riwe/" target="_blank" rel="noopener noreferrer" data-i18n="hero_site_link">سایت و راهنما ↗</a>
+                <a href="https://github.com/amiralisatvati/RView" target="_blank" rel="noopener noreferrer" data-i18n="hero_code_link">کد منبع ↗</a>
+              </div>
+            </article>
+            <article class="hero-project">
+              <div class="hero-project-heading">
+                <span class="hero-project-icon" aria-hidden="true">ن</span>
+                <div><strong data-i18n="hero_noqte_title">نقطه‌مکث</strong><small data-i18n="hero_noqte_desc">دفتر ادبی فارسی با فال حافظ و امکان استفادهٔ آفلاین</small></div>
+              </div>
+              <div class="hero-project-actions">
+                <a href="https://amiralisatvati.github.io/noqte-maks/" target="_blank" rel="noopener noreferrer" data-i18n="hero_site_link">وب‌سایت ↗</a>
+                <a href="https://github.com/amiralisatvati/noqte-maks" target="_blank" rel="noopener noreferrer" data-i18n="hero_code_link">کد منبع ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
       <div class="blob">
         <img src="/assets/profile.jpg" alt="تصویر پرتره امیرعلی سطوتی" fetchpriority="high" decoding="async">
@@ -136,6 +164,86 @@
       </div>
     </section>
 
+
+    <section id="activities" class="activity-section">
+      <div class="wrap">
+        <p class="section-kicker" data-i18n="activity_kicker">مروری بر مسیر</p>
+        <div class="section-heading activity-heading">
+          <div>
+            <h2 data-i18n="activity_title">مسیر تحصیلی و حرفه‌ای</h2>
+            <p class="section-intro" data-i18n="activity_intro">چند نقطه‌عطف از فعالیت‌های دانشگاهی، یادگیری و تجربه‌های عملی؛ به‌ترتیب زمان.</p>
+          </div>
+          <span class="activity-period" data-i18n="activity_period">۲۰۲۳ تا امروز</span>
+        </div>
+        <div class="activity-dashboard">
+          <div class="activity-chart-panel">
+            <div class="activity-chart-heading">
+              <div>
+                <strong data-i18n="activity_chart_title">روند تجمعی نقاط عطف منتخب</strong>
+                <small data-i18n="activity_chart_subtitle">تعداد رویدادهای نمایش‌داده‌شده در این خط زمانی</small>
+              </div>
+              <span class="chart-mark" aria-hidden="true">Σ</span>
+            </div>
+            <svg class="activity-chart" viewBox="0 0 760 205" role="img" aria-labelledby="activity-chart-title activity-chart-desc">
+              <title id="activity-chart-title" data-i18n="activity_chart_title">روند تجمعی نقاط عطف منتخب</title>
+              <desc id="activity-chart-desc" data-i18n="activity_chart_desc">نمودار شمار تجمعی چهار نقطه‌عطف منتخب از سال ۲۰۲۳ تا ۲۰۲۶.</desc>
+              <g class="chart-grid-lines">
+                <line x1="74" y1="34" x2="720" y2="34"/><line x1="74" y1="68" x2="720" y2="68"/>
+                <line x1="74" y1="102" x2="720" y2="102"/><line x1="74" y1="136" x2="720" y2="136"/>
+                <line x1="74" y1="18" x2="74" y2="153"/><line x1="290" y1="18" x2="290" y2="153"/>
+                <line x1="505" y1="18" x2="505" y2="153"/><line x1="720" y1="18" x2="720" y2="153"/>
+              </g>
+              <g class="chart-axis-labels">
+                <text x="48" y="141">۱</text><text x="48" y="107">۲</text><text x="48" y="73">۳</text><text x="48" y="39">۴</text>
+                <text x="155" y="184">۲۰۲۳</text><text x="365" y="184">۲۰۲۴</text>
+                <text x="575" y="184">۲۰۲۵</text><text x="700" y="184">۲۰۲۶</text>
+              </g>
+              <path class="chart-series" d="M220 136 H390 V102 H535 V68 H700 V34"/>
+              <g class="chart-points">
+                <circle cx="220" cy="136" r="7"/><circle cx="390" cy="102" r="7"/>
+                <circle cx="535" cy="68" r="7"/><circle cx="700" cy="34" r="7"/>
+              </g>
+              <g class="chart-point-labels">
+                <text x="220" y="119">۱</text><text x="390" y="85">۲</text>
+                <text x="535" y="51">۳</text><text x="700" y="17">۴</text>
+              </g>
+            </svg>
+            <p class="activity-chart-note" data-i18n="activity_chart_note">این نمودار فقط نقاط عطف منتخب همین بخش را می‌شمارد و نمایانگر تمام فعالیت‌ها نیست.</p>
+          </div>
+          <div class="activity-stats">
+            <article class="activity-stat"><span class="activity-stat-icon" aria-hidden="true">∑</span><strong>۴</strong><small data-i18n="activity_stat_milestones">نقطه‌عطف منتخب</small></article>
+            <article class="activity-stat"><span class="activity-stat-icon" aria-hidden="true">◷</span><strong>۳</strong><small data-i18n="activity_stat_dated">رویداد با تاریخ مشخص</small></article>
+            <article class="activity-stat"><span class="activity-stat-icon" aria-hidden="true">↗</span><strong data-i18n="activity_stat_now_value">اکنون</strong><small data-i18n="activity_stat_now">ادامهٔ تحصیل و توسعهٔ نمونه‌کارها</small></article>
+          </div>
+        </div>
+        <ol class="activity-timeline">
+          <li class="activity-item">
+            <span class="activity-index">01</span>
+            <div class="activity-item-meta"><time data-i18n="activity_association_date">۲۰۲۳–۲۰۲۴</time><span class="activity-type" data-i18n="activity_type_university">فعالیت دانشگاهی</span></div>
+            <h3 data-i18n="activity_association_title">انجمن علمی آمار</h3>
+            <p data-i18n="activity_association_desc">عضویت فعال و مشارکت در برگزاری رویدادها و کارگاه‌های علمی دانشگاه فردوسی مشهد.</p>
+          </li>
+          <li class="activity-item">
+            <span class="activity-index">02</span>
+            <div class="activity-item-meta"><time data-i18n="activity_python_date">اوت ۲۰۲۴</time><span class="activity-type" data-i18n="activity_type_learning">یادگیری تخصصی</span></div>
+            <h3 data-i18n="activity_python_title">پایتون برای علم داده</h3>
+            <p data-i18n="activity_python_desc">دورهٔ ۱۲ ساعتهٔ پارس پژوهان با تمرکز بر مبانی استفاده از Python در علم داده.</p>
+          </li>
+          <li class="activity-item">
+            <span class="activity-index">03</span>
+            <div class="activity-item-meta"><time data-i18n="activity_forage_date">فوریه ۲۰۲۵</time><span class="activity-type" data-i18n="activity_type_experience">تجربهٔ عملی مجازی</span></div>
+            <h3 data-i18n="activity_forage_title">تجربهٔ تحلیلگر داده در Commonwealth Bank</h3>
+            <p data-i18n="activity_forage_desc">تجربهٔ Forage شامل تجمیع و تحلیل داده، ناشناس‌سازی و طراحی مدل داده.</p>
+          </li>
+          <li class="activity-item activity-current">
+            <span class="activity-index">04</span>
+            <div class="activity-item-meta"><time data-i18n="activity_current_date">در حال حاضر</time><span class="activity-type" data-i18n="activity_type_current">تحصیل و توسعهٔ پروژه</span></div>
+            <h3 data-i18n="activity_current_title">کارشناسی آمار و ساخت نمونه‌کار</h3>
+            <p data-i18n="activity_current_desc">ادامهٔ مسیر کارشناسی آمار در دانشگاه فردوسی مشهد و توسعهٔ پروژه‌های شخصی با R، Python و Power BI.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
     <section id="skills">
       <div class="wrap">
         <p class="section-kicker" data-i18n="portfolio_skills_kicker">ابزارها و توانایی‌ها</p>
