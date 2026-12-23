@@ -1,0 +1,214 @@
+{
+  "note": "Privacy-safe verified credential metadata only. National ID, phone number, personal email, serial/tracking codes, QR codes, signatures, and raw scan images are intentionally excluded.",
+  "certificates": [
+    {
+      "id": "cert-r-fum",
+      "title": "R Programming in RStudio for Initial Data Analysis",
+      "titleFa": "آشنایی با برنامه‌نویسی R در RStudio برای تحلیل اولیه داده‌ها",
+      "issuer": "Ferdowsi University of Mashhad College",
+      "issuerFa": "کالج دانشگاه فردوسی مشهد",
+      "date": "2024-09",
+      "duration": "12h",
+      "category": "Statistics",
+      "verified": true
+    },
+    {
+      "id": "cert-python-pars",
+      "title": "Python for Data Science",
+      "titleFa": "پایتون برای علم داده",
+      "issuer": "Pars Pajoohaan",
+      "issuerFa": "پارس‌پژوهان",
+      "date": "2024-08",
+      "duration": "12h",
+      "category": "Data Analysis",
+      "verified": true
+    },
+    {
+      "id": "cert-python-vru",
+      "title": "Data Analysis with Python Workshop",
+      "titleFa": "کارگاه تجزیه‌وتحلیل داده با پایتون",
+      "issuer": "Vali-e-Asr University of Rafsanjan",
+      "issuerFa": "دانشگاه ولی‌عصر رفسنجان",
+      "date": "2022-12",
+      "duration": "12h",
+      "category": "Data Analysis",
+      "verified": true
+    },
+    {
+      "id": "cert-cba-forage",
+      "title": "Introduction to Data Science Job Simulation",
+      "titleFa": "شبیه‌سازی شغلی مقدمه بر علم داده",
+      "issuer": "Commonwealth Bank · Forage",
+      "issuerFa": "Commonwealth Bank · Forage",
+      "date": "2025-02",
+      "duration": "Simulation",
+      "category": "Data Analysis",
+      "verified": true
+    },
+    {
+      "id": "cert-pbi-ai-mk",
+      "title": "Learn Power BI Twice as Fast with AI",
+      "titleFa": "آموزش سریع Power BI با هوش مصنوعی",
+      "issuer": "Maktabkhooneh",
+      "issuerFa": "مکتب‌خونه",
+      "date": "2026-08",
+      "duration": "31h",
+      "category": "BI",
+      "verified": true
+    },
+    {
+      "id": "cert-pbi-fum",
+      "title": "Power BI Workshop (3rd Data Science Seminar)",
+      "titleFa": "کارگاه Power BI (سومین سمینار علم داده)",
+      "issuer": "Ferdowsi University of Mashhad",
+      "issuerFa": "دانشگاه فردوسی مشهد",
+      "date": "2024-12",
+      "duration": "4h",
+      "category": "BI",
+      "verified": true
+    },
+    {
+      "id": "cert-genai-fum",
+      "title": "Generative AI for Research & Statistical Data Analysis",
+      "titleFa": "هوش مصنوعی مولد در پژوهش و تحلیل آماری داده",
+      "issuer": "Ferdowsi University of Mashhad",
+      "issuerFa": "دانشگاه فردوسی مشهد",
+      "date": "2024-12",
+      "duration": "4h",
+      "category": "AI",
+      "verified": true
+    },
+    {
+      "id": "cert-problem-solving-data",
+      "title": "The Art of Problem Solving with Data",
+      "titleFa": "هنر حل مسئله با داده",
+      "issuer": "Maktabkhooneh",
+      "issuerFa": "مکتب‌خونه",
+      "date": "CV Listed",
+      "duration": "12h",
+      "category": "Data Analysis",
+      "verified": true
+    },
+    {
+      "id": "cert-pbi-online",
+      "title": "Online Power BI Course",
+      "titleFa": "دوره آنلاین Power BI",
+      "issuer": "Maktabkhooneh",
+      "issuerFa": "مکتب‌خونه",
+      "date": "CV Listed",
+      "duration": "Course",
+      "category": "BI",
+      "verified": true
+    },
+    {
+      "id": "cert-ml-mk",
+      "title": "Machine Learning Course (In Progress)",
+      "titleFa": "دوره یادگیری ماشین (در حال گذراندن)",
+      "issuer": "Maktabkhooneh",
+      "issuerFa": "مکتب‌خونه",
+      "date": "In Progress",
+      "duration": "24h · ~25%",
+      "category": "Machine Learning",
+      "verified": true
+    },
+    {
+      "id": "cert-biz-umz",
+      "title": "Summer Business School",
+      "titleFa": "مدرسه تابستانه کسب‌وکار",
+      "issuer": "University of Mazandaran",
+      "issuerFa": "دانشگاه مازندران",
+      "date": "2024-09",
+      "duration": "40h",
+      "category": "Soft Skills",
+      "verified": true
+    },
+    {
+      "id": "cert-ps-umz",
+      "title": "Photoshop Skills Workshop",
+      "titleFa": "کارگاه مهارتی فتوشاپ",
+      "issuer": "University of Mazandaran",
+      "issuerFa": "دانشگاه مازندران",
+      "date": "2024-09",
+      "duration": "10h",
+      "category": "Design",
+      "verified": true
+    },
+    {
+      "id": "cert-canva-ieee",
+      "title": "Canva Animation Workshop",
+      "titleFa": "کارگاه انیمیشن‌سازی با Canva",
+      "issuer": "IEEE Student Branch · SBU",
+      "issuerFa": "شاخه دانشجویی IEEE · شهید بهشتی",
+      "date": "2024-09",
+      "duration": "Completion",
+      "category": "Design",
+      "verified": true
+    },
+    {
+      "id": "cert-canva-fum",
+      "title": "Canva Design Workshop",
+      "titleFa": "کارگاه طراحی با Canva",
+      "issuer": "Ferdowsi University of Mashhad",
+      "issuerFa": "دانشگاه فردوسی مشهد",
+      "date": "2026-04",
+      "duration": "8h",
+      "category": "Design",
+      "verified": true
+    },
+    {
+      "id": "cert-ei-mk",
+      "title": "Emotional Intelligence",
+      "titleFa": "هوش هیجانی",
+      "issuer": "Maktabkhooneh",
+      "issuerFa": "مکتب‌خونه",
+      "date": "2026-07",
+      "duration": "4h",
+      "category": "Soft Skills",
+      "verified": true
+    },
+    {
+      "id": "cert-time-mk",
+      "title": "Time Management",
+      "titleFa": "مدیریت زمان",
+      "issuer": "Maktabkhooneh",
+      "issuerFa": "مکتب‌خونه",
+      "date": "2026-07",
+      "duration": "4h",
+      "category": "Soft Skills",
+      "verified": true
+    },
+    {
+      "id": "cert-stress-mk",
+      "title": "Stress Control",
+      "titleFa": "کنترل استرس",
+      "issuer": "Maktabkhooneh",
+      "issuerFa": "مکتب‌خونه",
+      "date": "2026-06",
+      "duration": "1h",
+      "category": "Soft Skills",
+      "verified": true
+    },
+    {
+      "id": "cert-exec-seminar",
+      "title": "Executive Committee Appreciation — 3rd Data Science Seminar",
+      "titleFa": "تقدیرنامه کادر اجرایی — سومین سمینار علم داده",
+      "issuer": "Ferdowsi University of Mashhad",
+      "issuerFa": "دانشگاه فردوسی مشهد",
+      "date": "2024-12",
+      "duration": "Service",
+      "category": "Activities",
+      "verified": true
+    },
+    {
+      "id": "cert-assoc-fum",
+      "title": "Active Member — Statistics Student Association",
+      "titleFa": "عضو فعال — انجمن علمی آمار",
+      "issuer": "Ferdowsi University of Mashhad",
+      "issuerFa": "دانشگاه فردوسی مشهد",
+      "date": "2023–2024",
+      "duration": "1 Year",
+      "category": "Activities",
+      "verified": true
+    }
+  ]
+}
