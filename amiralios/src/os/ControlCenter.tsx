@@ -1,0 +1,292 @@
+import {
+  CloudRain,
+  Droplets,
+  Eye,
+  EyeOff,
+  Globe,
+  MoonStar,
+  RotateCcw,
+  Trash2,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+import React from 'react';
+import { osAudio } from './audioEngine';
+
+export interface ControlWallpaper {
+  id: string;
+  name: string;
+  nameFa: string;
+  bg: string;
+  live?: boolean;
+  image?: string;
+}
+
+interface ControlCenterProps {
+  open: boolean;
+  locale: 'en' | 'fa';
+  isDark: boolean;
+  wallpapers: ControlWallpaper[];
+  wallIdx: number;
+  accentColor: string;
+  glassBlur: number;
+  muted: boolean;
+  ambientRain: boolean;
+  showCompanion: boolean;
+  recentCount: number;
+  onClose: () => void;
+  onSelectWallpaper: (idx: number) => void;
+  onOpenStudyRoom: () => void;
+  onSelectAccent: (hex: string) => void;
+  onChangeBlur: (px: number) => void;
+  onToggleMute: () => void;
+  onToggleRain: () => void;
+  onToggleLocale: () => void;
+  onToggleCompanion: () => void;
+  onClearRecent: () => void;
+  onResetDesktop: () => void;
+}
+
+const ACCENTS = [
+  { hex: '#0F766E', label: 'Teal' },
+  { hex: '#D97706', label: 'Amber' },
+  { hex: '#4F46E5', label: 'Indigo' },
+  { hex: '#E11D48', label: 'Rose' },
+];
+
+export function ControlCenter({
+  open,
+  locale,
+  isDark,
+  wallpapers,
+  wallIdx,
+  accentColor,
+  glassBlur,
+  muted,
+  ambientRain,
+  showCompanion,
+  recentCount,
+  onClose,
+  onSelectWallpaper,
+  onOpenStudyRoom,
+  onSelectAccent,
+  onChangeBlur,
+  onToggleMute,
+  onToggleRain,
+  onToggleLocale,
+  onToggleCompanion,
+  onClearRecent,
+  onResetDesktop,
+}: ControlCenterProps) {
+  if (!open) return null;
+  const isRtl = locale === 'fa';
+
+  return (
+    <div
+      className="fixed inset-0 z-[55]"
+      onClick={onClose}
+    >
+      <div
+        dir={isRtl ? 'rtl' : 'ltr'}
+        onClick={(e) => e.stopPropagation()}
+        className={`pixel-frame fixed top-10 end-3 w-[min(320px,calc(100vw-1.5rem))] overflow-hidden p-4 backdrop-blur-2xl ${
+          isDark
+            ? 'border-[#0D0B18] bg-[#141122]/94 text-[#F5F2EB]'
+            : 'border-[#0D0B18] bg-[#FAF8F3]/95 text-[#141122]'
+        }`}
+      >
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-pixel text-[10px] tracking-wide opacity-90">
+            {isRtl ? 'مرکز کنترل سیستم' : 'CONTROL CENTER'}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close control center"
+            className="cursor-pointer rounded-[3px] p-1 opacity-70 hover:bg-current/10 hover:opacity-100"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        {/* Audio & Environment toggles */}
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              osAudio.blip(muted ? 640 : 420);
+              onToggleMute();
+            }}
+            className={`pixel-btn flex cursor-pointer items-center gap-2 border-[#0D0B18] px-3 py-2 text-[11px] font-medium ${
+              !muted
+                ? 'text-white'
+                : isDark ? 'bg-white/10 text-white/80' : 'bg-white text-[#141122]/80'
+            }`}
+            style={!muted ? { backgroundColor: accentColor } : undefined}
+          >
+            {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+            <span>{muted ? (isRtl ? 'بی‌صدا' : 'Muted') : isRtl ? 'صدا روشن' : 'Sound On'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleRain}
+            className={`pixel-btn flex cursor-pointer items-center gap-2 border-[#0D0B18] px-3 py-2 text-[11px] font-medium ${
+              ambientRain
+                ? 'text-white'
+                : isDark ? 'bg-white/10 text-white/80' : 'bg-white text-[#141122]/80'
+            }`}
+            style={ambientRain ? { backgroundColor: accentColor } : undefined}
+          >
+            <CloudRain className="h-3.5 w-3.5" />
+            <span>{isRtl ? 'باران شب' : 'Rain Audio'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleLocale}
+            className={`pixel-btn flex cursor-pointer items-center gap-2 border-[#0D0B18] px-3 py-2 text-[11px] font-medium ${
+              isDark ? 'bg-white/10 hover:bg-white/16' : 'bg-white hover:bg-[#E8E2D4]'
+            }`}
+          >
+            <Globe className="h-3.5 w-3.5" style={{ color: accentColor }} />
+            <span>{isRtl ? 'English' : 'فارسی'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              osAudio.blip(580);
+              onToggleCompanion();
+            }}
+            className={`pixel-btn flex cursor-pointer items-center gap-2 border-[#0D0B18] px-3 py-2 text-[11px] font-medium ${
+              showCompanion
+                ? isDark ? 'bg-white/14' : 'bg-white'
+                : isDark ? 'bg-white/6 opacity-65' : 'bg-black/5 opacity-65'
+            }`}
+          >
+            {showCompanion ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+            <span>{isRtl ? (showCompanion ? 'دستیار روشن' : 'دستیار مخفی') : showCompanion ? 'Pet Visible' : 'Pet Hidden'}</span>
+          </button>
+        </div>
+
+        {/* Window Glass Blur Slider */}
+        <div className={`mt-3 rounded-[4px] border-2 border-[#0D0B18]/40 p-3 ${isDark ? 'bg-white/6' : 'bg-black/4'}`}>
+          <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium">
+            <span className="inline-flex items-center gap-1.5 opacity-80">
+              <Droplets className="h-3.5 w-3.5" style={{ color: accentColor }} />
+              {isRtl ? 'شفافیت شیشه پنجره‌ها' : 'Window Glass Blur'}
+            </span>
+            <span className="font-mono tabular-nums opacity-70">{glassBlur}px</span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={24}
+            step={2}
+            value={glassBlur}
+            onChange={(e) => onChangeBlur(Number(e.target.value))}
+            aria-label="Global window backdrop blur"
+            className="w-full cursor-pointer"
+            style={{ accentColor }}
+          />
+        </div>
+
+        {/* Accent Color Swatches */}
+        <div className="mt-3 flex items-center justify-between">
+          <span className="text-[11px] font-medium opacity-75">
+            {isRtl ? 'رنگ اصلی سیستم' : 'Accent Color'}
+          </span>
+          <div className="flex items-center gap-2">
+            {ACCENTS.map((a) => (
+              <button
+                key={a.hex}
+                type="button"
+                onClick={() => {
+                  osAudio.tick();
+                  onSelectAccent(a.hex);
+                }}
+                aria-label={a.label}
+                className={`h-5 w-5 cursor-pointer rounded-full transition-transform hover:scale-110 ${
+                  accentColor === a.hex ? 'ring-2 ring-offset-2 ring-current' : ''
+                }`}
+                style={{ backgroundColor: a.hex }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Wallpaper thumbnails + Study Room shortcut */}
+        <div className="mt-3 border-t border-current/10 pt-3">
+          <div className="mb-2 flex items-center justify-between text-[11px] font-medium">
+            <span className="opacity-75">{isRtl ? 'والپیپر و فضا' : 'Wallpaper & Space'}</span>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenStudyRoom();
+              }}
+              className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold hover:underline"
+              style={{ color: accentColor }}
+            >
+              <MoonStar className="h-3 w-3" />
+              <span>{isRtl ? 'اتاق مطالعه شب' : 'Chill Room'}</span>
+            </button>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {wallpapers.map((w, idx) => (
+              <button
+                key={w.id}
+                type="button"
+                onClick={() => onSelectWallpaper(idx)}
+                title={isRtl ? w.nameFa : w.name}
+                className={`relative h-10 cursor-pointer overflow-hidden rounded-[3px] border-2 transition-transform hover:scale-105 ${
+                  idx === wallIdx ? 'border-current shadow-[0_0_0_1px_rgba(255,255,255,0.4)]' : 'border-[#0D0B18]/60'
+                }`}
+                style={
+                  w.image
+                    ? { backgroundImage: `url(${w.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+                    : w.live
+                      ? { background: 'linear-gradient(180deg, #070918 0%, #1B2352 55%, #124959 100%)' }
+                      : { backgroundColor: w.bg }
+                }
+              >
+                {w.live && (
+                  <span className="absolute right-1 bottom-1 border border-[#0D0B18] bg-[#14B8A6] px-1 font-pixel text-[7px] text-[#0D0B18]">
+                    LIVE
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Maintenance actions */}
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-current/10 pt-3 text-[11px]">
+          <button
+            type="button"
+            onClick={onClearRecent}
+            disabled={recentCount === 0}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1.5 opacity-75 hover:bg-current/10 hover:opacity-100 disabled:cursor-default disabled:opacity-35"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            <span>{isRtl ? 'پاک کردن تاریخچه' : 'Clear History'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onResetDesktop();
+            }}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1.5 opacity-80 hover:bg-current/10 hover:opacity-100"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>{isRtl ? 'بازنشانی' : 'Reset Desk'}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

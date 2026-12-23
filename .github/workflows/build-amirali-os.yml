@@ -1,0 +1,55 @@
+name: Build and publish AMIRALI.OS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "amiralios/**"
+      - ".github/workflows/build-amirali-os.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-amirali-os
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: amiralios
+        run: npm install --no-audit --no-fund
+
+      - name: Build AMIRALI.OS
+        working-directory: amiralios
+        run: npm run build
+
+      - name: Publish static build to the Pages root
+        run: |
+          test -f amiralios/dist/index.html
+          cp -a amiralios/dist/. .
+          node scripts/check-site.mjs
+
+      - name: Commit generated website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- index.html favicon.svg manifest.json sw.js assets src/assets data
+          if git diff --cached --quiet; then
+            echo "No generated files changed."
+            exit 0
+          fi
+          git commit -m "Deploy AMIRALI.OS portfolio"
+          git push origin HEAD:main

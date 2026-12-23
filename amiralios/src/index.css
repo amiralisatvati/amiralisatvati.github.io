@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #111318;
+  --color-charcoal-soft: #181b22;
+  --color-ivory: #f3f0e8;
+  --color-ivory-deep: #e8e3d7;
+  --color-teal-stat: #0f766e;
+  --color-amber-stat: #f59e0b;
+  --color-coral-stat: #e8795a;
+
+  --font-display: "Silkscreen", "Vazirmatn", system-ui, monospace;
+  --font-pixel: "Silkscreen", "Vazirmatn", ui-monospace, monospace;
+  --font-led: "VT323", "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Space Grotesk", "Vazirmatn", system-ui, sans-serif;
+  --font-fa: "Vazirmatn", "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background-color: #111318;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-fa);
+  }
+
+  [dir="rtl"] .font-display {
+    font-family: var(--font-fa);
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle graph-paper and paper textures inspired by statistical folios */
+.texture-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.texture-dots-dark {
+  background-image: radial-gradient(rgba(243, 240, 232, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.texture-paper {
+  background-color: #f6f3ec;
+  background-image:
+    radial-gradient(rgba(17, 19, 24, 0.035) 0.75px, transparent 0.75px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(232, 227, 215, 0.25) 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+/* 512px HD Pixel Art Aesthetic Helpers */
+.pixel-art {
+  image-rendering: auto;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-led {
+  font-family: var(--font-led);
+}
+
+.pixel-frame {
+  border-width: 2px;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    3px 3px 0 rgba(10, 8, 22, 0.72);
+}
+
+.pixel-btn {
+  border-width: 2px;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    2px 2px 0 rgba(10, 8, 22, 0.68);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 140ms ease;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 rgba(10, 8, 22, 0.68);
+}
+
+.pixel-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+}
+
+/* Editorial marquee ribbon */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite reverse;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-rtl {
+  animation-play-state: paused;
+}
+
+/* Scroll reveal utility using compositor properties only */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Gentle float for decorative mathematical glyphs */
+@keyframes glyph-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-glyph {
+  animation: glyph-drift 9s ease-in-out infinite;
+}
+
+@keyframes bot-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-bot-bob {
+  animation: bot-bob 720ms ease-in-out infinite;
+}
+
+/* Subtle horizontal scrollbar hide for showcase strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Honor reduced motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-rtl,
+  .animate-glyph,
+  .animate-bot-bob {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
