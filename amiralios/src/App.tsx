@@ -490,6 +490,16 @@ export default function App() {
   const [ambientRain, setAmbientRain] = useState(false);
   const [autoPodcastNonce, setAutoPodcastNonce] = useState(0);
   const [muted, setMuted] = useState(false);
+  const [masterVolume, setMasterVolume] = useState<number>(() => {
+    try {
+      const saved = window.localStorage.getItem('amirali_master_volume');
+      if (saved === null) return 78;
+      const value = Number(saved);
+      return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 78;
+    } catch {
+      return 78;
+    }
+  });
   const [startOpen, setStartOpen] = useState(false);
   const [controlOpen, setControlOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -577,6 +587,11 @@ export default function App() {
       )
     );
   }, [locale]);
+
+  useEffect(() => {
+    osAudio.setMasterVolume(masterVolume / 100);
+    window.localStorage.setItem('amirali_master_volume', String(masterVolume));
+  }, [masterVolume]);
 
   useEffect(() => {
     window.localStorage.setItem('amirali_wall', String(wallIdx));
@@ -1112,6 +1127,7 @@ export default function App() {
           ambientRain={ambientRain}
           catPets={catPets}
           muted={muted}
+          volume={masterVolume / 100}
           onTogglePlay={() => {
             osAudio.unlockAndBoot();
             setPlaying((p) => !p);
@@ -2020,6 +2036,7 @@ export default function App() {
             playing={playing}
             autoPodcastNonce={autoPodcastNonce}
             muted={muted}
+            volume={masterVolume / 100}
             onUnmute={() => setMuted(false)}
             locale={locale}
             onSelectTrack={(i) => {
@@ -2198,6 +2215,7 @@ export default function App() {
             locale={locale}
             accent={activeTrack.accent}
             muted={muted}
+            volume={masterVolume / 100}
             onUnmute={() => setMuted(false)}
             darkWallpaper={isDark}
             compact={isMobile}
@@ -2319,6 +2337,7 @@ export default function App() {
         accentColor={accentColor}
         glassBlur={glassBlur}
         muted={muted}
+        masterVolume={masterVolume}
         ambientRain={ambientRain}
         showCompanion={showCompanion}
         seasonMode={seasonMode}
@@ -2333,6 +2352,7 @@ export default function App() {
         onSelectAccent={setAccentColor}
         onChangeBlur={setGlassBlur}
         onToggleMute={() => setMuted((m) => !m)}
+        onChangeMasterVolume={setMasterVolume}
         onToggleRain={toggleAmbientRain}
         onToggleLocale={() => setLocale((l) => (l === 'en' ? 'fa' : 'en'))}
         onToggleCompanion={() => setShowCompanion((s) => !s)}
