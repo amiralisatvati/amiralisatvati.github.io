@@ -1,9 +1,12 @@
 import {
   Activity,
+  Coins,
   Crosshair,
   Grid,
+  HelpCircle,
   Play,
   RotateCcw,
+  ScatterChart,
   Sparkles,
   TrendingDown,
   Trophy,
@@ -11,7 +14,7 @@ import {
 import React, { useMemo, useState } from 'react';
 import { osAudio } from './audioEngine';
 
-type GameTab = 'ols' | 'corr' | 'gd' | 'kmeans' | 'memory';
+type GameTab = 'ols' | 'corr' | 'corrlab' | 'whichtest' | 'lln' | 'gd' | 'kmeans' | 'memory';
 
 interface Pt {
   x: number;
@@ -141,6 +144,217 @@ function makeDeck(): MemCard[] {
   return [...SYMBOLS, ...SYMBOLS]
     .sort(() => Math.random() - 0.5)
     .map((symbol, uid) => ({ uid, symbol, matched: false }));
+}
+
+function pearsonR(pts: Pt[]): number {
+  const n = pts.length;
+  if (n < 2) return 0;
+  const mx = pts.reduce((s, p) => s + p.x, 0) / n;
+  const my = pts.reduce((s, p) => s + p.y, 0) / n;
+  let num = 0;
+  let vx = 0;
+  let vy = 0;
+  for (const p of pts) {
+    const dx = p.x - mx;
+    const dy = p.y - my;
+    num += dx * dy;
+    vx += dx * dx;
+    vy += dy * dy;
+  }
+  return vx * vy === 0 ? 0 : num / Math.sqrt(vx * vy);
+}
+
+function averageRanks(values: number[]): number[] {
+  const indexed = values.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v);
+  const ranks = new Array<number>(values.length).fill(0);
+  let i = 0;
+  while (i < indexed.length) {
+    let j = i;
+    while (j + 1 < indexed.length && indexed[j + 1].v === indexed[i].v) j++;
+    const avg = (i + j) / 2 + 1;
+    for (let k = i; k <= j; k++) ranks[indexed[k].i] = avg;
+    i = j + 1;
+  }
+  return ranks;
+}
+
+function spearmanRho(pts: Pt[]): number {
+  if (pts.length < 2) return 0;
+  const rx = averageRanks(pts.map((p) => p.x));
+  const ry = averageRanks(pts.map((p) => p.y));
+  return pearsonR(rx.map((x, i) => ({ x, y: ry[i] })));
+}
+
+function kendallTau(pts: Pt[]): number {
+  const n = pts.length;
+  if (n < 2) return 0;
+  let conc = 0;
+  let disc = 0;
+  let tiesX = 0;
+  let tiesY = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const dx = pts[i].x - pts[j].x;
+      const dy = pts[i].y - pts[j].y;
+      if (dx === 0 && dy === 0) {
+        tiesX++;
+        tiesY++;
+      } else if (dx === 0) {
+        tiesX++;
+      } else if (dy === 0) {
+        tiesY++;
+      } else if (dx * dy > 0) {
+        conc++;
+      } else {
+        disc++;
+      }
+    }
+  }
+  const denom = Math.sqrt((conc + disc + tiesX) * (conc + disc + tiesY));
+  return denom === 0 ? 0 : (conc - disc) / denom;
+}
+
+const DEFAULT_CORR_LAB_PTS: Pt[] = [
+  { x: 0.14, y: 0.22 },
+  { x: 0.26, y: 0.34 },
+  { x: 0.38, y: 0.42 },
+  { x: 0.5, y: 0.56 },
+  { x: 0.62, y: 0.66 },
+  { x: 0.74, y: 0.78 },
+  { x: 0.86, y: 0.86 },
+];
+
+interface TestRecommendation {
+  nameEn: string;
+  nameFa: string;
+  whenEn: string;
+  whenFa: string;
+  code: string;
+}
+
+function recommendStatTest(
+  outcome: 'continuous' | 'categorical',
+  groups: '1' | '2ind' | '2pair' | '3ind' | '3pair' | 'rel',
+  normal: 'yes' | 'no'
+): TestRecommendation {
+  if (outcome === 'categorical') {
+    if (groups === '2pair') {
+      return {
+        nameEn: "McNemar's Test",
+        nameFa: 'آزمون مک‌نمار (McNemar)',
+        whenEn: 'Paired binary outcomes (before vs after).',
+        whenFa: 'دو وضعیت وابسته و دوحالتی (قبل و بعد روی همان افراد).',
+        code: 'mcnemar.test(table(before, after))',
+      };
+    }
+    return {
+      nameEn: 'Chi-Square Test of Independence',
+      nameFa: 'آزمون کای‌دو استقلال (χ²)',
+      whenEn: 'Use Fisher exact test if any expected cell count < 5.',
+      whenFa: 'اگر فراوانی مورد انتظار یکی از خانه‌ها کمتر از ۵ بود، از آزمون دقیق فیشر استفاده کنید.',
+      code: 'chisq.test(table(var_a, var_b))',
+    };
+  }
+  if (groups === 'rel') {
+    return normal === 'yes'
+      ? {
+          nameEn: 'Pearson Correlation / OLS Regression',
+          nameFa: 'همبستگی پیرسون / رگرسیون خطی',
+          whenEn: 'Linear relationship between two continuous variables without strong outliers.',
+          whenFa: 'رابطه خطی بین دو متغیر پیوسته بدون داده پرت شدید.',
+          code: 'cor.test(x, y, method = "pearson")',
+        }
+      : {
+          nameEn: 'Spearman ρ or Kendall τ',
+          nameFa: 'همبستگی اسپیرمن (ρ) یا کندال (τ)',
+          whenEn: 'Monotonic association, skewed distributions, or outliers present.',
+          whenFa: 'رابطه یکنواخت، داده‌های چوله یا دارای داده پرت.',
+          code: 'cor.test(x, y, method = "spearman")',
+        };
+  }
+  if (groups === '1') {
+    return normal === 'yes'
+      ? {
+          nameEn: 'One-Sample t-test',
+          nameFa: 'آزمون t تک‌نمونه‌ای',
+          whenEn: 'Compare one group mean against a known benchmark μ₀.',
+          whenFa: 'مقایسه میانگین یک نمونه با یک مقدار مرجع مشخص (μ₀).',
+          code: 't.test(x, mu = mu0)',
+        }
+      : {
+          nameEn: 'Wilcoxon Signed-Rank Test',
+          nameFa: 'آزمون رتبه‌ای علامت‌دار ویلکاکسون',
+          whenEn: 'Non-parametric test for one sample median.',
+          whenFa: 'نسخه ناپارامتری برای مقایسه میانه یک نمونه.',
+          code: 'wilcox.test(x, mu = mu0)',
+        };
+  }
+  if (groups === '2ind') {
+    return normal === 'yes'
+      ? {
+          nameEn: "Welch's Two-Sample t-test",
+          nameFa: 'آزمون t ولچ (دو گروه مستقل)',
+          whenEn: 'Default choice — does not assume equal variances.',
+          whenFa: 'انتخاب استاندارد بدون نیاز به فرض برابری واریانس‌ها.',
+          code: 't.test(y ~ group, var.equal = FALSE)',
+        }
+      : {
+          nameEn: 'Mann–Whitney U (Wilcoxon Rank-Sum)',
+          nameFa: 'آزمون من‌ویتنی U',
+          whenEn: 'Compare two independent skewed or ordinal groups.',
+          whenFa: 'مقایسه دو گروه مستقل با توزیع چوله یا ترتیبی.',
+          code: 'wilcox.test(y ~ group)',
+        };
+  }
+  if (groups === '2pair') {
+    return normal === 'yes'
+      ? {
+          nameEn: 'Paired t-test',
+          nameFa: 'آزمون t زوجی',
+          whenEn: 'Compare before/after means on the same subjects (normal differences).',
+          whenFa: 'مقایسه قبل و بعد روی یک گروه (نرمال بودن تفاضل‌ها).',
+          code: 't.test(after, before, paired = TRUE)',
+        }
+      : {
+          nameEn: 'Wilcoxon Signed-Rank (Paired)',
+          nameFa: 'آزمون ویلکاکسون زوجی',
+          whenEn: 'Non-parametric alternative for paired skewed differences.',
+          whenFa: 'جایگزین ناپارامتری وقتی تفاضل‌ها نرمال نیستند.',
+          code: 'wilcox.test(after, before, paired = TRUE)',
+        };
+  }
+  if (groups === '3ind') {
+    return normal === 'yes'
+      ? {
+          nameEn: 'One-Way ANOVA (+ Tukey HSD)',
+          nameFa: 'آنووای یک‌طرفه (همراه با توکی)',
+          whenEn: 'Compare 3+ independent group means; check homogeneity & normality.',
+          whenFa: 'مقایسه میانگین سه گروه مستقل یا بیشتر؛ بررسی نرمال بودن و همگنی واریانس.',
+          code: 'fit <- aov(y ~ group); summary(fit); TukeyHSD(fit)',
+        }
+      : {
+          nameEn: 'Kruskal–Wallis Test',
+          nameFa: 'آزمون کروسکال-والیس',
+          whenEn: 'Non-parametric comparison of 3+ independent groups.',
+          whenFa: 'مقایسه ناپارامتری سه گروه مستقل یا بیشتر.',
+          code: 'kruskal.test(y ~ group)',
+        };
+  }
+  return normal === 'yes'
+    ? {
+        nameEn: 'Repeated-Measures ANOVA',
+        nameFa: 'آنووای اندازه‌گیری‌های مکرر',
+        whenEn: 'Same subjects measured across 3+ conditions.',
+        whenFa: 'اندازه‌گیری همان آزمودنی‌ها در سه شرایط یا زمان یا بیشتر.',
+        code: 'aov(y ~ time + Error(id/time), data = df)',
+      }
+    : {
+        nameEn: 'Friedman Test',
+        nameFa: 'آزمون فریدمن',
+        whenEn: 'Non-parametric test for 3+ paired conditions.',
+        whenFa: 'نسخه ناپارامتری برای سه وضعیت وابسته یا بیشتر.',
+        code: 'friedman.test(y ~ time | id, data = df)',
+      };
 }
 
 export function ArcadeWindow({ locale }: { locale: 'en' | 'fa' }) {
@@ -283,9 +497,61 @@ export function ArcadeWindow({ locale }: { locale: 'en' | 'fa' }) {
     }
   };
 
+  /* --- 6. Correlation Lab (Pearson / Spearman / Kendall) --- */
+  const [labPts, setLabPts] = useState<Pt[]>(DEFAULT_CORR_LAB_PTS);
+  const labStats = useMemo(() => {
+    const r = pearsonR(labPts);
+    const rho = spearmanRho(labPts);
+    const tau = kendallTau(labPts);
+    const ols = computeOLS(labPts);
+    return { r, rho, tau, ols };
+  }, [labPts]);
+
+  const addLabPoint = (e: React.MouseEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0.04, Math.min(0.96, (e.clientX - rect.left) / rect.width));
+    const y = Math.max(0.04, Math.min(0.96, 1 - (e.clientY - rect.top) / rect.height));
+    setLabPts((p) => [...p, { x, y }]);
+    osAudio.blip(680);
+  };
+
+  /* --- 7. Which Statistical Test? Wizard --- */
+  const [wOutcome, setWOutcome] = useState<'continuous' | 'categorical'>('continuous');
+  const [wGroups, setWGroups] = useState<'1' | '2ind' | '2pair' | '3ind' | '3pair' | 'rel'>('2ind');
+  const [wNormal, setWNormal] = useState<'yes' | 'no'>('yes');
+  const recTest = useMemo(
+    () => recommendStatTest(wOutcome, wGroups, wNormal),
+    [wOutcome, wGroups, wNormal]
+  );
+
+  /* --- 8. Law of Large Numbers Coin Simulator --- */
+  const [llnHeads, setLlnHeads] = useState(0);
+  const [llnTotal, setLlnTotal] = useState(0);
+  const [llnHistory, setLlnHistory] = useState<number[]>([]);
+
+  const flipCoins = (count: number) => {
+    let h = llnHeads;
+    let t = llnTotal;
+    const hist = [...llnHistory];
+    for (let i = 0; i < count; i++) {
+      if (Math.random() < 0.5) h++;
+      t++;
+      if (count <= 10 || i % Math.ceil(count / 20) === 0 || i === count - 1) {
+        hist.push(h / t);
+      }
+    }
+    setLlnHeads(h);
+    setLlnTotal(t);
+    setLlnHistory(hist.slice(-80));
+    osAudio.blip(count > 10 ? 740 : 600);
+  };
+
   const tabs: Array<{ key: GameTab; label: string; Icon: typeof Activity }> = [
+    { key: 'corrlab', label: isRtl ? 'آزمایش همبستگی' : 'Corr Lab', Icon: ScatterChart },
+    { key: 'whichtest', label: isRtl ? 'کدام آزمون؟' : 'Which Test', Icon: HelpCircle },
+    { key: 'lln', label: isRtl ? 'قانون اعداد بزرگ' : 'LLN Coins', Icon: Coins },
     { key: 'ols', label: isRtl ? 'رگرسیون' : 'OLS Fit', Icon: Activity },
-    { key: 'corr', label: isRtl ? 'همبستگی' : 'Guess r', Icon: Crosshair },
+    { key: 'corr', label: isRtl ? 'حدس r' : 'Guess r', Icon: Crosshair },
     { key: 'gd', label: isRtl ? 'گرادیان' : 'Grad Desc', Icon: TrendingDown },
     { key: 'kmeans', label: 'K-Means', Icon: Grid },
     { key: 'memory', label: isRtl ? 'حافظه' : 'Memory', Icon: Trophy },
@@ -316,6 +582,285 @@ export function ArcadeWindow({ locale }: { locale: 'en' | 'fa' }) {
       </div>
 
       <div className="mt-3.5">
+        {/* NEW: INTERACTIVE CORRELATION LAB (PEARSON r, SPEARMAN ρ, KENDALL τ) */}
+        {tab === 'corrlab' && (
+          <div>
+            <div className="mb-2 grid grid-cols-3 gap-1.5 font-mono text-[10.5px]">
+              <div className="rounded-[3px] border-2 border-[#0D0B18] bg-white px-2 py-1 text-center">
+                <div className="text-[9px] font-bold text-[#0F766E]">Pearson r</div>
+                <div className="font-bold tabular-nums">{labPts.length >= 2 ? labStats.r.toFixed(3) : '—'}</div>
+              </div>
+              <div className="rounded-[3px] border-2 border-[#0D0B18] bg-white px-2 py-1 text-center">
+                <div className="text-[9px] font-bold text-[#F59E0B]">Spearman ρ</div>
+                <div className="font-bold tabular-nums">{labPts.length >= 2 ? labStats.rho.toFixed(3) : '—'}</div>
+              </div>
+              <div className="rounded-[3px] border-2 border-[#0D0B18] bg-white px-2 py-1 text-center">
+                <div className="text-[9px] font-bold text-[#E8795A]">Kendall τ</div>
+                <div className="font-bold tabular-nums">{labPts.length >= 2 ? labStats.tau.toFixed(3) : '—'}</div>
+              </div>
+            </div>
+
+            <svg
+              viewBox="0 0 360 190"
+              onClick={addLabPoint}
+              className="pixel-frame w-full cursor-crosshair border-[#0D0B18] bg-[#F2EFE7]"
+            >
+              {[0.25, 0.5, 0.75].map((g) => (
+                <g key={g}>
+                  <line x1={0} x2={360} y1={190 * g} y2={190 * g} stroke="#111318" strokeOpacity="0.06" />
+                  <line y1={0} y2={190} x1={360 * g} x2={360 * g} stroke="#111318" strokeOpacity="0.06" />
+                </g>
+              ))}
+              {labPts.length >= 2 && (
+                <line
+                  x1={0}
+                  y1={(1 - labStats.ols.b) * 190}
+                  x2={360}
+                  y2={(1 - (labStats.ols.m + labStats.ols.b)) * 190}
+                  stroke="#0F766E"
+                  strokeWidth="2.2"
+                  strokeDasharray="5 3"
+                />
+              )}
+              {labPts.map((p, i) => (
+                <circle
+                  key={i}
+                  cx={p.x * 360}
+                  cy={(1 - p.y) * 190}
+                  r="4.6"
+                  fill={i === labPts.length - 1 ? '#E8795A' : '#111318'}
+                  stroke="#FAF8F3"
+                  strokeWidth="1.2"
+                />
+              ))}
+            </svg>
+
+            <p className="mt-2 text-[10.5px] text-[#111318]/72">
+              {isRtl
+                ? `تعداد نقاط: ${labPts.length} — کلیک کنید تا نقطه جدید (یا داده پرت) اضافه شود و حساسیت پیرسون را نسبت به اسپیرمن و کندال ببینید.`
+                : `n = ${labPts.length} — Click anywhere on the plot to add points or an outlier and compare Pearson r vs Spearman ρ & Kendall τ.`}
+            </p>
+
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setLabPts((p) => [...p, { x: 0.9, y: 0.08 }]);
+                  osAudio.blip(420);
+                }}
+                className="pixel-btn cursor-pointer border-[#0D0B18] bg-[#E8795A] px-2.5 py-1 text-[10.5px] font-bold text-[#111318]"
+              >
+                {isRtl ? '+ افزودن داده پرت' : '+ Add Outlier'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLabPts(DEFAULT_CORR_LAB_PTS)}
+                className="pixel-btn cursor-pointer border-[#0D0B18] bg-[#EFECE2] px-2.5 py-1 text-[10.5px] font-semibold"
+              >
+                {isRtl ? 'مثال خطی' : 'Linear Preset'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLabPts([])}
+                className="pixel-btn cursor-pointer border-[#0D0B18] bg-white px-2.5 py-1 text-[10.5px] font-semibold text-[#B91C1C]"
+              >
+                {isRtl ? 'پاک کردن' : 'Clear'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* NEW: "WHICH STATISTICAL TEST?" INTERACTIVE WIZARD */}
+        {tab === 'whichtest' && (
+          <div className="space-y-3 text-[11px]">
+            <div>
+              <p className="mb-1.5 font-semibold text-[#111318]/80">
+                {isRtl ? '۱. نوع متغیر پاسخ چیست؟' : '1. What is your outcome variable?'}
+              </p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {([
+                  { v: 'continuous', fa: 'کمی / پیوسته', en: 'Continuous / Numeric' },
+                  { v: 'categorical', fa: 'طبقه‌ای / دوحالتی', en: 'Categorical / Binary' },
+                ] as const).map((o) => (
+                  <button
+                    key={o.v}
+                    type="button"
+                    onClick={() => {
+                      setWOutcome(o.v);
+                      osAudio.blip(580);
+                    }}
+                    className={`cursor-pointer rounded-[3px] border-2 border-[#0D0B18] px-2.5 py-1.5 font-semibold ${
+                      wOutcome === o.v ? 'bg-[#0F766E] text-white' : 'bg-white'
+                    }`}
+                  >
+                    {isRtl ? o.fa : o.en}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-1.5 font-semibold text-[#111318]/80">
+                {isRtl ? '۲. ساختار گروه‌ها یا مقایسه؟' : '2. Group / design structure?'}
+              </p>
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {([
+                  { v: '1', fa: '۱ نمونه', en: '1 Sample' },
+                  { v: '2ind', fa: '۲ گروه مستقل', en: '2 Indep. Groups' },
+                  { v: '2pair', fa: '۲ گروه زوجی', en: '2 Paired' },
+                  { v: '3ind', fa: '۳+ مستقل', en: '3+ Indep.' },
+                  { v: '3pair', fa: '۳+ وابسته', en: '3+ Paired' },
+                  { v: 'rel', fa: 'رابطه دو متغیر', en: 'Relationship' },
+                ] as const).map((g) => (
+                  <button
+                    key={g.v}
+                    type="button"
+                    onClick={() => {
+                      setWGroups(g.v);
+                      osAudio.blip(610);
+                    }}
+                    className={`cursor-pointer rounded-[3px] border-2 border-[#0D0B18] px-2 py-1.5 font-semibold ${
+                      wGroups === g.v ? 'bg-[#111318] text-[#FDE68A]' : 'bg-white'
+                    }`}
+                  >
+                    {isRtl ? g.fa : g.en}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {wOutcome === 'continuous' && (
+              <div>
+                <p className="mb-1.5 font-semibold text-[#111318]/80">
+                  {isRtl ? '۳. آیا فرض نرمال بودن برقرار است؟' : '3. Roughly normal & no extreme outliers?'}
+                </p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {([
+                    { v: 'yes', fa: 'بله (پارامتری)', en: 'Yes (Parametric)' },
+                    { v: 'no', fa: 'خیر / چوله (ناپارامتری)', en: 'No / Skewed (Non-param.)' },
+                  ] as const).map((n) => (
+                    <button
+                      key={n.v}
+                      type="button"
+                      onClick={() => {
+                        setWNormal(n.v);
+                        osAudio.blip(640);
+                      }}
+                      className={`cursor-pointer rounded-[3px] border-2 border-[#0D0B18] px-2.5 py-1.5 font-semibold ${
+                        wNormal === n.v ? 'bg-[#F59E0B] text-[#111318]' : 'bg-white'
+                      }`}
+                    >
+                      {isRtl ? n.fa : n.en}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="pixel-frame border-[#0D0B18] bg-white p-3">
+              <p className="font-pixel text-[8.5px] font-bold text-[#0F766E]">
+                {isRtl ? 'آزمون پیشنهادی' : 'RECOMMENDED TEST'}
+              </p>
+              <p className="mt-1 font-display text-base font-bold text-[#111318]">
+                {isRtl ? recTest.nameFa : recTest.nameEn}
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#111318]/78">
+                {isRtl ? recTest.whenFa : recTest.whenEn}
+              </p>
+              <pre
+                dir="ltr"
+                className="mt-2 overflow-x-auto rounded-[3px] border border-[#0D0B18] bg-[#141122] px-2.5 py-1.5 font-mono text-[10.5px] text-[#7EE787]"
+              >
+                <code>{recTest.code}</code>
+              </pre>
+            </div>
+          </div>
+        )}
+
+        {/* NEW: LAW OF LARGE NUMBERS COIN-TOSS SIMULATOR */}
+        {tab === 'lln' && (
+          <div>
+            <div className="mb-2 flex items-center justify-between font-mono text-[11px] font-semibold">
+              <span>{isRtl ? `تعداد پرتاب: ${llnTotal}` : `Flips: ${llnTotal}`}</span>
+              <span className="text-[#0F766E]">
+                {isRtl ? `نسبت شیر: ${llnTotal ? (llnHeads / llnTotal).toFixed(3) : '—'}` : `p̂ = ${llnTotal ? (llnHeads / llnTotal).toFixed(3) : '—'}`}
+              </span>
+              <span className="opacity-65">E[p] = 0.500</span>
+            </div>
+
+            <svg viewBox="0 0 360 190" className="pixel-frame w-full border-[#0D0B18] bg-[#F2EFE7]">
+              {/* True probability line p = 0.5 */}
+              <line x1={0} x2={360} y1={95} y2={95} stroke="#E8795A" strokeWidth="2" strokeDasharray="6 4" />
+              <text x={8} y={88} fontSize="10" fill="#E8795A" fontWeight="bold">0.50</text>
+              {llnHistory.length > 1 && (
+                <path
+                  d={llnHistory
+                    .map((val, i) => {
+                      const x = (i / Math.max(1, llnHistory.length - 1)) * 360;
+                      const y = (1 - val) * 190;
+                      return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+                    })
+                    .join(' ')}
+                  fill="none"
+                  stroke="#0F766E"
+                  strokeWidth="2.4"
+                />
+              )}
+              {llnHistory.length > 0 && (
+                <circle
+                  cx={llnHistory.length === 1 ? 180 : 356}
+                  cy={(1 - llnHistory[llnHistory.length - 1]) * 190}
+                  r="4.5"
+                  fill="#0F766E"
+                  stroke="#FAF8F3"
+                  strokeWidth="1.5"
+                />
+              )}
+            </svg>
+
+            <p className="mt-2 text-[10.5px] text-[#111318]/72">
+              {isRtl
+                ? 'با افزایش تعداد پرتاب سکه سالم، نسبت تجربی شیر به احتمال واقعی ۰.۵ همگرا می‌شود.'
+                : 'Watch the empirical proportion of heads converge toward the true probability p = 0.5 as flips grow.'}
+            </p>
+
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => flipCoins(1)}
+                className="pixel-btn cursor-pointer border-[#0D0B18] bg-white px-3 py-1.5 text-[11px] font-bold"
+              >
+                {isRtl ? '+۱ پرتاب' : '+1 Flip'}
+              </button>
+              <button
+                type="button"
+                onClick={() => flipCoins(10)}
+                className="pixel-btn cursor-pointer border-[#0D0B18] bg-[#F59E0B] px-3 py-1.5 text-[11px] font-bold text-[#111318]"
+              >
+                {isRtl ? '+۱۰ پرتاب' : '+10 Flips'}
+              </button>
+              <button
+                type="button"
+                onClick={() => flipCoins(100)}
+                className="pixel-btn cursor-pointer border-[#0D0B18] bg-[#0F766E] px-3 py-1.5 text-[11px] font-bold text-white"
+              >
+                {isRtl ? '+۱۰۰ پرتاب' : '+100 Flips'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLlnHeads(0);
+                  setLlnTotal(0);
+                  setLlnHistory([]);
+                }}
+                className="pixel-btn inline-flex cursor-pointer items-center gap-1 border-[#0D0B18] bg-[#EFECE2] px-3 py-1.5 text-[11px] font-semibold"
+              >
+                <RotateCcw className="h-3 w-3" /> {isRtl ? 'صفر' : 'Reset'}
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* TAB 1: OLS REGRESSION FIT */}
         {tab === 'ols' && (
           <div>

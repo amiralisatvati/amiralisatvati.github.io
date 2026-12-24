@@ -1,6 +1,6 @@
-import { ArrowUpRight, Award, FolderKanban, Github, Globe, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Award, FolderKanban, Github, Globe, Linkedin, Printer } from 'lucide-react';
 import React from 'react';
-import { MINI_PROJECTS, RESUME_SUMMARY } from '../concepts/data';
+import { MINI_PROJECTS, RESUME_SUMMARY, SKILL_EVIDENCE } from '../concepts/data';
 
 interface RecruiterViewProps {
   locale: 'en' | 'fa';
@@ -8,7 +8,7 @@ interface RecruiterViewProps {
   onOpenCredentials: () => void;
 }
 
-const FEATURED_IDS = ['data-analysis', 'ml', 'hr', 'simulation', 'shiny', 'noqte'];
+const FEATURED_IDS = ['data-analysis', 'rview', 'ml', 'hr', 'simulation', 'shiny', 'noqte'];
 
 export function RecruiterView({
   locale,
@@ -23,12 +23,27 @@ export function RecruiterView({
     <div dir={isRtl ? 'rtl' : 'ltr'} className="bg-[#FAF8F3] p-5 text-[#111318]">
       {/* Executive Header */}
       <div className="border-b-2 border-[#0D0B18] pb-3.5">
-        <p className="font-pixel text-[9px] font-bold text-[#0F766E]">
-          {isRtl ? 'خلاصه رزومه · ویژه مدیران و استخدام' : 'EXECUTIVE CV SNAPSHOT'}
-        </p>
-        <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">{cv.name}</h2>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <p className="font-pixel text-[9px] font-bold text-[#0F766E]">
+              {isRtl ? 'خلاصه رزومه · ویژه مدیران و استخدام' : 'EXECUTIVE CV SNAPSHOT'}
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">{cv.name}</h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="pixel-btn inline-flex cursor-pointer items-center gap-1.5 border-[#0D0B18] bg-[#FAF8F3] px-2.5 py-1.5 font-pixel text-[9px] font-bold text-[#111318] hover:bg-[#FDE68A]"
+          >
+            <Printer className="h-3.5 w-3.5" />
+            <span>{isRtl ? 'چاپ / PDF' : 'PRINT / PDF'}</span>
+          </button>
+        </div>
         <p className="mt-1 text-xs font-semibold text-[#111318]/85">{cv.degree}</p>
         <p className="mt-0.5 font-mono text-[11px] font-bold text-[#0F766E]">{cv.metrics}</p>
+        <p className="mt-2 rounded-[3px] border border-[#0F766E]/35 bg-[#0F766E]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#0F766E]">
+          {cv.cta}
+        </p>
         <p className="mt-2 text-xs leading-relaxed text-[#111318]/72">{cv.bio}</p>
       </div>
 
@@ -50,19 +65,30 @@ export function RecruiterView({
         </div>
       </div>
 
-      {/* Core Toolkit */}
+      {/* Evidence-Backed Toolkit (zero arbitrary percentages) */}
       <div className="mt-4">
         <h3 className="font-pixel text-[9px] font-bold text-[#111318]/65">
-          {isRtl ? 'مهارت‌ها و ابزارهای فنی' : 'CORE TOOLKIT'}
+          {isRtl ? 'مهارت‌ها با پشتوانه پروژه و مدرک' : 'EVIDENCE-BACKED TOOLKIT'}
         </h3>
-        <ul className="mt-1.5 space-y-1 text-xs font-medium text-[#111318]/85">
-          {cv.skills.map((s) => (
-            <li key={s} className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#0F766E]" />
-              <span>{s}</span>
-            </li>
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {SKILL_EVIDENCE.map((sk) => (
+            <div
+              key={sk.tool}
+              className="rounded-[3px] border-2 border-[#0D0B18] bg-white p-2.5 shadow-[2px_2px_0_#0D0B18]"
+            >
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 border border-[#0D0B18]" style={{ backgroundColor: sk.accent }} />
+                <span className="font-pixel text-[10px] font-bold">{sk.tool}</span>
+              </div>
+              <p className="mt-1 text-[10.5px] leading-snug text-[#111318]/80">
+                {isRtl ? sk.evidenceFa : sk.evidenceEn}
+              </p>
+              <p className="mt-1 font-mono text-[9.5px] font-semibold text-[#0F766E]">
+                {isRtl ? sk.courseNoteFa : sk.courseNoteEn}
+              </p>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
 
       {/* Activities */}

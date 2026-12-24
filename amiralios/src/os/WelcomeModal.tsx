@@ -1,5 +1,6 @@
 import { Briefcase, LayoutGrid, MoonStar, X } from 'lucide-react';
 import React, { useState } from 'react';
+import { BUNDLED_IMAGES } from '../assets/assetUrls';
 
 interface WelcomeModalProps {
   open: boolean;
@@ -32,13 +33,13 @@ export function WelcomeModal({
       <div
         dir={isRtl ? 'rtl' : 'ltr'}
         onClick={(e) => e.stopPropagation()}
-        className="pixel-frame w-full max-w-lg overflow-hidden border-[#0D0B18] bg-[#141122]/96 text-[#F5F2EB]"
+        className="pixel-frame max-h-[88svh] w-full max-w-lg overflow-y-auto border-[#0D0B18] bg-[#141122]/96 text-[#F5F2EB]"
       >
-        {/* Top 128-bit pixel art band */}
+        {/* Top 512px pixel art band */}
         <div className="relative h-32 w-full overflow-hidden border-b-2 border-[#0D0B18]">
           <img
-            src="/src/assets/images/amirali_study_64bit_1798053722634.jpg"
-            alt="Amirali 128-bit study room"
+            src={BUNDLED_IMAGES.studyNight}
+            alt="Amirali 512px study room"
             referrerPolicy="no-referrer"
             className="pixel-art h-full w-full object-cover object-center"
           />

@@ -25,18 +25,33 @@ import {
   VolumeX,
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
-import { IntroCurtain } from './components/IntroCurtain';
+import { BUNDLED_IMAGES } from './assets/assetUrls';
 import { MINI_PROJECTS, RESUME_SUMMARY } from './concepts/data';
 import { AppIcon, AppIconId } from './os/AppIcons';
 import { ArcadeWindow } from './os/ArcadeWindow';
 import { osAudio } from './os/audioEngine';
 import { BrowserWindow } from './os/BrowserWindow';
+import { ChatWindow } from './os/ChatWindow';
 import { CommandPalette, PaletteAction } from './os/CommandPalette';
 import { CompanionCat } from './os/CompanionCat';
 import { ControlCenter } from './os/ControlCenter';
 import { CredentialsWindow } from './os/CredentialsWindow';
-import { RoamingPixelCat } from './os/PixelCat';
-import { PixelSkyCanvas } from './os/PixelSkyCanvas';
+import {
+  AirQualitySummary,
+  describeAqi,
+  describeWeatherCode,
+  fetchMashhadAirQuality,
+  fetchMashhadWeather,
+  WeatherSummary,
+} from './os/liveApis';
+import { LiveDataTab, LiveDataWindow } from './os/LiveDataWindow';
+import {
+  DayTimeMode,
+  PixelSkyCanvas,
+  resolveIsNight,
+  resolveSeason,
+  SeasonMode,
+} from './os/PixelSkyCanvas';
 import { ProjectsExplorerWindow } from './os/ProjectsExplorerWindow';
 import { RecruiterView } from './os/RecruiterView';
 import { SecretsWindow } from './os/SecretsWindow';
@@ -103,19 +118,19 @@ interface WallpaperOption {
 const WALLPAPERS: WallpaperOption[] = [
   {
     id: 'live-sky-256',
-    name: '256-Bit Live Sky',
-    nameFa: 'آسمان زنده ۲۵۶ بیتی',
+    name: '512px Live Sky',
+    nameFa: 'آسمان زنده ۵۱۲',
     dark: true,
     bg: '#090D22',
     live: true,
   },
   {
     id: 'pixel-study',
-    name: '128-Bit Study',
-    nameFa: 'اتاق ۱۲۸ بیتی',
+    name: '512px Study',
+    nameFa: 'اتاق ۵۱۲',
     dark: true,
     bg: '#161326',
-    image: '/src/assets/images/amirali_study_64bit_1798053722634.jpg',
+    image: BUNDLED_IMAGES.studyNight,
   },
   {
     id: 'studio-dark',
@@ -123,7 +138,7 @@ const WALLPAPERS: WallpaperOption[] = [
     nameFa: 'استودیو شب',
     dark: true,
     bg: '#0E1C1D',
-    image: '/src/assets/images/desktop_wallpaper_studio_1798050929551.jpg',
+    image: BUNDLED_IMAGES.wallpaperStudio,
   },
   {
     id: 'studio-day',
@@ -131,7 +146,7 @@ const WALLPAPERS: WallpaperOption[] = [
     nameFa: 'نور روز',
     dark: false,
     bg: '#F3EFE6',
-    image: '/src/assets/images/desktop_wallpaper_daylight_1798050946205.jpg',
+    image: BUNDLED_IMAGES.wallpaperDaylight,
   },
   {
     id: 'blueprint',
@@ -157,6 +172,8 @@ const WALLPAPERS: WallpaperOption[] = [
 const DESKTOP_APPS: Array<{ id: WinId; label: string; labelFa: string }> = [
   { id: 'web', label: 'amirali.web', labelFa: 'وب‌سایت من' },
   { id: 'projects', label: 'projects', labelFa: 'پروژه‌ها' },
+  { id: 'data', label: 'data.app', labelFa: 'داده زنده' },
+  { id: 'chat', label: 'chat.app', labelFa: 'چت' },
   { id: 'terminal', label: 'terminal', labelFa: 'ترمینال' },
   { id: 'credentials', label: 'credentials', labelFa: 'مدارکم' },
   { id: 'arcade', label: 'stats.ml', labelFa: 'آمار و ML' },
@@ -168,10 +185,12 @@ const DESKTOP_APPS: Array<{ id: WinId; label: string; labelFa: string }> = [
 const WIN_TITLES: Record<WinId, { en: string; fa: string }> = {
   web: { en: 'amirali.web — personal site', fa: 'amirali.web — وب‌سایت من' },
   projects: { en: '~/projects — GitHub & Live Work', fa: '~/projects — پروژه‌های گیت‌هاب' },
+  data: { en: 'data.app — World Bank · GitHub · Weather', fa: 'data.app — داده زنده: بانک جهانی، گیت‌هاب، مشهد' },
+  chat: { en: 'chat.app — Portfolio Guide', fa: 'chat.app — چت راهنمای پورتفولیو' },
   terminal: { en: 'terminal.app — amirali@os', fa: 'terminal.app — ترمینال' },
   deck: { en: 'podcast.deck — Project Episodes', fa: 'podcast.deck — پادکست پروژه‌ها' },
   credentials: { en: 'credentials/ — 19 Verified', fa: 'credentials/ — ۱۹ مدرک تأییدشده' },
-  arcade: { en: 'stats.ml — Games Lab', fa: 'stats.ml — بازی‌های آمار و ML' },
+  arcade: { en: 'stats.ml — Games Lab', fa: 'stats.ml — آزمایشگاه آمار و ML' },
   about: { en: 'amirali.txt — Short CV', fa: 'amirali.txt — خلاصه رزومه' },
   contact: { en: 'contact.app — Links', fa: 'contact.app — راه‌های ارتباط' },
 };
@@ -182,9 +201,9 @@ function getTidyIconPositions(): Record<WinId, IconPos> {
   const cols = vw < 560 ? 3 : vw < 900 ? 4 : 2;
   const out = {} as Record<WinId, IconPos>;
   DESKTOP_APPS.forEach((app, idx) => {
-    const col = vw < 900 ? idx % cols : Math.floor(idx / 4);
-    const row = vw < 900 ? Math.floor(idx / cols) : idx % 4;
-    out[app.id] = { x: 24 + col * 104, y: 56 + row * 102, rot: 0 };
+    const col = vw < 900 ? idx % cols : Math.floor(idx / 5);
+    const row = vw < 900 ? Math.floor(idx / cols) : idx % 5;
+    out[app.id] = { x: 24 + col * 104, y: 56 + row * 98, rot: 0 };
   });
   return out;
 }
@@ -229,6 +248,36 @@ function getDefaultWindows(): Record<WinId, WinState> {
       minimized: false,
       z: 16,
     },
+    data: {
+      id: 'data',
+      title: 'data.app — Live Public APIs',
+      barColor: '#0F766E',
+      allowMaximize: true,
+      maximized: false,
+      snapZone: null,
+      workspace: 1,
+      x: isCompact ? 12 : 184,
+      y: isCompact ? 48 : 66,
+      width: Math.min(680, w - 28),
+      open: false,
+      minimized: false,
+      z: 19,
+    },
+    chat: {
+      id: 'chat',
+      title: 'chat.app — Portfolio Guide',
+      barColor: '#0F766E',
+      allowMaximize: true,
+      maximized: false,
+      snapZone: null,
+      workspace: 1,
+      x: isCompact ? 12 : Math.max(120, w - 470),
+      y: isCompact ? 52 : 68,
+      width: Math.min(440, w - 28),
+      open: false,
+      minimized: false,
+      z: 18,
+    },
     terminal: {
       id: 'terminal',
       title: 'terminal.app — amirali@os',
@@ -253,9 +302,9 @@ function getDefaultWindows(): Record<WinId, WinState> {
       maximized: false,
       snapZone: null,
       workspace: 1,
-      x: isCompact ? 16 : Math.max(180, w - 370),
+      x: isCompact ? 12 : Math.max(24, w - 372),
       y: isCompact ? 62 : 70,
-      width: 340,
+      width: Math.min(344, w - 24),
       open: false,
       minimized: false,
       z: 14,
@@ -284,9 +333,9 @@ function getDefaultWindows(): Record<WinId, WinState> {
       maximized: false,
       snapZone: null,
       workspace: 1,
-      x: isCompact ? 12 : 260,
-      y: isCompact ? 60 : 108,
-      width: Math.min(480, w - 28),
+      x: isCompact ? 12 : 220,
+      y: isCompact ? 56 : 86,
+      width: Math.min(540, w - 28),
       open: false,
       minimized: false,
       z: 12,
@@ -356,6 +405,9 @@ const DOODLES = [
 
 export default function App() {
   const sparkleIdRef = useRef(1);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const [locale, setLocale] = useState<'en' | 'fa'>(() => {
     const saved = typeof window !== 'undefined' ? window.localStorage.getItem('amirali_locale') : null;
     return saved === 'en' ? 'en' : 'fa';
@@ -408,6 +460,15 @@ export default function App() {
     const saved = typeof window !== 'undefined' ? window.localStorage.getItem('amirali_show_companion') : null;
     return saved !== '0';
   });
+  const [seasonMode, setSeasonMode] = useState<SeasonMode>(() => {
+    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('amirali_season') : null;
+    return saved === 'spring' || saved === 'summer' || saved === 'autumn' || saved === 'winter' ? saved : 'auto';
+  });
+  const [dayTimeMode, setDayTimeMode] = useState<DayTimeMode>(() => {
+    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('amirali_daytime') : null;
+    return saved === 'day' || saved === 'night' ? saved : 'auto';
+  });
+  const [idlePreviewNonce, setIdlePreviewNonce] = useState(0);
   const [catPets, setCatPets] = useState<number>(() => {
     const saved = typeof window !== 'undefined' ? Number(window.localStorage.getItem('amirali_cat_pets') || 0) : 0;
     return Number.isFinite(saved) && saved >= 0 ? saved : 0;
@@ -468,11 +529,16 @@ export default function App() {
   const [stickyDrag, setStickyDrag] = useState<{ id: string; ox: number; oy: number } | null>(null);
   const [marquee, setMarquee] = useState<{ sx: number; sy: number; ex: number; ey: number } | null>(null);
   const [nowInfo, setNowInfo] = useState(getMashhadNow);
+  const [liveDataTab, setLiveDataTab] = useState<LiveDataTab>('wb');
+  const [mashhadWeather, setMashhadWeather] = useState<WeatherSummary | null>(null);
+  const [mashhadAir, setMashhadAir] = useState<AirQualitySummary | null>(null);
 
   const isRtl = locale === 'fa';
   const activeTrack = MINI_PROJECTS[trackIdx];
   const wallpaper = WALLPAPERS[wallIdx];
-  const isDark = wallpaper.dark;
+  const effectiveSeason = resolveSeason(seasonMode);
+  const effectiveIsNight = resolveIsNight(dayTimeMode);
+  const isDark = wallpaper.live ? effectiveIsNight : wallpaper.dark;
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -537,6 +603,14 @@ export default function App() {
   }, [showCompanion]);
 
   useEffect(() => {
+    window.localStorage.setItem('amirali_season', seasonMode);
+  }, [seasonMode]);
+
+  useEffect(() => {
+    window.localStorage.setItem('amirali_daytime', dayTimeMode);
+  }, [dayTimeMode]);
+
+  useEffect(() => {
     window.localStorage.setItem('amirali_cat_pets', String(catPets));
   }, [catPets]);
 
@@ -551,6 +625,33 @@ export default function App() {
   useEffect(() => {
     const t = window.setInterval(() => setNowInfo(getMashhadNow()), 15000);
     return () => window.clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetchMashhadWeather(false)
+      .then((res) => {
+        if (active) setMashhadWeather(res);
+      })
+      .catch(() => {
+        // Silent graceful fallback if offline
+      });
+    fetchMashhadAirQuality(false)
+      .then((res) => {
+        if (active) setMashhadAir(res);
+      })
+      .catch(() => {
+        // Silent graceful fallback if offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   useEffect(
@@ -750,9 +851,19 @@ export default function App() {
         setStartOpen(false);
         setPaletteOpen((p) => !p);
       } else if (e.key === 'Escape') {
-        setPaletteOpen(false);
-        setCtxMenu(null);
-        setStartOpen(false);
+        if (paletteOpen || ctxMenu || startOpen || controlOpen) {
+          setPaletteOpen(false);
+          setCtxMenu(null);
+          setStartOpen(false);
+          setControlOpen(false);
+        } else if (recruiterWin.open && recruiterWin.z >= (activeWin?.z ?? 0) && recruiterWin.z >= (secretsWin.open ? secretsWin.z : 0)) {
+          setRecruiterWin((prev) => ({ ...prev, open: false }));
+        } else if (secretsWin.open && secretsWin.z >= (activeWin?.z ?? 0)) {
+          setSecretsWin((prev) => ({ ...prev, open: false }));
+        } else if (activeWin) {
+          osAudio.windowClose();
+          closeWin(activeWin.id);
+        }
       } else if (e.altKey && activeWin) {
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
@@ -940,7 +1051,9 @@ export default function App() {
     { id: 'p-wel', label: isRtl ? 'راهنمای خوش‌آمدگویی (WELCOME.txt)' : 'Open Welcome Center (WELCOME.txt)', group: isRtl ? 'راهنما' : 'Guide', keywords: 'welcome guide help راهنما خوش آمد', run: () => setWelcomeOpen(true) },
     { id: 'p-sec', label: isRtl ? 'پوشه مخفی secrets/' : 'Open Hidden secrets/ Folder', group: isRtl ? 'مخفی' : 'Secret', keywords: 'secret easter egg hidden cat مخفی گربه راز', run: openSecrets },
     { id: 'p-term', label: isRtl ? 'باز کردن ترمینال (CLI)' : 'Open terminal.app (CLI)', group: isRtl ? 'ابزار' : 'Dev', keywords: 'cli shell command ترمینال خط فرمان', run: () => focusWin('terminal') },
+    { id: 'p-chat', label: isRtl ? 'باز کردن چت راهنمای پورتفولیو' : 'Open chat.app (Portfolio Chat)', group: isRtl ? 'برنامه' : 'App', keywords: 'chat ask message چت گفتگو سوال پیام', run: () => focusWin('chat') },
     { id: 'p-web', label: isRtl ? 'باز کردن وب‌سایت من' : 'Open amirali.web', group: isRtl ? 'برنامه' : 'App', keywords: 'website portfolio وبسایت سایت', run: () => focusWin('web') },
+    { id: 'p-data', label: isRtl ? 'داده زنده (بانک جهانی، گیت‌هاب، هوای مشهد)' : 'Open data.app (World Bank, GitHub, Weather)', group: isRtl ? 'داده' : 'Data', keywords: 'api world bank github weather mashhad live داده بانک جهانی هوا مشهد گیت هاب', run: () => { setLiveDataTab('wb'); focusWin('data'); } },
     { id: 'p-proj', label: isRtl ? 'باز کردن پوشه پروژه‌ها' : 'Open projects/ folders', group: isRtl ? 'برنامه' : 'App', keywords: 'projects github ml python r bi پروژه ها', run: () => openProjectsFolder() },
     { id: 'p-arc', label: isRtl ? 'باز کردن بازی‌های آمار و ML' : 'Open stats.ml (OLS, r, GD, K-Means)', group: 'ML', keywords: 'game arcade regression kmeans آمار بازی یادگیری ماشین', run: () => focusWin('arcade') },
     { id: 'p-deck', label: isRtl ? 'باز کردن پادکست پروژه‌ها' : 'Open podcast.deck (Episodes)', group: isRtl ? 'صدا' : 'Audio', keywords: 'podcast cassette music پادکست کاست موزیک', run: () => focusWin('deck') },
@@ -1018,8 +1131,14 @@ export default function App() {
         />
       ) : (
         <>
-          {/* Live Animated 256-Bit Pixel Twilight Sky Wallpaper */}
-          {wallpaper.live && <PixelSkyCanvas />}
+          {/* Live Animated 4-Season Day/Night 512px Pixel Wallpaper with Idle Snow/Leaf Wipe */}
+          {wallpaper.live && (
+            <PixelSkyCanvas
+              season={effectiveSeason}
+              isNight={effectiveIsNight}
+              previewNonce={idlePreviewNonce}
+            />
+          )}
 
           {/* Ambient scrim */}
           <div
@@ -1051,22 +1170,73 @@ export default function App() {
             ))}
           </div>
 
-          {/* Ambient Desktop Clock & Identity Widget */}
+          {/* Ambient Desktop Clock + Live Mashhad Weather (always pinned to the right edge) */}
           <div
             dir={isRtl ? 'rtl' : 'ltr'}
-            className={`pointer-events-none fixed top-14 end-8 z-[4] hidden text-end select-none md:block ${
-              isDark ? 'text-white/90 drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]' : 'text-[#111318]/85'
+            className={`fixed top-14 right-8 z-[4] hidden text-right select-none md:block ${
+              isDark
+                ? 'text-white/92 drop-shadow-[0_4px_18px_rgba(0,0,0,0.48)]'
+                : 'text-[#111318]/90 drop-shadow-[0_1px_10px_rgba(255,255,255,0.7)]'
             }`}
           >
-            <div className="font-led text-[clamp(3.6rem,6.5vw,5.6rem)] leading-none tracking-[0.06em] tabular-nums">
+            <div className="pointer-events-none font-led text-[clamp(3.6rem,6.5vw,5.6rem)] leading-none tracking-[0.06em] tabular-nums">
               {nowInfo.time}
             </div>
-            <div className="mt-1 text-sm font-medium opacity-85">
+            <div className="pointer-events-none mt-1 text-sm font-medium opacity-85">
               {isRtl ? nowInfo.dateFa : nowInfo.dateEn}
             </div>
-            <div className="mt-1 font-pixel text-[10px] opacity-70">
-              {isRtl ? 'امیرعلی · دنیای پیکسلی ۲۵۶ بیتی' : 'AMIRALI · 256-BIT PIXEL OS'}
-            </div>
+            {(mashhadWeather || mashhadAir) && (
+              <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+                {mashhadWeather && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      osAudio.unlockAndBoot();
+                      osAudio.blip(640);
+                      setLiveDataTab('weather');
+                      focusWin('data');
+                    }}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md transition-transform hover:scale-105 ${
+                      isDark
+                        ? 'border-white/25 bg-[#10141C]/55 text-white/92'
+                        : 'border-[#111318]/20 bg-white/65 text-[#111318]'
+                    }`}
+                  >
+                    <span className="font-mono font-bold tabular-nums">
+                      {Math.round(mashhadWeather.tempC)}°C
+                    </span>
+                    <span>·</span>
+                    <span>{describeWeatherCode(mashhadWeather.code, locale)}</span>
+                    <span>·</span>
+                    <span className="opacity-80">{isRtl ? 'مشهد' : 'Mashhad'}</span>
+                  </button>
+                )}
+                {mashhadAir && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      osAudio.unlockAndBoot();
+                      osAudio.blip(680);
+                      setLiveDataTab('air');
+                      focusWin('data');
+                    }}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border px-2 py-1 text-[10.5px] font-semibold backdrop-blur-md transition-transform hover:scale-105 ${
+                      isDark
+                        ? 'border-white/25 bg-[#10141C]/55 text-white/92'
+                        : 'border-[#111318]/20 bg-white/65 text-[#111318]'
+                    }`}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: describeAqi(mashhadAir.usAqi, locale).color }}
+                    />
+                    <span className="font-mono font-bold tabular-nums">AQI {mashhadAir.usAqi}</span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </>
       )}
@@ -1114,15 +1284,15 @@ export default function App() {
         />
       )}
 
-      {/* Top OS Menu Bar */}
+      {/* Top OS Menu Bar (compact touch bar on phones, sleek slim bar on desktop) */}
       <header
-        className={`fixed inset-x-0 top-0 z-40 flex h-8 items-center justify-between border-b px-3.5 text-[12px] backdrop-blur-xl transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 flex h-10 items-center justify-between border-b px-2.5 text-[12px] backdrop-blur-xl transition-colors duration-300 sm:h-8 sm:px-3.5 ${
           workspace === 2
-            ? 'border-white/10 bg-[#0B0914]/70 text-white/92'
+            ? 'border-white/10 bg-[#0B0914]/78 text-white/92'
             : glassSurface
         }`}
       >
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => {
@@ -1135,7 +1305,7 @@ export default function App() {
             className="flex cursor-pointer items-center gap-1.5 font-pixel text-[11px] font-bold whitespace-nowrap hover:opacity-85"
           >
             <img
-              src="/assets/aistudio/image_ca0c7dce.png"
+              src="/assets/pixel-cat-512.png"
               alt="Amirali"
               className="pixel-art h-5 w-5 border border-[#0D0B18] bg-[#0B0E1D] object-cover"
             />
@@ -1169,10 +1339,11 @@ export default function App() {
           <button
             type="button"
             onClick={openRecruiter}
-            className="hidden cursor-pointer items-center gap-1 whitespace-nowrap opacity-80 hover:opacity-100 lg:inline-flex"
+            title={isRtl ? 'نمای استخدام و رزومه' : 'Recruiter CV'}
+            className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 whitespace-nowrap bg-current/10 text-[10.5px] font-semibold hover:opacity-100"
           >
-            <Briefcase className="h-3.5 w-3.5" />
-            <span>{isRtl ? 'استخدام' : 'Recruiter'}</span>
+            <Briefcase className="h-3 w-3 shrink-0" />
+            <span className="hidden min-[420px]:inline">{isRtl ? 'استخدام' : 'CV'}</span>
           </button>
 
           {workspace === 1 && (
@@ -1259,75 +1430,145 @@ export default function App() {
         </div>
       </header>
 
-      {/* Desk 01 Icons & Tilted Sticky Notes */}
-      {workspace === 1 && DESKTOP_APPS.map(({ id, label, labelFa }) => {
-        const p = iconPositions[id] ?? { x: 40, y: 60, rot: 0 };
-        const isSelected = selectedIcon === id;
-        const isDraggingThis = iconDrag?.id === id && iconDrag.moved;
-        return (
-          <button
-            key={id}
-            type="button"
-            onPointerDown={(e) => {
-              e.stopPropagation();
-              osAudio.unlockAndBoot();
-              setSelectedIcon(id);
-              setIconDrag({
-                id,
-                ox: e.clientX - p.x,
-                oy: e.clientY - p.y,
-                sx: e.clientX,
-                sy: e.clientY,
-                moved: false,
-              });
-            }}
-            onDoubleClick={(e) => {
-              e.stopPropagation();
-              popSparkle(e.clientX, e.clientY, accentColor);
-              if (id === 'projects') openProjectsFolder();
-              else focusWin(id);
-            }}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (window.innerWidth < 768 && (!iconDrag || !iconDrag.moved)) {
-                if (id === 'projects') openProjectsFolder();
-                else focusWin(id);
-              }
-            }}
-            style={{
-              left: `${p.x}px`,
-              top: `${p.y}px`,
-              transform: `scale(${isDraggingThis ? 1.08 : 1})`,
-              zIndex: isDraggingThis ? 18 : isSelected ? 9 : 6,
-            }}
-            className={`group fixed flex w-[88px] cursor-grab flex-col items-center gap-1.5 rounded-[4px] border-2 border-transparent px-1.5 py-2 transition-[box-shadow,background-color,border-color] duration-150 select-none active:cursor-grabbing ${
-              isSelected
-                ? isDark
-                  ? 'border-[#FDE68A]/70 bg-white/15 backdrop-blur-sm'
-                  : 'border-[#0D0B18]/50 bg-[#0F766E]/14 backdrop-blur-sm'
-                : isDark
-                  ? 'hover:border-white/25 hover:bg-white/10'
-                  : 'hover:border-[#0D0B18]/25 hover:bg-black/6'
+      {/* Desk 01 Icons — Clean Mobile Home-Screen Grid on phones, draggable straight icons on desktop */}
+      {workspace === 1 && isMobile ? (
+        <div
+          dir={isRtl ? 'rtl' : 'ltr'}
+          className="fixed inset-x-0 top-12 bottom-16 z-[6] flex flex-col overflow-y-auto px-4 pt-3 pb-6"
+        >
+          <div
+            className={`mb-5 text-center select-none ${
+              isDark
+                ? 'text-white/92 drop-shadow-[0_3px_14px_rgba(0,0,0,0.5)]'
+                : 'text-[#111318]/90 drop-shadow-[0_1px_10px_rgba(255,255,255,0.7)]'
             }`}
           >
-            <span className="transition-transform duration-150 drop-shadow-[0_6px_12px_rgba(0,0,0,0.42)] group-hover:scale-108 group-hover:-translate-y-0.5">
-              <AppIcon id={id} size={54} />
-            </span>
-            <span
-              className={`max-w-full truncate rounded-[3px] px-1.5 py-0.5 text-center text-[10.5px] font-semibold ${
-                isDark
-                  ? 'text-white drop-shadow-[0_1px_5px_rgba(0,0,0,0.95)]'
-                  : 'text-[#111318] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]'
+            <div className="font-led text-6xl leading-none tracking-[0.06em] tabular-nums">
+              {nowInfo.time}
+            </div>
+            <div className="mt-1 text-xs font-medium opacity-85">
+              {isRtl ? nowInfo.dateFa : nowInfo.dateEn}
+            </div>
+            {mashhadWeather && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  osAudio.unlockAndBoot();
+                  setLiveDataTab('weather');
+                  focusWin('data');
+                }}
+                className={`mt-2 inline-flex cursor-pointer items-center gap-1 rounded-[3px] border px-2 py-0.5 text-[10.5px] font-semibold backdrop-blur-md ${
+                  isDark
+                    ? 'border-white/25 bg-[#10141C]/55 text-white'
+                    : 'border-[#111318]/20 bg-white/68 text-[#111318]'
+                }`}
+              >
+                <span className="font-mono font-bold tabular-nums">
+                  {Math.round(mashhadWeather.tempC)}°C
+                </span>
+                <span>·</span>
+                <span>{describeWeatherCode(mashhadWeather.code, locale)}</span>
+                <span>·</span>
+                <span>{isRtl ? 'مشهد' : 'Mashhad'}</span>
+              </button>
+            )}
+          </div>
+
+          <div className="mx-auto grid w-full max-w-[380px] grid-cols-3 gap-x-2 gap-y-5 min-[420px]:grid-cols-4">
+            {DESKTOP_APPS.map(({ id, label, labelFa }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  osAudio.unlockAndBoot();
+                  popSparkle(e.clientX, e.clientY, accentColor);
+                  if (id === 'projects') openProjectsFolder();
+                  else focusWin(id);
+                }}
+                className="flex min-h-[82px] cursor-pointer flex-col items-center justify-start gap-1.5 rounded-lg p-1.5 active:scale-95"
+              >
+                <span className="drop-shadow-[0_6px_12px_rgba(0,0,0,0.42)]">
+                  <AppIcon id={id} size={52} />
+                </span>
+                <span
+                  className={`max-w-full truncate text-center text-[11px] font-semibold ${
+                    isDark
+                      ? 'text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]'
+                      : 'text-[#111318] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]'
+                  }`}
+                >
+                  {isRtl ? labelFa : label.split('.')[0]}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        workspace === 1 &&
+        DESKTOP_APPS.map(({ id, label, labelFa }) => {
+          const p = iconPositions[id] ?? { x: 40, y: 60, rot: 0 };
+          const isSelected = selectedIcon === id;
+          const isDraggingThis = iconDrag?.id === id && iconDrag.moved;
+          return (
+            <button
+              key={id}
+              type="button"
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                osAudio.unlockAndBoot();
+                setSelectedIcon(id);
+                setIconDrag({
+                  id,
+                  ox: e.clientX - p.x,
+                  oy: e.clientY - p.y,
+                  sx: e.clientX,
+                  sy: e.clientY,
+                  moved: false,
+                });
+              }}
+              onDoubleClick={(e) => {
+                e.stopPropagation();
+                popSparkle(e.clientX, e.clientY, accentColor);
+                if (id === 'projects') openProjectsFolder();
+                else focusWin(id);
+              }}
+              style={{
+                left: `${p.x}px`,
+                top: `${p.y}px`,
+                transform: `scale(${isDraggingThis ? 1.08 : 1})`,
+                zIndex: isDraggingThis ? 18 : isSelected ? 9 : 6,
+              }}
+              className={`group fixed flex w-[88px] cursor-grab flex-col items-center gap-1.5 rounded-[4px] border-2 border-transparent px-1.5 py-2 transition-[box-shadow,background-color,border-color] duration-150 select-none active:cursor-grabbing ${
+                isSelected
+                  ? isDark
+                    ? 'border-[#FDE68A]/70 bg-white/15 backdrop-blur-sm'
+                    : 'border-[#0D0B18]/50 bg-[#0F766E]/14 backdrop-blur-sm'
+                  : isDark
+                    ? 'hover:border-white/25 hover:bg-white/10'
+                    : 'hover:border-[#0D0B18]/25 hover:bg-black/6'
               }`}
             >
-              {isRtl ? labelFa : label}
-            </span>
-          </button>
-        );
-      })}
+              <span className="transition-transform duration-150 drop-shadow-[0_6px_12px_rgba(0,0,0,0.42)] group-hover:scale-108 group-hover:-translate-y-0.5">
+                <AppIcon id={id} size={54} />
+              </span>
+              <span
+                className={`max-w-full truncate rounded-[3px] px-1.5 py-0.5 text-center text-[10.5px] font-semibold ${
+                  isDark
+                    ? 'text-white drop-shadow-[0_1px_5px_rgba(0,0,0,0.95)]'
+                    : 'text-[#111318] drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]'
+                }`}
+              >
+                {isRtl ? labelFa : label}
+              </span>
+            </button>
+          );
+        })
+      )}
 
-      {/* Tilted Draggable Sticky Notes */}
-      {workspace === 1 && stickies.map((s) => (
+      {/* Tilted Draggable Sticky Notes (Desktop only) */}
+      {workspace === 1 && !isMobile && stickies.map((s) => (
         <div
           key={s.id}
           style={{
@@ -1340,6 +1581,8 @@ export default function App() {
         >
           <div
             onPointerDown={(e) => {
+              // Never capture pointer when clicking the delete button
+              if ((e.target as HTMLElement).closest('button')) return;
               e.currentTarget.setPointerCapture(e.pointerId);
               setStickyDrag({ id: s.id, ox: e.clientX - s.x, oy: e.clientY - s.y });
             }}
@@ -1351,14 +1594,17 @@ export default function App() {
             </span>
             <button
               type="button"
-              onClick={() => {
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
                 osAudio.blip(380);
                 setStickies((prev) => prev.filter((x) => x.id !== s.id));
               }}
-              aria-label="Delete note"
-              className="cursor-pointer opacity-60 hover:opacity-100"
+              title={isRtl ? 'حذف یادداشت' : 'Delete note'}
+              aria-label={isRtl ? 'حذف یادداشت' : 'Delete note'}
+              className="cursor-pointer rounded p-1 text-[#111318]/65 transition-colors hover:bg-[#DC2626]/15 hover:text-[#DC2626]"
             >
-              <Trash2 className="h-3 w-3" />
+              <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
           <textarea
@@ -1381,7 +1627,7 @@ export default function App() {
       {startOpen && (
         <div
           dir={isRtl ? 'rtl' : 'ltr'}
-          className={`pixel-frame fixed bottom-16 start-3 z-[60] w-80 overflow-hidden border-[#0D0B18] p-3.5 backdrop-blur-2xl ${glassSurface}`}
+          className={`pixel-frame fixed bottom-16 start-2 z-[60] max-h-[calc(100svh-7.5rem)] w-[min(320px,calc(100vw-16px))] overflow-y-auto border-[#0D0B18] p-3.5 backdrop-blur-2xl sm:start-3 ${glassSurface}`}
         >
           <button
             type="button"
@@ -1632,6 +1878,54 @@ export default function App() {
         </WindowFrame>
       )}
 
+      {wins.data.open && !wins.data.minimized && wins.data.workspace === workspace && (
+        <WindowFrame
+          {...wins.data}
+          title={isRtl ? WIN_TITLES.data.fa : WIN_TITLES.data.en}
+          zIndex={wins.data.z}
+          active={activeWin?.id === 'data'}
+          blurAmount={glassBlur}
+          onBlurChange={setGlassBlur}
+          onFocus={() => focusWin('data')}
+          onMove={moveWin}
+          onSnap={snapWin}
+          onSnapPreview={setSnapPreview}
+          onMinimize={minimizeWin}
+          onToggleMaximize={toggleMaximize}
+          onClose={closeWin}
+        >
+          <LiveDataWindow locale={locale} initialTab={liveDataTab} />
+        </WindowFrame>
+      )}
+
+      {wins.chat.open && !wins.chat.minimized && wins.chat.workspace === workspace && (
+        <WindowFrame
+          {...wins.chat}
+          title={isRtl ? WIN_TITLES.chat.fa : WIN_TITLES.chat.en}
+          zIndex={wins.chat.z}
+          active={activeWin?.id === 'chat'}
+          blurAmount={glassBlur}
+          onBlurChange={setGlassBlur}
+          onFocus={() => focusWin('chat')}
+          onMove={moveWin}
+          onSnap={snapWin}
+          onSnapPreview={setSnapPreview}
+          onMinimize={minimizeWin}
+          onToggleMaximize={toggleMaximize}
+          onClose={closeWin}
+        >
+          <ChatWindow
+            locale={locale}
+            onOpenApp={(id) => {
+              if (id === 'projects') openProjectsFolder();
+              else focusWin(id as WinId);
+            }}
+            onOpenRecruiter={openRecruiter}
+            onEnterStudyRoom={() => switchWorkspace(2)}
+          />
+        </WindowFrame>
+      )}
+
       {wins.terminal.open && !wins.terminal.minimized && wins.terminal.workspace === workspace && (
         <WindowFrame
           {...wins.terminal}
@@ -1725,6 +2019,8 @@ export default function App() {
             trackIdx={trackIdx}
             playing={playing}
             autoPodcastNonce={autoPodcastNonce}
+            muted={muted}
+            onUnmute={() => setMuted(false)}
             locale={locale}
             onSelectTrack={(i) => {
               setTrackIdx(i);
@@ -1885,7 +2181,6 @@ export default function App() {
           <SecretsWindow
             locale={locale}
             catPets={catPets}
-            onPetCat={handlePetCat}
             onOpenStudyRoom={() => {
               setSecretsWin((prev) => ({ ...prev, open: false }));
               switchWorkspace(2);
@@ -1894,26 +2189,26 @@ export default function App() {
         </WindowFrame>
       )}
 
-      {/* Desk 01 Companion Pet, Roaming Cat & Taskbar */}
+      {/* Desk 01 Single 512px Talking Pixel Cat & Taskbar */}
       {workspace === 1 && (
         <>
-          <RoamingPixelCat locale={locale} />
-
           <CompanionCat
             vibing={playing}
-            trackTitle={activeTrack.title}
+            trackTitle={isRtl ? activeTrack.titleFa : activeTrack.title}
             locale={locale}
             accent={activeTrack.accent}
             muted={muted}
+            onUnmute={() => setMuted(false)}
             darkWallpaper={isDark}
-            hidden={!showCompanion}
+            compact={isMobile}
+            hidden={!showCompanion || (isMobile && (!!activeWin || recruiterWin.open || secretsWin.open))}
           />
 
           <nav
             aria-label="Taskbar"
-            className={`fixed inset-x-0 bottom-0 z-40 flex h-13 items-center justify-between border-t px-3 backdrop-blur-2xl transition-colors duration-300 ${glassSurface}`}
+            className={`fixed inset-x-0 bottom-0 z-40 flex h-14 items-center justify-between border-t px-2.5 backdrop-blur-2xl transition-colors duration-300 sm:h-13 sm:px-3 ${glassSurface}`}
           >
-            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+            <div className="no-scrollbar flex items-center gap-1 overflow-x-auto sm:gap-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -1925,7 +2220,7 @@ export default function App() {
                 }}
                 aria-label="Start Menu"
                 style={startOpen ? { backgroundColor: accentColor } : undefined}
-                className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors ${
+                className={`flex min-h-[42px] min-w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0 ${
                   startOpen
                     ? 'text-white'
                     : isDark
@@ -1947,7 +2242,7 @@ export default function App() {
                     type="button"
                     onClick={() => toggleFromDock(id)}
                     title={isRtl ? labelFa : label}
-                    className={`group relative flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-1.5 transition-all ${
+                    className={`group relative flex min-h-[42px] min-w-[40px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-1.5 transition-all sm:h-9 sm:min-h-0 sm:min-w-0 ${
                       isActive
                         ? isDark
                           ? 'bg-white/18'
@@ -2026,6 +2321,8 @@ export default function App() {
         muted={muted}
         ambientRain={ambientRain}
         showCompanion={showCompanion}
+        seasonMode={seasonMode}
+        dayTimeMode={dayTimeMode}
         recentCount={recentApps.length}
         onClose={() => setControlOpen(false)}
         onSelectWallpaper={(idx) => {
@@ -2039,6 +2336,41 @@ export default function App() {
         onToggleRain={toggleAmbientRain}
         onToggleLocale={() => setLocale((l) => (l === 'en' ? 'fa' : 'en'))}
         onToggleCompanion={() => setShowCompanion((s) => !s)}
+        onChangeSeason={(mode) => {
+          setSeasonMode(mode);
+          if (wallIdx !== 0) setWallpaper(0);
+          if (workspace === 2) setWorkspace(1);
+          const labels: Record<SeasonMode, { fa: string; en: string }> = {
+            auto: { fa: 'فصل: خودکار', en: 'Season: Auto' },
+            spring: { fa: 'فصل: بهار', en: 'Season: Spring' },
+            summer: { fa: 'فصل: تابستان', en: 'Season: Summer' },
+            autumn: { fa: 'فصل: پاییز', en: 'Season: Autumn' },
+            winter: { fa: 'فصل: زمستان', en: 'Season: Winter' },
+          };
+          notify(labels[mode][locale]);
+        }}
+        onChangeDayTime={(mode) => {
+          setDayTimeMode(mode);
+          if (wallIdx !== 0) setWallpaper(0);
+          if (workspace === 2) setWorkspace(1);
+          const labels: Record<DayTimeMode, { fa: string; en: string }> = {
+            auto: { fa: 'زمان آسمان: خودکار', en: 'Sky time: Auto' },
+            day: { fa: 'زمان آسمان: روز', en: 'Sky time: Day' },
+            night: { fa: 'زمان آسمان: شب', en: 'Sky time: Night' },
+          };
+          notify(labels[mode][locale]);
+        }}
+        onPreviewIdleSnow={() => {
+          if (wallIdx !== 0) setWallpaper(0);
+          if (workspace === 2) setWorkspace(1);
+          setControlOpen(false);
+          setIdlePreviewNonce((n) => n + 1);
+          notify(
+            isRtl
+              ? 'ماوس یا انگشتت را روی صفحه بکش تا تمیز شود!'
+              : 'Swipe mouse or finger across desktop to wipe it clean!'
+          );
+        }}
         onClearRecent={() => {
           setRecentApps([]);
           notify(isRtl ? 'تاریخچه پاک شد' : 'History cleared');
@@ -2073,7 +2405,6 @@ export default function App() {
         actions={paletteActions}
         onClose={() => setPaletteOpen(false)}
       />
-      <IntroCurtain ready={true} />
     </div>
   );
 }

@@ -175,7 +175,7 @@
   animation: glyph-drift 9s ease-in-out infinite;
 }
 
-@keyframes bot-bob {
+@keyframes cat-bob {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
@@ -185,8 +185,27 @@
   }
 }
 
-.animate-bot-bob {
-  animation: bot-bob 720ms ease-in-out infinite;
+.animate-cat-bob {
+  animation: cat-bob 720ms ease-in-out infinite;
+}
+
+@keyframes cat-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) scaleY(1.03);
+  }
+}
+
+@keyframes cat-vibe {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-2deg) scale(1);
+  }
+  100% {
+    transform: translate3d(0, -4px, 0) rotate(2deg) scale(1.03);
+  }
 }
 
 /* Subtle horizontal scrollbar hide for showcase strip */
@@ -207,7 +226,9 @@
   .animate-marquee,
   .animate-marquee-rtl,
   .animate-glyph,
-  .animate-bot-bob {
+  .animate-cat-bob,
+  img[style*="cat-breathe"],
+  img[style*="cat-vibe"] {
     animation: none !important;
   }
 
@@ -215,5 +236,21 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  canvas {
+    display: none !important;
+  }
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #111318 !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 }

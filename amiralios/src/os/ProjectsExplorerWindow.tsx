@@ -6,13 +6,21 @@ import {
   FileCode2,
   Folder,
   FolderOpen,
+  GitFork,
   Github,
   LayoutGrid,
   List,
+  Star,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { MINI_PROJECTS } from '../concepts/data';
 import { osAudio } from './audioEngine';
+import {
+  extractGitHubRepoName,
+  fetchGitHubData,
+  GitHubRepoStats,
+  GitHubSummary,
+} from './liveApis';
 
 interface FolderDef {
   id: string;
@@ -30,7 +38,7 @@ export const PROJECT_FOLDERS: FolderDef[] = [
     name: 'r-and-statistics',
     fa: 'آمار-و-R',
     color: '#0F766E',
-    projectIds: ['data-analysis', 'simulation', 'shiny', 'uni-codes'],
+    projectIds: ['data-analysis', 'rview', 'simulation', 'shiny', 'uni-codes'],
   },
   {
     id: 'ml',
@@ -73,6 +81,27 @@ export function ProjectsExplorerWindow({
   const [folderId, setFolderId] = useState<string | null>(null);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [view, setView] = useState<'grid' | 'list'>('grid');
+  const [gh, setGh] = useState<GitHubSummary | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchGitHubData(false)
+      .then((res) => {
+        if (active) setGh(res);
+      })
+      .catch(() => {
+        // Stay gracefully silent when offline or rate-limited
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const getRepoStats = (url?: string): GitHubRepoStats | null => {
+    if (!gh) return null;
+    const slug = extractGitHubRepoName(url);
+    return slug ? gh.repoMap[slug] ?? null : null;
+  };
 
   useEffect(() => {
     if (!initialProjectId) return;
@@ -88,6 +117,7 @@ export function ProjectsExplorerWindow({
     ? MINI_PROJECTS.filter((p) => activeFolder.projectIds.includes(p.id))
     : [];
   const activeProject = MINI_PROJECTS.find((p) => p.id === selectedProjectId) ?? null;
+  const activeRepo = activeProject ? getRepoStats(activeProject.github) : null;
 
   const goUp = () => {
     osAudio.blip(490);
@@ -206,6 +236,26 @@ export function ProjectsExplorerWindow({
                 <p className="mt-2.5 text-xs leading-relaxed text-[#111318]/80">
                   {isRtl ? activeProject.summaryFa : activeProject.summary}
                 </p>
+                {activeRepo && (
+                  <div dir="ltr" className="mt-2.5 flex flex-wrap items-center gap-1.5 font-mono text-[10px] font-bold">
+                    {activeRepo.language && (
+                      <span className="rounded-[2px] border border-[#0D0B18]/40 bg-[#EFECE2] px-1.5 py-0.5 text-[#111318]">
+                        {activeRepo.language}
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1 rounded-[2px] border border-[#D97706]/50 bg-[#FEF3C7] px-1.5 py-0.5 text-[#92400E]">
+                      <Star className="h-3 w-3" />
+                      {activeRepo.stargazers_count}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-[2px] border border-[#2563EB]/40 bg-[#DBEAFE] px-1.5 py-0.5 text-[#1E40AF]">
+                      <GitFork className="h-3 w-3" />
+                      {activeRepo.forks_count}
+                    </span>
+                    <span className="text-[9.5px] font-normal text-[#111318]/50">
+                      live GitHub API
+                    </span>
+                  </div>
+                )}
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -244,18 +294,55 @@ export function ProjectsExplorerWindow({
                     <span>{isRtl ? 'دمو زنده' : 'OPEN LIVE'}</span>
                   </a>
                 )}
-              </div>
+            </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2 border-t-2 border-[#0D0B18] pt-3 sm:col-span-12 sm:grid-cols-2">
+              {[
+                { label: isRtl ? 'مسئله' : 'PROBLEM', val: activeProject.problem[locale], color: '#E8795A' },
+                { label: isRtl ? 'داده' : 'DATA', val: activeProject.data[locale], color: '#2563EB' },
+                { label: isRtl ? 'روش تحلیل' : 'METHOD', val: activeProject.method[locale], color: '#0F766E' },
+                { label: isRtl ? 'نتیجه' : 'RESULT', val: activeProject.result[locale], color: '#D97706' },
+              ].map((block) => (
+                <div
+                  key={block.label}
+                  className="rounded-[3px] border-2 border-[#0D0B18] bg-white p-2.5 shadow-[2px_2px_0_#0D0B18]"
+                >
+                  <p className="font-pixel text-[8.5px] font-bold" style={{ color: block.color }}>
+                    {block.label}
+                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-[#111318]/85">{block.val}</p>
+                </div>
+              ))}
             </div>
           </div>
         ) : !activeFolder ? (
           view === 'grid' ? (
             <>
-              <div className="mb-3 flex items-center justify-between text-[11px] text-[#111318]/65">
-                <span>
-                  {isRtl
-                    ? 'پروژه‌های واقعی گیت‌هاب و دموهای زنده امیرعلی'
-                    : 'Real public GitHub repos & live portfolio apps'}
-                </span>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#111318]/65">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span>
+                    {isRtl
+                      ? 'پروژه‌های واقعی گیت‌هاب و دموهای زنده امیرعلی'
+                      : 'Real public GitHub repos & live portfolio apps'}
+                  </span>
+                  {gh && (
+                    <span
+                      dir="ltr"
+                      className="inline-flex items-center gap-2 rounded-[3px] border border-[#0D0B18]/25 bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#111318]"
+                    >
+                      <span>{gh.publicRepos} repos</span>
+                      <span className="inline-flex items-center gap-0.5 text-[#D97706]">
+                        <Star className="h-2.5 w-2.5" />
+                        {gh.totalStars}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5 text-[#2563EB]">
+                        <GitFork className="h-2.5 w-2.5" />
+                        {gh.totalForks}
+                      </span>
+                    </span>
+                  )}
+                </div>
                 <a
                   href="https://github.com/amiralisatvati"
                   target="_blank"
@@ -318,56 +405,91 @@ export function ProjectsExplorerWindow({
           )
         ) : view === 'grid' ? (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {folderProjects.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  osAudio.blip(680);
-                  setSelectedProjectId(p.id);
-                }}
-                className="group cursor-pointer overflow-hidden rounded-[4px] border-2 border-[#0D0B18] bg-white text-start shadow-[3px_3px_0_#0D0B18] transition-transform hover:-translate-y-0.5"
-              >
-                <div className="aspect-[16/10] overflow-hidden bg-[#111318]">
-                  <img
-                    src={p.image}
-                    alt={isRtl ? p.titleFa : p.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex items-center justify-between px-3 py-2.5">
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-bold leading-tight">
-                      {isRtl ? p.titleFa : p.title}
-                    </p>
-                    <p className="mt-0.5 truncate font-mono text-[10px] text-[#111318]/55">
-                      {p.stack}
-                    </p>
+            {folderProjects.map((p) => {
+              const repo = getRepoStats(p.github);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    osAudio.blip(680);
+                    setSelectedProjectId(p.id);
+                  }}
+                  className="group cursor-pointer overflow-hidden rounded-[4px] border-2 border-[#0D0B18] bg-white text-start shadow-[3px_3px_0_#0D0B18] transition-transform hover:-translate-y-0.5"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#111318]">
+                    <img
+                      src={p.image}
+                      alt={isRtl ? p.titleFa : p.title}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    {repo && (
+                      <div
+                        dir="ltr"
+                        className="absolute right-1.5 bottom-1.5 flex items-center gap-1.5 rounded-[2px] border border-[#0D0B18] bg-[#141122]/90 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-white"
+                      >
+                        <span className="inline-flex items-center gap-0.5 text-[#FDE68A]">
+                          <Star className="h-2.5 w-2.5" />
+                          {repo.stargazers_count}
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 text-[#93C5FD]">
+                          <GitFork className="h-2.5 w-2.5" />
+                          {repo.forks_count}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                  <FileCode2 className="h-4 w-4 shrink-0" style={{ color: p.accent }} />
-                </div>
-              </button>
-            ))}
+                  <div className="flex items-center justify-between px-3 py-2.5">
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-sm font-bold leading-tight">
+                        {isRtl ? p.titleFa : p.title}
+                      </p>
+                      <p className="mt-0.5 truncate font-mono text-[10px] text-[#111318]/55">
+                        {repo?.language ? `${repo.language} · ${p.stack}` : p.stack}
+                      </p>
+                    </div>
+                    <FileCode2 className="h-4 w-4 shrink-0" style={{ color: p.accent }} />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         ) : (
           <div className="divide-y divide-[#111318]/12">
-            {folderProjects.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  osAudio.blip(680);
-                  setSelectedProjectId(p.id);
-                }}
-                className="flex w-full cursor-pointer items-center justify-between px-2 py-3 text-start font-mono text-xs hover:bg-[#EFECE2]"
-              >
-                <span className="flex items-center gap-2.5 font-semibold">
-                  <FileCode2 className="h-4 w-4" style={{ color: p.accent }} />
-                  <span>{isRtl ? p.titleFa : p.title}</span>
-                </span>
-                <span className="text-[10px] text-[#111318]/55">{p.stack}</span>
-              </button>
-            ))}
+            {folderProjects.map((p) => {
+              const repo = getRepoStats(p.github);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    osAudio.blip(680);
+                    setSelectedProjectId(p.id);
+                  }}
+                  className="flex w-full cursor-pointer items-center justify-between gap-2 px-2 py-3 text-start font-mono text-xs hover:bg-[#EFECE2]"
+                >
+                  <span className="flex min-w-0 items-center gap-2.5 font-semibold">
+                    <FileCode2 className="h-4 w-4 shrink-0" style={{ color: p.accent }} />
+                    <span className="truncate">{isRtl ? p.titleFa : p.title}</span>
+                  </span>
+                  <span dir="ltr" className="flex shrink-0 items-center gap-2 text-[10px] text-[#111318]/55">
+                    {repo && (
+                      <>
+                        <span className="inline-flex items-center gap-0.5 font-bold text-[#D97706]">
+                          <Star className="h-2.5 w-2.5" />
+                          {repo.stargazers_count}
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 font-bold text-[#2563EB]">
+                          <GitFork className="h-2.5 w-2.5" />
+                          {repo.forks_count}
+                        </span>
+                      </>
+                    )}
+                    <span className="hidden sm:inline">{p.stack}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         )}
       </div>

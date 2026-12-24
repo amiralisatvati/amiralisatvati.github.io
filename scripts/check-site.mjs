@@ -105,7 +105,7 @@ for (const scriptFile of [
 }
 if (!failures.some(message => message.includes("syntax error"))) pass("JavaScript syntax checks");
 
-for (const file of ["manifest.json", "site.webmanifest"]) {
+for (const file of ["manifest.json", "site.webmanifest", "manifest.webmanifest"]) {
   try {
     const data = JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
     for (const icon of data.icons || []) {

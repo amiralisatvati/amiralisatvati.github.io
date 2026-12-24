@@ -1,3 +1,4 @@
+import { BUNDLED_IMAGES } from '../assets/assetUrls';
 import {
   ApproachStep,
   CertificateCategory,
@@ -60,7 +61,7 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     summary: 'A reporting package for R that creates structured HTML statistical reports.',
     summaryFa:
       'یک بسته گزارش‌سازی برای زبان R که گزارش‌های آماری HTML ساختارمند تولید می‌کند.',
-    image: '/src/assets/images/project_rview_1798048562689.jpg',
+    image: BUNDLED_IMAGES.projectRview,
     imageAlt:
       'Minimalist ivory statistical folio sheets and embossed teal geometric diagrams resting beside a brass ruler',
     visualType: 'image',
@@ -100,7 +101,7 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
       'A Power BI dashboard exploring movies, ratings, genres, actors, and related data.',
     summaryFa:
       'داشبورد Power BI برای بررسی فیلم‌ها، امتیازها، ژانرها، بازیگران و داده‌های مرتبط.',
-    image: '/src/assets/images/project_filimo_1798048563233.jpg',
+    image: BUNDLED_IMAGES.projectFilimo,
     imageAlt:
       'Cascading translucent amber and teal acrylic frames suspended against deep charcoal',
     visualType: 'image',
@@ -140,7 +141,7 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
       'A human resources analytics dashboard with visualizations and business insights.',
     summaryFa:
       'داشبورد تحلیل منابع انسانی با مصورسازی‌های هدفمند و بینش‌های کسب‌وکار.',
-    image: '/src/assets/images/project_hr_analytics_1798048562848.jpg',
+    image: BUNDLED_IMAGES.projectHr,
     imageAlt:
       'Translucent frosted glass blocks with teal and coral balance pins arranged on warm travertine stone',
     visualType: 'image',
@@ -180,7 +181,7 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
       'Research involving antimicrobial biofilm inhibition, dose-response relationships, and statistical comparisons.',
     summaryFa:
       'پژوهش پیرامون مهار بیوفیلم ضدمیکروبی، روابط دوز-پاسخ و مقایسه‌های آماری.',
-    image: '/src/assets/images/project_biofilm_research_1798048565039.jpg',
+    image: BUNDLED_IMAGES.projectBiofilm,
     imageAlt:
       'Overlapping optical glass lenses with delicate teal and muted coral diffusion halos on warm cotton paper',
     visualType: 'image',
@@ -258,7 +259,7 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     titleFa: 'نقطه مکث',
     summary: 'A creative Persian literature and poetry web project.',
     summaryFa: 'یک پروژه وب خلاقانه برای ادبیات و شعر فارسی.',
-    image: '/src/assets/images/project_noqte_maks_1798048564273.jpg',
+    image: BUNDLED_IMAGES.projectNoqte,
     imageAlt:
       'Handmade ivory cotton paper with a single minimalist black ink pause dot and antique brass nib on dark stone',
     visualType: 'image',

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MINI_PROJECTS } from '../concepts/data';
+import { MINI_PROJECTS, SKILL_EVIDENCE } from '../concepts/data';
 import { osAudio } from './audioEngine';
 
 interface TerminalWindowProps {
@@ -45,6 +45,9 @@ const COMMANDS = [
   'neofetch',
   'quote',
   'echo',
+  'summary(amirali)',
+  'str(amirali)',
+  'cor.test()',
   'clear',
 ];
 
@@ -191,6 +194,9 @@ export function TerminalWindow({
             '  date                current Mashhad time',
             '  quote               short statistical line',
             '  echo <text>         print text',
+            '  summary(amirali)    R-style statistical profile summary',
+            '  str(amirali)        R-style structure of portfolio object',
+            '  cor.test()          sample correlation demo & Stats Lab link',
             '  clear               clear screen',
           ].join('\n')
         );
@@ -221,16 +227,65 @@ export function TerminalWindow({
         );
         return;
 
+      case 'summary(amirali)': {
+        const ghCount = MINI_PROJECTS.filter((p) => Boolean(p.github)).length;
+        const liveCount = MINI_PROJECTS.filter((p) => Boolean(p.liveUrl)).length;
+        push(
+          'accent',
+          [
+            '> summary(amirali)',
+            '   Degree           : B.Sc. Statistics (8th sem, FUM)',
+            '   Credits / GPA    : 120 credits | Overall 15.32 | Last term 18.29',
+            '   Top Grades       : Survival=20.0, Simulation=20.0, MultivarII=19.67',
+            `   Curated Projects : ${MINI_PROJECTS.length} (${ghCount} GitHub repos + ${liveCount} live web apps)`,
+            '   Certificates     : 19 verified (privacy redacted)',
+            '   Focus            : Data Analysis, Power BI/DAX, R Shiny, Python ML',
+          ].join('\n')
+        );
+        return;
+      }
+
+      case 'str(amirali)': {
+        const ghCount = MINI_PROJECTS.filter((p) => Boolean(p.github)).length;
+        push(
+          'out',
+          [
+            '> str(amirali)',
+            "List of 6",
+            " $ role       : chr \"Statistics Student & Data Analyst\"",
+            " $ university : chr \"Ferdowsi University of Mashhad\"",
+            " $ languages  : chr [1:4] \"R\" \"Python\" \"DAX\" \"SQL/Web\"",
+            " $ tools      : chr [1:4] \"RStudio/Shiny\" \"Power BI\" \"SPSS\" \"Git\"",
+            ` $ featured   : int ${ghCount}  (github.com/amiralisatvati)`,
+            " $ open_to    : chr \"Thesis analysis, BI dashboards, R/Python work\"",
+          ].join('\n')
+        );
+        return;
+      }
+
+      case 'cor.test()':
+        push(
+          'accent',
+          [
+            '> cor.test(x, y, method = "pearson")',
+            '  Tip: Try the live interactive Correlation Lab inside stats.ml!',
+            '  Click points, add outliers, and compare Pearson r vs Spearman ρ vs Kendall τ.',
+            '  Opening stats.ml ...',
+          ].join('\n')
+        );
+        onOpenApp('arcade');
+        return;
+
       case 'skills':
         push(
           'out',
           [
-            '── Core Toolkit ───────────────────────────────',
-            '  R          [████████░░]  Statistical computing, packages (RView)',
-            '  Python     [███████░░░]  Data wrangling & ML experiments',
-            '  Power BI   [████████░░]  DAX, KPI modeling & visual stories',
-            '  SPSS       [███████░░░]  Hypothesis testing & academic analysis',
-            '  Web        [███████░░░]  HTML/CSS, React, interactive design',
+            '── Evidence-Backed Toolkit ────────────────────',
+            ...SKILL_EVIDENCE.flatMap((sk) => [
+              `  ${sk.tool}`,
+              `    proof : ${sk.evidenceEn}`,
+              `    grade : ${sk.courseNoteEn}`,
+            ]),
             '',
             'Interests: Statistical Analysis · Visualization · ML · BI',
           ].join('\n')
@@ -454,7 +509,7 @@ export function TerminalWindow({
     >
       {/* Quick action pixel chips */}
       <div className="no-scrollbar mb-2.5 flex items-center gap-1.5 overflow-x-auto border-b-2 border-white/10 pb-2">
-        {['stats', 'skills', 'projects', 'neofetch', 'podcast 1', 'help'].map((cmd) => (
+        {['summary(amirali)', 'str(amirali)', 'skills', 'projects', 'cor.test()', 'help'].map((cmd) => (
           <button
             key={cmd}
             type="button"

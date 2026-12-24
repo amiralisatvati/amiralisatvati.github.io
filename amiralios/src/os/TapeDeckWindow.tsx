@@ -8,6 +8,8 @@ interface TapeDeckWindowProps {
   trackIdx: number;
   playing: boolean;
   autoPodcastNonce?: number;
+  muted?: boolean;
+  onUnmute?: () => void;
   onSelectTrack: (idx: number) => void;
   onTogglePlay: () => void;
   onSpeakingChange?: (speaking: boolean) => void;
@@ -55,12 +57,18 @@ const PODCAST_SCRIPTS: Record<string, { fa: string; en: string }> = {
     fa: 'قسمت دهم، شبیه‌سازی کامن‌ولث بنک: تجربه مجازی علم داده شامل تجمیع داده، ناشناس‌سازی و طراحی پایگاه داده.',
     en: 'Episode ten, Commonwealth Bank Simulation: Forage data science virtual experience covering aggregation, anonymisation, and database design.',
   },
+  rview: {
+    fa: 'قسمت یازدهم، پکیج آر ویو: یک پکیج گزارش‌سازی برای زبان آر که خروجی تحلیل‌های آماری را به گزارش‌های اچ‌تی‌ام‌ال منظم، ساختاریافته و خوانا تبدیل می‌کند تا ارائه نتایج به ساده‌ترین شکل انجام شود.',
+    en: 'Episode eleven, RView Package: an open-source R reporting package that turns statistical outputs and summaries into clean, structured HTML reports ready to share.',
+  },
 };
 
 export function TapeDeckWindow({
   trackIdx,
   playing,
   autoPodcastNonce = 0,
+  muted = false,
+  onUnmute,
   onSelectTrack,
   onTogglePlay,
   onSpeakingChange,
@@ -72,7 +80,7 @@ export function TapeDeckWindow({
   const script = PODCAST_SCRIPTS[active.id]?.[locale] ?? `${activeTitle} — ${active.stack}`;
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [podStatus, setPodStatus] = useState<'idle' | 'playing' | 'error'>('idle');
+  const [podStatus, setPodStatus] = useState<'idle' | 'playing' | 'blocked'>('idle');
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [barTick, setBarTick] = useState(0);
@@ -87,86 +95,121 @@ export function TapeDeckWindow({
   }, [podStatus, onSpeakingChange]);
 
   useEffect(() => {
+    if (muted && audioRef.current) {
+      audioRef.current.pause();
+      setPodStatus((s) => (s === 'playing' ? 'idle' : s));
+    }
+  }, [muted]);
+
+  useEffect(() => {
+    const el = audioRef.current;
     return () => {
       stopBrowserSpeech();
       osAudio.setDucking(false);
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
+      el?.pause();
     };
   }, []);
 
   const stopPodcast = () => {
     stopBrowserSpeech();
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      try {
+        audio.currentTime = 0;
+      } catch {
+        // Ignore before metadata loads
+      }
     }
     setProgress(0);
     setPodStatus('idle');
   };
 
-  const playPodcastFor = (idx: number) => {
+  const playPodcastFor = (idx: number, fromUserGesture: boolean) => {
     const proj = MINI_PROJECTS[idx] ?? MINI_PROJECTS[0];
     const title = isRtl ? proj.titleFa : proj.title;
     const text = PODCAST_SCRIPTS[proj.id]?.[locale] ?? `${title} — ${proj.stack}`;
-    stopPodcast();
+    stopBrowserSpeech();
+    if (fromUserGesture && muted) onUnmute?.();
 
-    // Permanently saved natural studio MP3 audio clip
+    const audio = audioRef.current;
+    if (!audio) {
+      setPodStatus('blocked');
+      return;
+    }
+
     const src = `/audio/podcast/${locale}-${proj.id}.mp3`;
-    const audio = new Audio(src);
-    audio.preload = 'auto';
-    audioRef.current = audio;
+    audio.pause();
+    audio.muted = false;
+    audio.volume = 1;
+    audio.src = src;
+    try {
+      audio.currentTime = 0;
+    } catch {
+      // Ignore before ready
+    }
+    setProgress(0);
 
-    audio.onloadedmetadata = () => setDuration(audio.duration || 0);
-    audio.ontimeupdate = () => {
-      if (audio.duration > 0) setProgress(audio.currentTime / audio.duration);
+    audio.onloadedmetadata = () => {
+      setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
     };
+    audio.ontimeupdate = () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        setProgress(audio.currentTime / audio.duration);
+      }
+    };
+    audio.onplay = () => setPodStatus('playing');
     audio.onended = () => {
       setProgress(0);
       setPodStatus('idle');
     };
     audio.onerror = () => {
+      // Fall back to browser speech ONLY if the saved MP3 fails to load
       const started = speakWithBrowser(
         text,
         locale,
         () => setPodStatus('idle'),
-        () => setPodStatus('error')
+        () => setPodStatus('blocked')
       );
-      setPodStatus(started ? 'playing' : 'error');
+      setPodStatus(started ? 'playing' : 'blocked');
     };
 
     setPodStatus('playing');
-    audio.play().catch(() => {
-      const started = speakWithBrowser(
-        text,
-        locale,
-        () => setPodStatus('idle'),
-        () => setPodStatus('error')
-      );
-      setPodStatus(started ? 'playing' : 'error');
-    });
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        setPodStatus('blocked');
+      });
+    }
   };
 
   useEffect(() => {
     if (autoPodcastNonce > 0) {
-      playPodcastFor(trackIdx);
+      playPodcastFor(trackIdx, false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPodcastNonce]);
 
   const handleSelectTape = (idx: number) => {
     onSelectTrack(idx);
-    playPodcastFor(idx);
+    playPodcastFor(idx, true);
   };
 
   const isActiveSpin = playing || podStatus === 'playing';
   const fmtSec = (s: number) =>
-    s > 0 ? `0:${String(Math.floor(s)).padStart(2, '0')}` : '0:09';
+    s > 0 ? `0:${String(Math.floor(s)).padStart(2, '0')}` : '0:10';
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="bg-[#161326] p-4 text-[#F3F0E8]">
+      {/* Persistent mounted audio element for reliable cross-browser / mobile playback */}
+      <audio
+        ref={audioRef}
+        playsInline
+        preload="auto"
+        src={`/audio/podcast/${locale}-${active.id}.mp3`}
+        className="hidden"
+      />
+
       <div className="pixel-frame border-[#0D0B18] bg-[#0E0B1A] p-3.5">
         <div className="flex items-center justify-between font-pixel text-[9px] text-[#F3F0E8]/70">
           <span className="flex items-center gap-1.5">
@@ -178,13 +221,17 @@ export function TapeDeckWindow({
               ? isRtl
                 ? 'در حال پخش'
                 : 'ON AIR'
-              : playing
+              : podStatus === 'blocked'
                 ? isRtl
-                  ? 'موزیک'
-                  : 'MUSIC'
-                : isRtl
-                  ? 'ذخیره‌شده'
-                  : 'SAVED AUDIO'}
+                  ? 'دکمه پخش را بزن'
+                  : 'TAP PLAY'
+                : playing
+                  ? isRtl
+                    ? 'موزیک'
+                    : 'MUSIC'
+                  : isRtl
+                    ? 'ذخیره‌شده'
+                    : 'SAVED AUDIO'}
           </span>
         </div>
 
@@ -245,7 +292,7 @@ export function TapeDeckWindow({
               type="button"
               onClick={() => {
                 if (podStatus === 'playing') stopPodcast();
-                else playPodcastFor(trackIdx);
+                else playPodcastFor(trackIdx, true);
               }}
               className="pixel-btn inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 border-[#0D0B18] px-3 font-pixel text-[9.5px] font-bold text-[#141122]"
               style={{ backgroundColor: active.accent }}

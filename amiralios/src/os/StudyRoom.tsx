@@ -29,6 +29,7 @@ import {
   X,
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
+import { BUNDLED_IMAGES } from '../assets/assetUrls';
 import { MINI_PROJECTS } from '../concepts/data';
 import { osAudio } from './audioEngine';
 import { EXTERNAL_LOFI_SITES, LOFI_STATIONS } from './lofiRadio';
@@ -68,13 +69,13 @@ interface TimeSession {
   at: string;
 }
 
-// Cohesive study-room image cycle using the available pixel-art frames
+// Cohesive pixel-locked 512px cel-animation frames bundled by Vite for production
 const STUDY_FRAMES = [
-  '/src/assets/images/amirali_study_64bit_1798053722634.jpg', // 0: writing, looking down
-  '/src/assets/images/pixel_study_night_1798053065940.jpg', // 1: gentle blink, curled steam
-  '/src/assets/images/amirali_study_64bit_1798053722634.jpg', // 2: calm warm glance at viewer
-  '/src/assets/images/pixel_study_night_1798053065940.jpg', // 3: double steam wisps, resting breath
-  '/src/assets/images/amirali_study_64bit_1798053722634.jpg', // 4: looking toward tea mug, cat smiling
+  BUNDLED_IMAGES.studyNight, // 0: writing, looking down
+  BUNDLED_IMAGES.studyFrame02, // 1: gentle blink, S-curve steam
+  BUNDLED_IMAGES.studyFrame03, // 2: calm warm glance at viewer
+  BUNDLED_IMAGES.studyFrame04, // 3: glancing at tea mug, double steam, cat smiling
+  BUNDLED_IMAGES.studyFrame05, // 4: pen advancing, relaxed half-blink
 ];
 
 // Natural cozy lo-fi animation timeline (index into STUDY_FRAMES + hold ms)
@@ -149,9 +150,14 @@ export function StudyRoom({
   const isRtl = locale === 'fa';
   const activeTrack = MINI_PROJECTS[trackIdx] ?? MINI_PROJECTS[0];
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const skyCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const radioAudioRef = useRef<HTMLAudioElement | null>(null);
 
+  const [isPortrait, setIsPortrait] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+  const [frameErrors, setFrameErrors] = useState<Record<number, boolean>>({});
   const [animStep, setAnimStep] = useState(0);
   const [animPaused, setAnimPaused] = useState(false);
   const [clock24h, setClock24h] = useState(true);
@@ -165,6 +171,7 @@ export function StudyRoom({
   );
   const [lampOn, setLampOn] = useState(true);
   const [catReact, setCatReact] = useState(false);
+  const catReactTimerRef = useRef<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeTool, setActiveTool] = useState<ToolPanel>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -187,22 +194,32 @@ export function StudyRoom({
   // Notes (localStorage)
   const [noteText, setNoteText] = useState(() => {
     try {
-      return (
-        window.localStorage.getItem('amirali_study_notes') ??
-        (isRtl
-          ? '• مرور رگرسیون خطی و باقی‌مانده‌ها\n• تمیزسازی دیتاست در R\n• تمرکز با رادیو لوفی...'
-          : '• Review OLS residuals\n• Clean dataset in R\n• Deep focus with lofi radio...')
-      );
+      const saved = window.localStorage.getItem('amirali_study_notes');
+      if (typeof saved === 'string') return saved;
     } catch {
-      return '';
+      // Fallback
     }
+    return isRtl
+      ? '• مرور رگرسیون خطی و باقی‌مانده‌ها\n• تمیزسازی دیتاست در R\n• تمرکز با رادیو لوفی...'
+      : '• Review OLS residuals\n• Clean dataset in R\n• Deep focus with lofi radio...';
   });
 
   // To-Do checklist (localStorage)
   const [todos, setTodos] = useState<TodoItem[]>(() => {
     try {
       const raw = window.localStorage.getItem('amirali_study_todos');
-      if (raw) return JSON.parse(raw) as TodoItem[];
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed.filter(
+            (x): x is TodoItem =>
+              Boolean(x) &&
+              typeof (x as TodoItem).id === 'string' &&
+              typeof (x as TodoItem).text === 'string' &&
+              typeof (x as TodoItem).done === 'boolean'
+          );
+        }
+      }
     } catch {
       // Fallback
     }
@@ -227,7 +244,8 @@ export function StudyRoom({
   const [pomoRunning, setPomoRunning] = useState(false);
   const [pomoCount, setPomoCount] = useState<number>(() => {
     try {
-      return Number(window.localStorage.getItem('amirali_pomo_count') || 0) || 0;
+      const n = Number(window.localStorage.getItem('amirali_pomo_count') || 0);
+      return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
     } catch {
       return 0;
     }
@@ -241,7 +259,18 @@ export function StudyRoom({
   const [savedSessions, setSavedSessions] = useState<TimeSession[]>(() => {
     try {
       const raw = window.localStorage.getItem('amirali_time_sessions');
-      if (raw) return JSON.parse(raw) as TimeSession[];
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed.filter(
+            (x): x is TimeSession =>
+              Boolean(x) &&
+              typeof (x as TimeSession).id === 'string' &&
+              typeof (x as TimeSession).label === 'string' &&
+              Number.isFinite((x as TimeSession).ms)
+          );
+        }
+      }
     } catch {
       // Fallback
     }
@@ -345,6 +374,7 @@ export function StudyRoom({
   useEffect(() => {
     return () => {
       radioAudioRef.current?.pause();
+      if (catReactTimerRef.current) window.clearTimeout(catReactTimerRef.current);
     };
   }, []);
 
@@ -404,13 +434,32 @@ export function StudyRoom({
     }
   }, [catReact, catPets]);
 
+  // Track container orientation so mobile portrait uses an uncropped 16:9 stage
+  useEffect(() => {
+    const box = containerRef.current;
+    if (!box) return;
+    const update = () => {
+      const w = box.clientWidth || window.innerWidth;
+      const h = box.clientHeight;
+      if (h < 20) {
+        setIsPortrait(w < 640);
+        return;
+      }
+      setIsPortrait(w < 640 || w / h < 1.05);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []);
+
   // CODED LIVE ANIMATED WINDOW SKY & ATMOSPHERE CANVAS
   // Aurora shimmer, twinkling stars, shooting stars, moon halo, glowing village cabins,
   // multi-depth falling snowfall, delicate rising steam wisps, lamp glow & pet hearts.
   useEffect(() => {
     const canvas = skyCanvasRef.current;
-    const box = containerRef.current;
-    if (!canvas || !box) return;
+    const stage = stageRef.current;
+    if (!canvas || !stage) return;
     const reduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -421,12 +470,12 @@ export function StudyRoom({
 
     let raf = 0;
     const resize = () => {
-      canvas.width = box.clientWidth || 640;
-      canvas.height = box.clientHeight || 360;
+      canvas.width = stage.clientWidth || 640;
+      canvas.height = stage.clientHeight || 360;
     };
     resize();
     const ro = new ResizeObserver(resize);
-    ro.observe(box);
+    ro.observe(stage);
 
     const getCoverRect = (cw: number, ch: number) => {
       const natRatio = 16 / 9;
@@ -492,6 +541,10 @@ export function StudyRoom({
 
       const cw = canvas.width;
       const ch = canvas.height;
+      if (cw < 4 || ch < 4) {
+        raf = window.requestAnimationFrame(draw);
+        return;
+      }
       ctx.clearRect(0, 0, cw, ch);
 
       const { ox, oy, dw, dh } = getCoverRect(cw, ch);
@@ -667,7 +720,7 @@ export function StudyRoom({
       window.cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, []);
+  }, [isPortrait]);
 
   const switchPomoMode = (mode: 'focus' | 'short' | 'long', overrideMin?: number) => {
     setPomoMode(mode);
@@ -725,12 +778,14 @@ export function StudyRoom({
     }
   };
 
-  const handleCatClick = () => {
+  const handleCatClick = (e?: React.MouseEvent<HTMLButtonElement>) => {
+    e?.stopPropagation();
     osAudio.unlockAndBoot();
     if (!muted) osAudio.meow();
     onPetCat();
     setCatReact(true);
-    window.setTimeout(() => setCatReact(false), 900);
+    if (catReactTimerRef.current) window.clearTimeout(catReactTimerRef.current);
+    catReactTimerRef.current = window.setTimeout(() => setCatReact(false), 950);
   };
 
   const handleLampClick = () => {
@@ -748,7 +803,8 @@ export function StudyRoom({
     osAudio.blip(660);
   };
 
-  const currentFrameIdx = FRAME_TIMELINE[animStep % FRAME_TIMELINE.length].frame;
+  const rawFrameIdx = FRAME_TIMELINE[animStep % FRAME_TIMELINE.length].frame;
+  const currentFrameIdx = frameErrors[rawFrameIdx] ? 0 : rawFrameIdx;
   const totalForMode = (pomoMode === 'focus' ? customMin : pomoMode === 'short' ? 5 : 15) * 60;
   const pomoProgress = totalForMode > 0 ? 1 - pomoSeconds / totalForMode : 0;
   const isAudioPlaying = radioActive || playing;
@@ -756,198 +812,371 @@ export function StudyRoom({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-[#161326] select-none ${
-        embedded ? 'h-full min-h-[340px] w-full rounded-[2px] border-2 border-[#0D0B18] sm:min-h-[420px]' : 'h-full w-full'
+      className={`relative flex flex-col overflow-hidden bg-[#100D1E] select-none ${
+        embedded
+          ? 'h-full min-h-[420px] w-full flex-1 rounded-[2px] border-2 border-[#0D0B18]'
+          : 'h-full min-h-[100svh] w-full'
       }`}
     >
-      <audio ref={radioAudioRef} crossOrigin="anonymous" preload="none" />
+      <audio ref={radioAudioRef} playsInline preload="none" className="hidden" />
 
-      {/* REAL Frame-by-Frame 512px Pixel-Art Study Room Sequence */}
-      <div className="relative h-full w-full">
-        {STUDY_FRAMES.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt={isRtl ? 'اتاق مطالعه شبانه پیکسلی ۵۱۲ امیرعلی' : "Amirali's 512px frame-animated night study room"}
-            referrerPolicy="no-referrer"
-            className="pixel-art absolute inset-0 h-full w-full object-cover object-center transition-[filter] duration-500"
-            style={{
-              opacity: currentFrameIdx === i ? 1 : 0,
-              filter: lampOn ? 'brightness(1) contrast(1.03)' : 'brightness(0.56) saturate(0.84) hue-rotate(-6deg)',
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Coded Lamp vs Midnight Scrim */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-        style={{
-          background: lampOn
-            ? 'radial-gradient(circle at 27% 55%, rgba(255,196,102,0.14) 0%, rgba(255,172,72,0.03) 34%, rgba(16,14,32,0.14) 84%)'
-            : 'radial-gradient(circle at 50% 30%, rgba(130,165,255,0.14) 0%, rgba(10,8,24,0.46) 72%)',
-        }}
-      />
-
-      {/* Coded Live Animated Background Canvas (Aurora, Shooting Stars, Snow, Moon, Cabins, Lamp Pulse, Hearts) */}
-      <canvas ref={skyCanvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]" />
-
-      {/* Interactive Desk Lamp Hotspot */}
-      <button
-        type="button"
-        onClick={handleLampClick}
-        title={isRtl ? 'روشن/خاموش کردن چراغ' : 'Toggle desk lamp'}
-        aria-label={lampOn ? 'Turn off desk lamp' : 'Turn on desk lamp'}
-        className="group absolute top-[28%] left-[14%] z-[5] flex h-[28%] w-[18%] cursor-pointer items-start justify-end rounded-[2px] focus-visible:outline-2 focus-visible:outline-[#F59E0B]"
-      >
-        <span className="mt-1 me-1 inline-flex items-center gap-1 border border-[#F59E0B] bg-[#120F1F]/85 px-1.5 py-0.5 font-pixel text-[9px] text-[#FDE68A] opacity-0 transition-opacity group-hover:opacity-100">
-          <LampDesk className="h-3 w-3" />
-          <span>{lampOn ? (isRtl ? 'روشن' : 'ON') : isRtl ? 'شب' : 'DIM'}</span>
-        </span>
-      </button>
-
-      {/* Live LED Desk Clock */}
-      <button
-        type="button"
-        onClick={() => {
-          setClock24h((v) => !v);
-          osAudio.blip(640);
-        }}
-        title={isRtl ? 'تغییر قالب ۱۲/۲۴ ساعته' : 'Toggle 12h / 24h'}
-        className={`absolute z-[6] cursor-pointer border-2 border-[#0D0B18] bg-[#151320]/95 shadow-[3px_3px_0_rgba(13,11,24,0.75)] transition-transform hover:-translate-y-0.5 ${
-          embedded
-            ? 'bottom-[16%] left-[14%] px-2 py-0.5 sm:left-[18%]'
-            : 'bottom-[16%] left-[6%] px-2.5 py-0.5 sm:bottom-[12%] sm:left-[24%] sm:px-3.5 sm:py-1'
-        }`}
-      >
-        <span
-          className={`font-led block leading-none tracking-[0.1em] text-[#FDE68A] tabular-nums drop-shadow-[0_0_8px_rgba(253,230,138,0.45)] ${
-            embedded ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-[clamp(1.6rem,3.2vw,2.6rem)]'
-          }`}
-        >
-          {swRunning ? formatStopwatch(swMs).slice(0, 5) : timeStr}
-        </span>
-        {swRunning && (
-          <span className="font-pixel block text-center text-[8px] text-[#5EEAD4]">
-            {isRtl ? 'تایمر' : 'REC'}
-          </span>
-        )}
-      </button>
-
-      {/* Interactive Sleeping Orange Pixel Cat Hotspot */}
-      <button
-        type="button"
-        onClick={handleCatClick}
-        title={isRtl ? 'ناز کردن گربه خواب‌آلو' : 'Pet sleeping cat'}
-        aria-label="Pet the sleeping orange pixel cat"
-        className="group absolute right-[2%] bottom-[13%] z-[6] h-[22%] w-[24%] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FDA4AF] sm:right-[4%] sm:w-[20%]"
-      >
-        {catReact ? (
-          <span className="font-pixel pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 animate-bounce text-[11px] whitespace-nowrap text-[#FDA4AF] drop-shadow-[2px_2px_0_#0D0B18]">
-            ♥ {catPets}
-          </span>
-        ) : (
-          <span className="font-pixel pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 border border-[#FDA4AF]/70 bg-[#120F1F]/85 px-1.5 py-0.5 text-[9px] whitespace-nowrap text-[#FDE68A] opacity-0 transition-opacity group-hover:opacity-100">
-            {isRtl ? `ناز · ${catPets}` : `PET · ${catPets}`}
-          </span>
-        )}
-      </button>
-
-      {/* Top-Left Compact Controls: Animation Play/Pause + Live Radio indicator */}
-      <div className={`absolute start-2.5 z-20 flex items-center gap-1.5 ${embedded ? 'top-2.5' : 'top-12 sm:start-5'}`}>
-        <button
-          type="button"
-          onClick={() => {
-            setAnimPaused((p) => !p);
-            osAudio.blip(580);
+      {/* Subtle night backdrop behind portrait mobile stage */}
+      {isPortrait && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 24%, #1E2146 0%, #121027 52%, #0A0816 100%)',
           }}
-          title={animPaused ? (isRtl ? 'پخش انیمیشن اتاق' : 'Resume room animation') : isRtl ? 'مکث انیمیشن اتاق' : 'Pause room animation'}
-          className="pixel-btn inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 border-[#0D0B18] bg-[#120F1F]/85 px-2 font-pixel text-[9px] text-[#FDE68A] hover:bg-[#1E1A33]"
-        >
-          {animPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-          <span className="hidden sm:inline">{animPaused ? (isRtl ? 'پخش' : 'LIVE') : isRtl ? 'زنده' : 'ANIM'}</span>
-        </button>
+        />
+      )}
 
-        {radioActive && (
+      {/* Responsive Toolbar Row: flex bar on portrait mobile, floating top row on desktop (no display: contents) */}
+      <div
+        className={
+          isPortrait
+            ? `relative z-20 flex shrink-0 items-center justify-between gap-2 px-2.5 pb-2 ${
+                embedded ? 'pt-2' : 'pt-12'
+              }`
+            : `pointer-events-none absolute inset-x-0 z-20 flex items-center justify-between px-2.5 sm:px-5 ${
+                embedded ? 'top-2.5' : 'top-12'
+              }`
+        }
+      >
+        {/* Start Controls: Animation Play/Pause + Live Radio badge */}
+        <div className="pointer-events-auto flex min-w-0 items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setActiveTool('radio')}
-            className="flex min-h-[36px] cursor-pointer items-center gap-1.5 border-2 border-[#0D0B18] bg-[#120F1F]/90 px-2 font-pixel text-[9px] text-[#5EEAD4] shadow-[2px_2px_0_#0D0B18]"
+            onClick={() => {
+              setAnimPaused((p) => !p);
+              osAudio.blip(580);
+            }}
+            title={
+              animPaused
+                ? isRtl
+                  ? 'پخش انیمیشن اتاق'
+                  : 'Resume room animation'
+                : isRtl
+                  ? 'مکث انیمیشن اتاق'
+                  : 'Pause room animation'
+            }
+            className="pixel-btn inline-flex min-h-[36px] shrink-0 cursor-pointer items-center gap-1.5 border-[#0D0B18] bg-[#120F1F]/88 px-2 font-pixel text-[9px] text-[#FDE68A] hover:bg-[#1E1A33]"
           >
-            <span className="h-2 w-2 bg-[#FB7185]" />
-            <span className="max-w-[110px] truncate">
-              {radioStatus === 'live'
-                ? activeStation.name
-                : radioStatus === 'loading'
-                  ? isRtl
-                    ? 'در حال اتصال...'
-                    : 'TUNING...'
-                  : isRtl
-                    ? 'سینث آفلاین'
-                    : 'LOCAL SYNTH'}
+            {animPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+            <span className="hidden sm:inline">
+              {animPaused ? (isRtl ? 'پخش' : 'LIVE') : isRtl ? 'زنده' : 'ANIM'}
             </span>
           </button>
-        )}
+
+          {radioActive && (
+            <button
+              type="button"
+              onClick={() => setActiveTool('radio')}
+              className="flex min-h-[36px] min-w-0 cursor-pointer items-center gap-1.5 border-2 border-[#0D0B18] bg-[#120F1F]/90 px-2 font-pixel text-[9px] text-[#5EEAD4] shadow-[2px_2px_0_#0D0B18]"
+            >
+              <span className="h-2 w-2 shrink-0 bg-[#FB7185]" />
+              <span className="max-w-[90px] truncate sm:max-w-[120px]">
+                {radioStatus === 'live'
+                  ? activeStation.name
+                  : radioStatus === 'loading'
+                    ? isRtl
+                      ? 'اتصال...'
+                      : 'TUNING'
+                    : isRtl
+                      ? 'سینث'
+                      : 'SYNTH'}
+              </span>
+            </button>
+          )}
+        </div>
+
+        {/* End 5-Icon Tool Bar */}
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1 sm:gap-2">
+          {(
+            [
+              { id: 'notes', Icon: PenLine, title: isRtl ? 'یادداشت' : 'Notes' },
+              { id: 'reading', Icon: BookOpen, title: isRtl ? 'ابزارها' : 'Exploring' },
+              { id: 'todo', Icon: CheckSquare, title: isRtl ? 'کارها' : 'To-Do' },
+              { id: 'pomodoro', Icon: Timer, title: isRtl ? 'پومودورو' : 'Pomodoro' },
+              { id: 'stopwatch', Icon: Clock, title: isRtl ? 'گرفتن تایم' : 'Stopwatch' },
+            ] as const
+          ).map(({ id, Icon, title }) => {
+            const isOpen = activeTool === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  osAudio.unlockAndBoot();
+                  osAudio.blip(isOpen ? 460 : 680);
+                  setActiveTool((curr) => (curr === id ? null : id));
+                }}
+                title={title}
+                aria-label={title}
+                className={`pixel-btn relative inline-flex cursor-pointer items-center justify-center border-[#0D0B18] ${
+                  isPortrait ? 'h-9 w-9' : embedded ? 'h-9 w-9' : 'h-9 w-9 sm:h-10 sm:w-10'
+                } ${
+                  isOpen
+                    ? 'bg-[#F59E0B] text-[#161326]'
+                    : 'bg-[#120F1F]/85 text-white hover:bg-[#1E1A33]'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {id === 'pomodoro' && pomoRunning && !isOpen && (
+                  <span className="font-led absolute -bottom-2 border border-[#0D0B18] bg-[#F59E0B] px-1 text-[11px] leading-none text-[#161326] tabular-nums">
+                    {Math.ceil(pomoSeconds / 60)}m
+                  </span>
+                )}
+                {id === 'stopwatch' && swRunning && !isOpen && (
+                  <span className="absolute -top-1 -end-1 h-2.5 w-2.5 border border-[#0D0B18] bg-[#14B8A6]" />
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Top-Right Pixel 5-Icon Toolbar (Mobile-friendly tap targets) */}
+      {/* Main Animated Scene Stage: uncropped 16:9 on portrait phones, full-bleed on desktop */}
       <div
-        className={`absolute end-2.5 z-20 flex items-center gap-1 ${
-          embedded ? 'top-2.5' : 'top-12 sm:end-5 sm:gap-2'
-        }`}
+        className={
+          isPortrait
+            ? `relative z-10 flex flex-1 flex-col items-center justify-start gap-3 overflow-y-auto px-2.5 pt-1 ${
+                embedded ? 'pb-14' : 'pb-16'
+              }`
+            : 'relative flex min-h-[360px] w-full flex-1 flex-col'
+        }
       >
-        {(
-          [
-            { id: 'notes', Icon: PenLine, title: isRtl ? 'یادداشت' : 'Notes' },
-            { id: 'reading', Icon: BookOpen, title: isRtl ? 'ابزارها' : 'Exploring' },
-            { id: 'todo', Icon: CheckSquare, title: isRtl ? 'کارها' : 'To-Do' },
-            { id: 'pomodoro', Icon: Timer, title: isRtl ? 'پومودورو' : 'Pomodoro' },
-            { id: 'stopwatch', Icon: Clock, title: isRtl ? 'گرفتن تایم' : 'Stopwatch' },
-          ] as const
-        ).map(({ id, Icon, title }) => {
-          const isOpen = activeTool === id;
-          return (
+        <div
+          ref={stageRef}
+          className={
+            isPortrait
+              ? 'pixel-frame relative aspect-[16/9] w-full max-w-[560px] shrink-0 overflow-hidden border-[#0D0B18] bg-[#161326]'
+              : 'relative h-full min-h-[360px] w-full flex-1 overflow-hidden bg-[#161326]'
+          }
+        >
+          {/* REAL Frame-by-Frame 512px Pixel-Art Study Room Sequence */}
+          {STUDY_FRAMES.map((src, i) => (
+            <img
+              key={src}
+              src={src}
+              loading="eager"
+              onError={() => {
+                if (i !== 0) setFrameErrors((prev) => ({ ...prev, [i]: true }));
+              }}
+              alt={
+                isRtl
+                  ? 'اتاق مطالعه شبانه پیکسلی ۵۱۲ امیرعلی'
+                  : "Amirali's 512px frame-animated night study room"
+              }
+              referrerPolicy="no-referrer"
+              className={`pixel-art absolute inset-0 h-full w-full object-center transition-[filter] duration-500 ${
+                isPortrait ? 'object-contain' : 'object-cover'
+              } ${i === 0 ? 'z-0' : 'z-[1]'}`}
+              style={{
+                opacity: i === 0 || currentFrameIdx === i ? 1 : 0,
+                filter: lampOn
+                  ? 'brightness(1) contrast(1.03)'
+                  : 'brightness(0.56) saturate(0.84) hue-rotate(-6deg)',
+              }}
+            />
+          ))}
+
+          {/* Coded Lamp vs Midnight Scrim */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+            style={{
+              background: lampOn
+                ? 'radial-gradient(circle at 27% 55%, rgba(255,196,102,0.14) 0%, rgba(255,172,72,0.03) 34%, rgba(16,14,32,0.14) 84%)'
+                : 'radial-gradient(circle at 50% 30%, rgba(130,165,255,0.14) 0%, rgba(10,8,24,0.46) 72%)',
+            }}
+          />
+
+          {/* Coded Live Animated Background Canvas locked 1:1 to stageRef */}
+          <canvas
+            ref={skyCanvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[2]"
+          />
+
+          {/* Interactive Desk Lamp Hotspot */}
+          <button
+            type="button"
+            onClick={handleLampClick}
+            title={isRtl ? 'روشن/خاموش کردن چراغ' : 'Toggle desk lamp'}
+            aria-label={lampOn ? 'Turn off desk lamp' : 'Turn on desk lamp'}
+            className="group absolute top-[28%] left-[14%] z-[5] flex h-[28%] w-[18%] cursor-pointer items-start justify-end rounded-[2px] focus-visible:outline-2 focus-visible:outline-[#F59E0B]"
+          >
+            <span className="mt-1 me-1 inline-flex items-center gap-1 border border-[#F59E0B] bg-[#120F1F]/85 px-1.5 py-0.5 font-pixel text-[9px] text-[#FDE68A] opacity-0 transition-opacity group-hover:opacity-100">
+              <LampDesk className="h-3 w-3" />
+              <span>{lampOn ? (isRtl ? 'روشن' : 'ON') : isRtl ? 'شب' : 'DIM'}</span>
+            </span>
+          </button>
+
+          {/* Desktop LED Desk Clock (on portrait phones it sits cleanly in the Focus Dock below) */}
+          {!isPortrait && (
             <button
-              key={id}
               type="button"
               onClick={() => {
-                osAudio.unlockAndBoot();
-                osAudio.blip(isOpen ? 460 : 680);
-                setActiveTool((curr) => (curr === id ? null : id));
+                setClock24h((v) => !v);
+                osAudio.blip(640);
               }}
-              title={title}
-              aria-label={title}
-              className={`pixel-btn relative inline-flex cursor-pointer items-center justify-center border-[#0D0B18] ${
-                embedded ? 'h-9 w-9' : 'h-9 w-9 sm:h-10 sm:w-10'
-              } ${
-                isOpen
-                  ? 'bg-[#F59E0B] text-[#161326]'
-                  : 'bg-[#120F1F]/82 text-white hover:bg-[#1E1A33]'
+              title={isRtl ? 'تغییر قالب ۱۲/۲۴ ساعته' : 'Toggle 12h / 24h'}
+              className={`absolute z-[6] cursor-pointer border-2 border-[#0D0B18] bg-[#151320]/95 shadow-[3px_3px_0_rgba(13,11,24,0.75)] transition-transform hover:-translate-y-0.5 ${
+                embedded
+                  ? 'bottom-[15%] left-[18%] px-2.5 py-0.5'
+                  : 'bottom-[12%] left-[24%] px-3.5 py-1'
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {id === 'pomodoro' && pomoRunning && !isOpen && (
-                <span className="font-led absolute -bottom-2 border border-[#0D0B18] bg-[#F59E0B] px-1 text-[11px] leading-none text-[#161326] tabular-nums">
-                  {Math.ceil(pomoSeconds / 60)}m
+              <span
+                className={`font-led block leading-none tracking-[0.1em] text-[#FDE68A] tabular-nums drop-shadow-[0_0_8px_rgba(253,230,138,0.45)] ${
+                  embedded ? 'text-2xl' : 'text-[clamp(1.6rem,3.2vw,2.6rem)]'
+                }`}
+              >
+                {swRunning ? formatStopwatch(swMs).slice(0, 5) : timeStr}
+              </span>
+              {swRunning && (
+                <span className="font-pixel block text-center text-[8px] text-[#5EEAD4]">
+                  {isRtl ? 'تایمر' : 'REC'}
                 </span>
               )}
-              {id === 'stopwatch' && swRunning && !isOpen && (
-                <span className="absolute -top-1 -end-1 h-2.5 w-2.5 border border-[#0D0B18] bg-[#14B8A6]" />
-              )}
             </button>
-          );
-        })}
+          )}
+
+          {/* Interactive Sleeping Orange Pixel Cat Hotspot — pure cute pet reaction only */}
+          <button
+            type="button"
+            onClick={handleCatClick}
+            title={isRtl ? 'کلیک کن تا گربه ناز بشه!' : 'Click to pet the cat!'}
+            aria-label={isRtl ? 'گربه اتاق شب — کلیک برای ناز کردن' : 'Pet the sleeping cat'}
+            className="group absolute right-[4%] bottom-[6%] z-[6] h-[28%] w-[20%] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FDA4AF]"
+          >
+            {catReact ? (
+              <span className="font-pixel pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 animate-bounce text-[11px] whitespace-nowrap text-[#FDA4AF] drop-shadow-[2px_2px_0_#0D0B18]">
+                {isRtl ? `میو! ♥ ${catPets}` : `Meow! ♥ ${catPets}`}
+              </span>
+            ) : (
+              <span className="font-pixel pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 border border-[#FDA4AF]/70 bg-[#120F1F]/85 px-1.5 py-0.5 text-[9px] whitespace-nowrap text-[#FDE68A] opacity-0 transition-opacity group-hover:opacity-100">
+                {isRtl ? `ناز کن · ♥ ${catPets}` : `PET · ♥ ${catPets}`}
+              </span>
+            )}
+          </button>
+        </div>
+
+        {/* Dedicated Mobile Portrait Focus Dock — zero clipping, crisp touch controls */}
+        {isPortrait && (
+          <div dir={isRtl ? 'rtl' : 'ltr'} className="w-full max-w-[560px] space-y-2.5">
+            <div className="pixel-frame flex items-center justify-between gap-3 border-[#0D0B18] bg-[#151226]/92 px-3.5 py-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setClock24h((v) => !v);
+                  osAudio.blip(640);
+                }}
+                className="cursor-pointer text-start"
+              >
+                <span className="font-led block text-4xl leading-none tracking-[0.08em] text-[#FDE68A] tabular-nums drop-shadow-[0_0_8px_rgba(253,230,138,0.35)]">
+                  {swRunning ? formatStopwatch(swMs).slice(0, 5) : timeStr}
+                </span>
+                <span className="mt-0.5 block font-pixel text-[8px] text-[#5EEAD4]">
+                  {swRunning
+                    ? isRtl
+                      ? 'کرنومتر فعال'
+                      : 'STOPWATCH LIVE'
+                    : isRtl
+                      ? 'مشهد · لمس برای ۱۲/۲۴'
+                      : 'MASHHAD · TAP 12/24H'}
+                </span>
+              </button>
+
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleLampClick}
+                  className={`pixel-btn inline-flex h-10 cursor-pointer items-center gap-1 border-[#0D0B18] px-2.5 font-pixel text-[9px] ${
+                    lampOn ? 'bg-[#F59E0B] text-[#161326]' : 'bg-[#211C38] text-white/85'
+                  }`}
+                >
+                  <LampDesk className="h-3.5 w-3.5" />
+                  <span>{lampOn ? (isRtl ? 'روشن' : 'ON') : isRtl ? 'شب' : 'DIM'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCatClick}
+                  title={isRtl ? 'کلیک برای ناز کردن گربه' : 'Tap to pet the cat'}
+                  className="pixel-btn inline-flex h-10 cursor-pointer items-center gap-1 border-[#0D0B18] bg-[#211C38] px-2.5 font-pixel text-[9px] text-[#FDA4AF]"
+                >
+                  <span>♥</span>
+                  <span className="tabular-nums">{catPets}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTool((t) => (t === 'pomodoro' ? null : 'pomodoro'))}
+                className={`pixel-btn flex min-h-[46px] cursor-pointer items-center justify-between border-[#0D0B18] px-3 py-2 text-start ${
+                  activeTool === 'pomodoro'
+                    ? 'bg-[#F59E0B] text-[#161326]'
+                    : 'bg-[#151226]/90 text-white'
+                }`}
+              >
+                <span className="flex items-center gap-1.5 font-pixel text-[9.5px]">
+                  <Timer className="h-3.5 w-3.5" />
+                  <span>{isRtl ? 'پومودورو' : 'POMODORO'}</span>
+                </span>
+                <span className="font-led text-xl tabular-nums">
+                  {formatCountdown(pomoSeconds)}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTool((t) => (t === 'stopwatch' ? null : 'stopwatch'))}
+                className={`pixel-btn flex min-h-[46px] cursor-pointer items-center justify-between border-[#0D0B18] px-3 py-2 text-start ${
+                  activeTool === 'stopwatch'
+                    ? 'bg-[#14B8A6] text-[#0D0B18]'
+                    : 'bg-[#151226]/90 text-white'
+                }`}
+              >
+                <span className="flex items-center gap-1.5 font-pixel text-[9.5px]">
+                  <Clock className="h-3.5 w-3.5" />
+                  <span>{isRtl ? 'تایمر' : 'TIMER'}</span>
+                </span>
+                <span className="font-led text-xl tabular-nums">
+                  {formatStopwatch(swMs).slice(0, 5)}
+                </span>
+              </button>
+
+              {!embedded && (
+                <button
+                  type="button"
+                  onClick={() => onPlayPodcast(trackIdx)}
+                  className="pixel-btn col-span-2 flex min-h-[42px] cursor-pointer items-center justify-center gap-2 border-[#0D0B18] bg-[#211C38]/92 px-3 py-2 font-pixel text-[9.5px] text-[#FDE68A]"
+                >
+                  <Mic className="h-3.5 w-3.5 text-[#F59E0B]" />
+                  <span className="truncate">
+                    {isRtl
+                      ? `پادکست: ${activeTrack.titleFa}`
+                      : `Podcast: ${activeTrack.title}`}
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Active Floating Study Tool Panel (Responsive Bottom-Sheet on Phones, Corner Card on Desktop) */}
       {activeTool && (
         <aside
           dir={isRtl ? 'rtl' : 'ltr'}
-          className={`absolute z-25 overflow-hidden border-2 border-[#0D0B18] bg-[#151226]/95 text-[#F5F2EB] shadow-[4px_4px_0_rgba(10,8,22,0.85)] ${
+          className={`absolute z-30 overflow-hidden border-2 border-[#0D0B18] bg-[#151226]/96 text-[#F5F2EB] shadow-[4px_4px_0_rgba(10,8,22,0.88)] ${
             embedded
-              ? 'inset-x-2.5 bottom-13 max-h-[calc(100%-5.8rem)] overflow-y-auto sm:inset-x-auto sm:end-3 sm:top-14 sm:bottom-auto sm:w-[300px]'
-              : 'inset-x-3 bottom-16 max-h-[65svh] overflow-y-auto sm:inset-x-auto sm:end-5 sm:top-24 sm:bottom-auto sm:w-[320px]'
+              ? 'inset-x-2 bottom-13 max-h-[calc(100%-6.2rem)] overflow-y-auto sm:inset-x-auto sm:end-3 sm:top-14 sm:bottom-auto sm:w-[300px]'
+              : 'inset-x-2.5 bottom-15 max-h-[62svh] overflow-y-auto sm:inset-x-auto sm:end-5 sm:top-24 sm:bottom-auto sm:w-[320px]'
           }`}
         >
           <div className="flex items-center justify-between border-b-2 border-[#0D0B18] bg-[#211C38] px-3 py-2">

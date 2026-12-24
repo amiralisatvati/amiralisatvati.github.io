@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import React, { useState } from 'react';
+import { BUNDLED_IMAGES } from '../assets/assetUrls';
 import { UI_COPY } from '../data/content';
 import { Locale } from '../types';
 import { MagneticButton } from './MagneticButton';
@@ -9,7 +10,7 @@ interface HeroProps {
   locale: Locale;
 }
 
-const HERO_IMAGE = '/src/assets/images/hero_data_art_1798048562145.jpg';
+const HERO_IMAGE = BUNDLED_IMAGES.heroDataArt;
 
 export function Hero({ locale }: HeroProps) {
   const isRtl = locale === 'fa';

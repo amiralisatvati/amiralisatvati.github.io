@@ -7,7 +7,7 @@ export interface TtsResult {
 
 const clientCache = new Map<string, { audioBase64: string; mimeType: string }>();
 const inFlight = new Map<string, Promise<TtsResult>>();
-const COOLDOWN_KEY = 'satvati_tts_cooldown_until';
+const COOLDOWN_KEY = 'amirali_tts_cooldown_until';
 
 function getCooldownUntil(): number {
   try {
@@ -72,6 +72,16 @@ export async function fetchTtsWithCache(
   params: { text: string; lang: 'en' | 'fa'; voice: string; style: string },
   signal?: AbortSignal
 ): Promise<TtsResult> {
+  if (import.meta.env.PROD) {
+    return {
+      source: 'browser',
+      notice:
+        params.lang === 'fa'
+          ? 'نسخهٔ ایستا از صدای داخلی مرورگر استفاده می‌کند.'
+          : 'Static hosting uses the browser voice.',
+    };
+  }
+
   const key = `${params.lang}:${params.voice}:${params.style}:${params.text}`;
   const cached = clientCache.get(key);
   if (cached) {

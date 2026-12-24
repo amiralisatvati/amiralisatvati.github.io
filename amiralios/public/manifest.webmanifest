@@ -1,0 +1,17 @@
+{
+  "name": "AMIRALI.OS — Amirali Satvati",
+  "short_name": "AMIRALI.OS",
+  "description": "پورتفولیوی تعاملی و دوزبانهٔ امیرعلی سطوتی با فضای دسکتاپ پیکسلی، پروژه‌های آمار و تحلیل داده.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090D22",
+  "theme_color": "#090D22",
+  "icons": [
+    {
+      "src": "/assets/pixel-cat-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

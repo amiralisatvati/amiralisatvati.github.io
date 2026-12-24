@@ -32,6 +32,10 @@ jobs:
         working-directory: amiralios
         run: npm install --no-audit --no-fund
 
+      - name: Type-check AMIRALI.OS
+        working-directory: amiralios
+        run: npm run lint
+
       - name: Build AMIRALI.OS
         working-directory: amiralios
         run: npm run build
@@ -46,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- index.html favicon.svg manifest.json sw.js assets src/assets data
+          git add -A -- index.html favicon.svg manifest.json manifest.webmanifest sw.js assets src/assets data
           if git diff --cached --quiet; then
             echo "No generated files changed."
             exit 0

@@ -8,6 +8,8 @@ export type AppIconId =
   | 'arcade'
   | 'deck'
   | 'about'
+  | 'chat'
+  | 'data'
   | 'contact';
 
 /**
@@ -40,7 +42,7 @@ function PixelBadgeBase({
         </linearGradient>
       </defs>
 
-      {/* Stepped 128px outer pixel outline (#0D0B18) */}
+      {/* Stepped 512px-style outer pixel outline (#0D0B18) */}
       <path
         d="M20 4 H108 V8 H114 V14 H118 V20 H122 V108 H118 V114 H114 V118 H108 V122 H20 V118 H14 V114 H10 V108 H6 V20 H10 V14 H14 V8 H20 Z"
         fill="#0D0B18"
@@ -89,7 +91,7 @@ function PixelBadgeBase({
 }
 
 /**
- * High-detail 128-bit HD pixel-art SVG icons matching Amirali's crisp 128px portrait style.
+ * High-detail 512px HD pixel-art SVG icons matching Amirali's crisp pixel portrait style.
  */
 export function AppIcon({ id, size = 48 }: { id: AppIconId; size?: number }) {
   const s = size;
@@ -112,7 +114,7 @@ export function AppIcon({ id, size = 48 }: { id: AppIconId; size?: number }) {
             <rect x="48" y="36" width="6" height="6" fill="#22C55E" />
             <rect x="60" y="36" width="38" height="6" fill="#FFFFFF" />
             <rect x="62" y="38" width="20" height="2" fill="#64748B" />
-            {/* Detailed 128-bit pixel globe */}
+            {/* Detailed 512px-style pixel globe */}
             <rect x="48" y="52" width="32" height="36" fill="#0D0B18" />
             <rect x="44" y="56" width="40" height="28" fill="#0D0B18" />
             <rect x="48" y="56" width="32" height="28" fill="#0EA5E9" />
@@ -405,6 +407,60 @@ export function AppIcon({ id, size = 48 }: { id: AppIconId; size?: number }) {
             <rect x="34" y="80" width="56" height="3" fill="#CBD5E1" />
             <rect x="34" y="87" width="44" height="3" fill="#CBD5E1" />
             <rect x="34" y="94" width="32" height="3" fill="#E8795A" />
+          </PixelBadgeBase>
+        </svg>
+      );
+
+    case 'chat':
+      return (
+        <svg width={s} height={s} viewBox="0 0 128 128" shapeRendering="crispEdges" className="pixel-art">
+          <PixelBadgeBase id="chat" top="#10B981" mid="#059669" baseBottom="#064E3B" rim="#A7F3D0">
+            {/* Back bubble */}
+            <rect x="44" y="24" width="60" height="40" fill="#0D0B18" />
+            <rect x="48" y="28" width="52" height="32" fill="#FEF3C7" />
+            <rect x="54" y="38" width="38" height="4" fill="#059669" />
+            <rect x="54" y="46" width="26" height="4" fill="#94A3B8" />
+            {/* Front main speech bubble */}
+            <rect x="20" y="42" width="76" height="48" fill="#0D0B18" />
+            <rect x="24" y="46" width="68" height="40" fill="#FAF8F3" />
+            <rect x="24" y="46" width="68" height="6" fill="#FFFFFF" />
+            {/* Bubble tail */}
+            <rect x="28" y="88" width="16" height="10" fill="#0D0B18" />
+            <rect x="28" y="96" width="8" height="8" fill="#0D0B18" />
+            <rect x="32" y="84" width="10" height="10" fill="#FAF8F3" />
+            <rect x="32" y="92" width="4" height="6" fill="#FAF8F3" />
+            {/* Typing dots */}
+            <rect x="38" y="62" width="8" height="8" fill="#0F766E" />
+            <rect x="54" y="62" width="8" height="8" fill="#F59E0B" />
+            <rect x="70" y="62" width="8" height="8" fill="#E8795A" />
+          </PixelBadgeBase>
+        </svg>
+      );
+
+    case 'data':
+      return (
+        <svg width={s} height={s} viewBox="0 0 128 128" shapeRendering="crispEdges" className="pixel-art">
+          <PixelBadgeBase id="data" top="#14B8A6" mid="#0F766E" baseBottom="#042F2E" rim="#99F6E4">
+            {/* Dark pixel chart screen */}
+            <rect x="18" y="24" width="92" height="76" fill="#0D0B18" />
+            <rect x="22" y="28" width="84" height="68" fill="#0B1324" />
+            {/* Grid lines */}
+            <g fill="#1E293B">
+              <rect x="24" y="44" width="80" height="2" />
+              <rect x="24" y="62" width="80" height="2" />
+              <rect x="24" y="80" width="80" height="2" />
+            </g>
+            {/* Glowing live signal bars */}
+            <rect x="30" y="72" width="10" height="18" fill="#38BDF8" />
+            <rect x="46" y="56" width="10" height="34" fill="#14B8A6" />
+            <rect x="62" y="64" width="10" height="26" fill="#F59E0B" />
+            <rect x="78" y="40" width="10" height="50" fill="#5EEAD4" />
+            <rect x="92" y="34" width="6" height="6" fill="#FB7185" />
+            {/* Trend line dots */}
+            <rect x="34" y="60" width="6" height="4" fill="#FDE68A" />
+            <rect x="48" y="46" width="6" height="4" fill="#FDE68A" />
+            <rect x="64" y="52" width="6" height="4" fill="#FDE68A" />
+            <rect x="80" y="32" width="6" height="4" fill="#FDE68A" />
           </PixelBadgeBase>
         </svg>
       );

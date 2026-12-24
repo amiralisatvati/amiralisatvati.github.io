@@ -6,14 +6,12 @@ import { PIXEL_CAT_512_SRC } from './PixelCat';
 interface SecretsWindowProps {
   locale: 'en' | 'fa';
   catPets: number;
-  onPetCat: () => void;
   onOpenStudyRoom: () => void;
 }
 
 export function SecretsWindow({
   locale,
   catPets,
-  onPetCat,
   onOpenStudyRoom,
 }: SecretsWindowProps) {
   const isRtl = locale === 'fa';
@@ -26,8 +24,8 @@ export function SecretsWindow({
       </div>
       <p className="mt-1.5 text-xs leading-relaxed text-white/70">
         {isRtl
-          ? 'آفرین! پوشه مخفی سیستم‌عامل رو پیدا کردی. اینجا چند نکته کوچک و سرگرمی پنهان هست.'
-          : 'You found the hidden Easter egg folder. Here are a few playful notes tucked inside AMIRALI.OS.'}
+          ? 'آفرین! پوشه مخفی سیستم‌عامل رو پیدا کردی. اینجا گربه ۵۱۲ بیتی و میانبرهای مخفی قرار دارند.'
+          : 'You found the hidden Easter egg folder. Here are the 512px pixel cat and shortcuts inside AMIRALI.OS.'}
       </p>
 
       {/* Interactive 512px Pixel Cat Pet Counter */}
@@ -40,7 +38,7 @@ export function SecretsWindow({
           />
           <div>
             <p className="text-xs font-semibold text-white">
-              {isRtl ? 'تعداد ناز کردن گربه ۵۱۲ بیتی' : '512px Pixel Cat Pets'}
+              {isRtl ? 'تعداد ناز کردن گربه در اتاق شب' : 'Study Room Cat Pets'}
             </p>
             <p className="mt-0.5 font-led text-2xl font-bold text-[#FDA4AF] tabular-nums">
               {catPets}
@@ -50,13 +48,13 @@ export function SecretsWindow({
         <button
           type="button"
           onClick={() => {
-            osAudio.meow();
-            onPetCat();
+            osAudio.blip(600);
+            onOpenStudyRoom();
           }}
-          className="pixel-btn inline-flex cursor-pointer items-center gap-1.5 border-[#0D0B18] bg-[#FDA4AF] px-3.5 py-2 font-pixel text-[10px] font-bold text-[#13111E] hover:bg-[#FECDD3]"
+          className="pixel-btn inline-flex cursor-pointer items-center gap-1.5 border-[#0D0B18] bg-[#FDA4AF] px-3 py-2 font-pixel text-[9.5px] font-bold text-[#13111E] hover:bg-[#FECDD3]"
         >
           <Heart className="h-3.5 w-3.5 fill-current" />
-          <span>{isRtl ? 'میو!' : 'PET'}</span>
+          <span>{isRtl ? 'ناز در اتاق شب' : 'PET IN ROOM'}</span>
         </button>
       </div>
 

@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { useState } from 'react';
+import { BUNDLED_IMAGES } from '../assets/assetUrls';
 import { UI_COPY } from '../data/content';
 import { Locale } from '../types';
 import { MagneticButton } from './MagneticButton';
@@ -9,7 +10,7 @@ interface CreativeCornerProps {
   locale: Locale;
 }
 
-const NOQTE_IMAGE = '/src/assets/images/project_noqte_maks_1798048564273.jpg';
+const NOQTE_IMAGE = BUNDLED_IMAGES.projectNoqte;
 
 const MOODS = [
   { color: '#F59E0B', verse: 'مکثی کوتاه میان دو خط' },

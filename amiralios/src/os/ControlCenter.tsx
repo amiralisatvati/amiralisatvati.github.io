@@ -4,8 +4,11 @@ import {
   Eye,
   EyeOff,
   Globe,
+  Moon,
   MoonStar,
   RotateCcw,
+  Snowflake,
+  Sun,
   Trash2,
   Volume2,
   VolumeX,
@@ -13,6 +16,7 @@ import {
 } from 'lucide-react';
 import React from 'react';
 import { osAudio } from './audioEngine';
+import type { DayTimeMode, SeasonMode } from './PixelSkyCanvas';
 
 export interface ControlWallpaper {
   id: string;
@@ -34,6 +38,8 @@ interface ControlCenterProps {
   muted: boolean;
   ambientRain: boolean;
   showCompanion: boolean;
+  seasonMode: SeasonMode;
+  dayTimeMode: DayTimeMode;
   recentCount: number;
   onClose: () => void;
   onSelectWallpaper: (idx: number) => void;
@@ -44,6 +50,9 @@ interface ControlCenterProps {
   onToggleRain: () => void;
   onToggleLocale: () => void;
   onToggleCompanion: () => void;
+  onChangeSeason: (mode: SeasonMode) => void;
+  onChangeDayTime: (mode: DayTimeMode) => void;
+  onPreviewIdleSnow: () => void;
   onClearRecent: () => void;
   onResetDesktop: () => void;
 }
@@ -66,6 +75,8 @@ export function ControlCenter({
   muted,
   ambientRain,
   showCompanion,
+  seasonMode,
+  dayTimeMode,
   recentCount,
   onClose,
   onSelectWallpaper,
@@ -76,6 +87,9 @@ export function ControlCenter({
   onToggleRain,
   onToggleLocale,
   onToggleCompanion,
+  onChangeSeason,
+  onChangeDayTime,
+  onPreviewIdleSnow,
   onClearRecent,
   onResetDesktop,
 }: ControlCenterProps) {
@@ -167,8 +181,77 @@ export function ControlCenter({
             }`}
           >
             {showCompanion ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-            <span>{isRtl ? (showCompanion ? 'دستیار روشن' : 'دستیار مخفی') : showCompanion ? 'Pet Visible' : 'Pet Hidden'}</span>
+            <span>{isRtl ? (showCompanion ? 'گربه روشن' : 'گربه مخفی') : showCompanion ? 'Cat Visible' : 'Cat Hidden'}</span>
           </button>
+        </div>
+
+        {/* 4-Season & Day/Night Live Sky Controls */}
+        <div className={`mt-3 rounded-[4px] border-2 border-[#0D0B18]/40 p-2.5 ${isDark ? 'bg-white/6' : 'bg-black/4'}`}>
+          <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-medium">
+            <span className="opacity-80">{isRtl ? 'فصل و زمان آسمان' : 'Season & Time'}</span>
+            <button
+              type="button"
+              onClick={() => {
+                osAudio.sparkle();
+                onPreviewIdleSnow();
+              }}
+              title={isRtl ? 'تست نشستن برف/برگ روی دسکتاپ' : 'Preview idle snow/leaf accumulation'}
+              className="inline-flex cursor-pointer items-center gap-1 rounded bg-[#14B8A6]/20 px-1.5 py-0.5 text-[9.5px] font-bold hover:bg-[#14B8A6]/35"
+              style={{ color: isDark ? '#5EEAD4' : '#0F766E' }}
+            >
+              <Snowflake className="h-3 w-3" />
+              <span>{isRtl ? 'تست نشستن برف' : 'Test Wipe'}</span>
+            </button>
+          </div>
+          <div className="grid grid-cols-5 gap-1 text-[9.5px]">
+            {([
+              { id: 'auto', fa: 'خودکار', en: 'Auto' },
+              { id: 'spring', fa: 'بهار', en: 'Spr' },
+              { id: 'summer', fa: 'تابستان', en: 'Sum' },
+              { id: 'autumn', fa: 'پاییز', en: 'Aut' },
+              { id: 'winter', fa: 'زمستان', en: 'Win' },
+            ] as const).map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => {
+                  osAudio.blip(600);
+                  onChangeSeason(s.id);
+                }}
+                className={`cursor-pointer rounded-[3px] border border-[#0D0B18]/40 py-1 font-semibold ${
+                  seasonMode === s.id
+                    ? 'bg-[#0F766E] text-white'
+                    : isDark ? 'bg-white/8 hover:bg-white/15' : 'bg-white hover:bg-[#E8E2D4]'
+                }`}
+              >
+                {isRtl ? s.fa : s.en}
+              </button>
+            ))}
+          </div>
+          <div className="mt-1.5 grid grid-cols-3 gap-1 text-[9.5px]">
+            {([
+              { id: 'auto', fa: 'خودکار', en: 'Auto', Icon: Globe },
+              { id: 'day', fa: 'روز', en: 'Day', Icon: Sun },
+              { id: 'night', fa: 'شب', en: 'Night', Icon: Moon },
+            ] as const).map(({ id, fa, en, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  osAudio.blip(id === 'day' ? 720 : 480);
+                  onChangeDayTime(id);
+                }}
+                className={`inline-flex cursor-pointer items-center justify-center gap-1 rounded-[3px] border border-[#0D0B18]/40 py-1 font-semibold ${
+                  dayTimeMode === id
+                    ? 'bg-[#F59E0B] text-[#141122]'
+                    : isDark ? 'bg-white/8 hover:bg-white/15' : 'bg-white hover:bg-[#E8E2D4]'
+                }`}
+              >
+                <Icon className="h-3 w-3" />
+                <span>{isRtl ? fa : en}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Window Glass Blur Slider */}
