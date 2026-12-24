@@ -39,7 +39,6 @@ export function RecruiterView({
             <span>{isRtl ? 'چاپ / PDF' : 'PRINT / PDF'}</span>
           </button>
         </div>
-        <p className="mt-1 text-xs font-semibold text-[#111318]/85">{cv.degree}</p>
         <p className="mt-0.5 font-mono text-[11px] font-bold text-[#0F766E]">{cv.metrics}</p>
         <p className="mt-2 rounded-[3px] border border-[#0F766E]/35 bg-[#0F766E]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#0F766E]">
           {cv.cta}
