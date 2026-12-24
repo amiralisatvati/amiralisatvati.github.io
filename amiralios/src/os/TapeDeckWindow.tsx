@@ -9,6 +9,7 @@ interface TapeDeckWindowProps {
   playing: boolean;
   autoPodcastNonce?: number;
   muted?: boolean;
+  volume?: number;
   onUnmute?: () => void;
   onSelectTrack: (idx: number) => void;
   onTogglePlay: () => void;
@@ -68,6 +69,7 @@ export function TapeDeckWindow({
   playing,
   autoPodcastNonce = 0,
   muted = false,
+  volume = 1,
   onUnmute,
   onSelectTrack,
   onTogglePlay,
@@ -84,6 +86,10 @@ export function TapeDeckWindow({
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [barTick, setBarTick] = useState(0);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = Math.min(1, Math.max(0, volume));
+  }, [volume]);
 
   useEffect(() => {
     const isSpeaking = podStatus === 'playing';
@@ -141,7 +147,7 @@ export function TapeDeckWindow({
     const src = `/audio/podcast/${locale}-${proj.id}.mp3`;
     audio.pause();
     audio.muted = false;
-    audio.volume = 1;
+    audio.volume = Math.min(1, Math.max(0, volume));
     audio.src = src;
     try {
       audio.currentTime = 0;
