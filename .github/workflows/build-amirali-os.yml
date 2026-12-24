@@ -1,4 +1,5 @@
 name: Build and publish AMIRALI.OS
+# Build the React desktop OS and publish its sound assets with the static site.
 
 on:
   push:
