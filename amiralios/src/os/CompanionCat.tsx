@@ -1,7 +1,7 @@
 import { RotateCcw, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { osAudio } from './audioEngine';
-import { speakWithBrowser } from './ttsClient';
+import { speakWithBrowser, stopBrowserSpeech } from './ttsClient';
 import { PIXEL_CAT_512_SRC } from './PixelCat';
 
 interface CompanionCatProps {
@@ -40,8 +40,7 @@ export const CAT_PROFILE_SUMMARY = {
 
 /**
  * Floating transparent-background 512px pixel cat anchored cleanly on the
- * taskbar floor. Introduces Amirali with speech-synced typewriter subtitle text
- * synchronized to browser speech when available. Petting lives exclusively in the
+ * taskbar floor. Introduces Amirali with readable subtitle text while native browser speech plays. Petting lives exclusively in the
  * Night Study Room.
  */
 export function CompanionCat({
@@ -56,7 +55,6 @@ export function CompanionCat({
   hidden = false,
 }: CompanionCatProps) {
   const isRtl = locale === 'fa';
-  const audioRef = useRef<HTMLAudioElement | null>(null);
   const hideTimerRef = useRef<number | null>(null);
 
   const [lineIdx, setLineIdx] = useState(-1);
@@ -71,37 +69,15 @@ export function CompanionCat({
   const fullLine = lines[displayIdx];
   const visibleText = fullLine.slice(0, typedCount);
 
-  // Synchronize subtitle reveal directly to real <audio> playback timing
   useEffect(() => {
-    if (!bubbleOpen) return;
-    const total = fullLine.length;
-    if (total === 0) return;
-    if (!speaking) {
-      if (audioWarn) setTypedCount(total);
-      return;
-    }
-
-    let raf = 0;
-    const tick = () => {
-      const el = audioRef.current;
-      if (el && Number.isFinite(el.duration) && el.duration > 0) {
-        const ratio = Math.min(1, el.currentTime / (el.duration * 0.96));
-        setTypedCount(Math.max(1, Math.round(ratio * total)));
-      }
-      raf = window.requestAnimationFrame(tick);
-    };
-    raf = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(raf);
-  }, [bubbleOpen, speaking, audioWarn, lineIdx, locale, fullLine]);
+    if (bubbleOpen) setTypedCount(fullLine.length);
+  }, [bubbleOpen, fullLine]);
 
   // Clear timers on unmount
   useEffect(() => {
     return () => {
       if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-      }
+      stopBrowserSpeech();
     };
   }, []);
 
@@ -167,10 +143,7 @@ export function CompanionCat({
     e.stopPropagation();
     setBubbleOpen(false);
     setSpeaking(false);
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
+    stopBrowserSpeech();
   };
 
   if (hidden) return null;
@@ -182,23 +155,6 @@ export function CompanionCat({
         compact ? 'right-2 bottom-[58px]' : 'right-6 bottom-[52px]'
       }`}
     >
-      {/* Persistent mounted audio element for reliable mobile + desktop playback */}
-      <audio
-        ref={audioRef}
-        playsInline
-        preload="auto"
-        onEnded={() => {
-          setTypedCount(fullLine.length);
-          setSpeaking(false);
-        }}
-        onPause={() => setSpeaking(false)}
-        onError={() => {
-          setAudioWarn(true);
-          setTypedCount(fullLine.length);
-          setSpeaking(false);
-        }}
-      />
-
       {/* Crisp Live Subtitle Speech Bubble — always visible when talking */}
       {bubbleOpen && (
         <div
@@ -248,7 +204,7 @@ export function CompanionCat({
             </button>
           </div>
 
-          {/* Synchronized spoken text locked to real audio progress */}
+          {/* Readable speech subtitle */}
           <p className="min-h-[2.8em] text-[12px] leading-relaxed font-medium sm:text-[12.5px]">
             {visibleText}
             {typedCount < fullLine.length && (

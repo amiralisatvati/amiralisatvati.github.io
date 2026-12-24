@@ -132,6 +132,19 @@ export function TapeDeckWindow({
     stopBrowserSpeech();
     if (fromUserGesture && muted) onUnmute?.();
 
+    if (import.meta.env.PROD) {
+      setProgress(0);
+      setDuration(0);
+      const started = speakWithBrowser(
+        text,
+        locale,
+        () => setPodStatus('idle'),
+        () => setPodStatus('blocked')
+      );
+      setPodStatus(started ? 'playing' : 'blocked');
+      return;
+    }
+
     const audio = audioRef.current;
     if (!audio) {
       setPodStatus('blocked');
