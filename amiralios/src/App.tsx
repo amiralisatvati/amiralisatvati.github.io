@@ -31,6 +31,7 @@ import { AppIcon, AppIconId } from './os/AppIcons';
 import { ArcadeWindow } from './os/ArcadeWindow';
 import { osAudio } from './os/audioEngine';
 import { BrowserWindow } from './os/BrowserWindow';
+import { BootSequence } from './os/BootSequence';
 import { ChatWindow } from './os/ChatWindow';
 import { CommandPalette, PaletteAction } from './os/CommandPalette';
 import { CompanionCat } from './os/CompanionCat';
@@ -503,6 +504,7 @@ export default function App() {
   const [startOpen, setStartOpen] = useState(false);
   const [controlOpen, setControlOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [bootComplete, setBootComplete] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem('amirali_welcome_dismissed') !== '1';
@@ -2422,6 +2424,10 @@ export default function App() {
         actions={paletteActions}
         onClose={() => setPaletteOpen(false)}
       />
+
+      {!bootComplete && (
+        <BootSequence locale={locale} onComplete={() => setBootComplete(true)} />
+      )}
     </div>
   );
 }
