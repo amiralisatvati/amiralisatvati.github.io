@@ -33,11 +33,6 @@ export const CAT_LINES = {
   ],
 };
 
-export const CAT_PROFILE_SUMMARY = {
-  fa: 'کارشناسی آمار فردوسی · ۱۲۰ واحد · معدل کل ۱۵.۳۲ · ترم آخر ۱۸.۲۹',
-  en: 'FUM B.Sc. Statistics · 120 Credits · GPA 15.32 · Last Term 18.29',
-};
-
 /**
  * Floating transparent-background 512px pixel cat anchored cleanly on the
  * taskbar floor. Introduces Amirali with speech-synced typewriter subtitle text
@@ -292,11 +287,6 @@ export function CompanionCat({
               />
             )}
           </p>
-
-          {/* Compact verified academic stats strip */}
-          <div className="mt-2 rounded-[2px] border border-current/12 bg-current/[0.045] px-2 py-1 font-mono text-[9.5px] font-semibold opacity-85">
-            {CAT_PROFILE_SUMMARY[locale]}
-          </div>
 
           {/* Footer controls: bio label + Replay + Next */}
           <div className="mt-2 flex items-center justify-between gap-2 border-t border-current/12 pt-1.5 text-[10px]">
