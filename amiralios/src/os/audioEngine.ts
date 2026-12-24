@@ -11,6 +11,8 @@ class OsAudioEngine {
   private ducked = false;
   private rainNode: AudioBufferSourceNode | null = null;
   private rainGain: GainNode | null = null;
+  private masterGain: GainNode | null = null;
+  public masterVolume = 0.78;
   public ambientPlaying = false;
   public muted = false;
 
@@ -23,6 +25,9 @@ class OsAudioEngine {
 
   public setMuted(muted: boolean) {
     this.muted = muted;
+    if (this.ctx && this.masterGain) {
+      this.masterGain.gain.setTargetAtTime(muted ? 0 : this.masterVolume, this.ctx.currentTime, 0.025);
+    }
     if (muted) {
       this.stopGroove();
       this.stopAmbientRain();
@@ -42,7 +47,7 @@ class OsAudioEngine {
     g.gain.linearRampToValueAtTime(0.04, now + 0.003);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.04);
   }
@@ -61,7 +66,7 @@ class OsAudioEngine {
       g.gain.linearRampToValueAtTime(0.055, t0 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
       osc.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(t0);
       osc.stop(t0 + 0.95);
     });
@@ -98,7 +103,7 @@ class OsAudioEngine {
 
     source.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.output(ctx));
     source.start();
 
     this.rainNode = source;
@@ -141,7 +146,7 @@ class OsAudioEngine {
     g.gain.linearRampToValueAtTime(0.045, now + 0.03);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.28);
   }
@@ -160,7 +165,7 @@ class OsAudioEngine {
       g.gain.linearRampToValueAtTime(0.02, t0 + 0.006);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
       osc.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(t0);
       osc.stop(t0 + 0.14);
     });
@@ -179,9 +184,25 @@ class OsAudioEngine {
     g.gain.linearRampToValueAtTime(0.045, now + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.1);
+  }
+
+  public setMasterVolume(volume: number) {
+    this.masterVolume = Math.min(1, Math.max(0, Number.isFinite(volume) ? volume : 0.78));
+    if (this.ctx && this.masterGain) {
+      this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.masterVolume, this.ctx.currentTime, 0.025);
+    }
+  }
+
+  private output(ctx: AudioContext): GainNode {
+    if (!this.masterGain) {
+      this.masterGain = ctx.createGain();
+      this.masterGain.gain.value = this.muted ? 0 : this.masterVolume;
+      this.masterGain.connect(this.output(ctx));
+    }
+    return this.masterGain;
   }
 
   private ensure(): AudioContext | null {
@@ -221,7 +242,7 @@ class OsAudioEngine {
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.15);
       osc.connect(filter);
       filter.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(t0);
       osc.stop(t0 + 1.2);
     });
@@ -240,7 +261,7 @@ class OsAudioEngine {
     g.gain.linearRampToValueAtTime(0.028, now + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.08);
   }
@@ -257,7 +278,7 @@ class OsAudioEngine {
     g.gain.linearRampToValueAtTime(0.009, now + 0.003);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.032);
   }
@@ -279,7 +300,7 @@ class OsAudioEngine {
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
     osc.connect(filter);
     filter.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.17);
   }
@@ -297,7 +318,7 @@ class OsAudioEngine {
     g.gain.linearRampToValueAtTime(0.032, now + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.12);
   }
@@ -316,7 +337,7 @@ class OsAudioEngine {
       g.gain.linearRampToValueAtTime(0.026, t0 + 0.006);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.08);
       osc.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(t0);
       osc.stop(t0 + 0.09);
     });
@@ -336,7 +357,7 @@ class OsAudioEngine {
       g.gain.linearRampToValueAtTime(0.026, t0 + 0.008);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
       osc.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(t0);
       osc.stop(t0 + 0.1);
     });
@@ -356,7 +377,7 @@ class OsAudioEngine {
       g.gain.linearRampToValueAtTime(0.02, t0 + 0.008);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
       osc.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(t0);
       osc.stop(t0 + 0.15);
     });
@@ -385,7 +406,7 @@ class OsAudioEngine {
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
     noise.connect(filter);
     filter.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     noise.start(now);
   }
 
@@ -403,7 +424,7 @@ class OsAudioEngine {
       g.gain.linearRampToValueAtTime(0.036, t0 + 0.01);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
       osc.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(t0);
       osc.stop(t0 + 0.16);
     });
@@ -444,7 +465,7 @@ class OsAudioEngine {
 
       osc.connect(filter);
       filter.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(now);
       osc.stop(now + 0.65);
     };
@@ -477,7 +498,7 @@ class OsAudioEngine {
     g.gain.linearRampToValueAtTime(0.08, now + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(this.output(ctx));
     osc.start(now);
     osc.stop(now + 0.3);
   }
@@ -496,7 +517,7 @@ class OsAudioEngine {
       g.gain.linearRampToValueAtTime(0.055, t0 + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.26);
       osc.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.output(ctx));
       osc.start(t0);
       osc.stop(t0 + 0.28);
     });
