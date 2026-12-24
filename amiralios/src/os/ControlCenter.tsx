@@ -36,6 +36,7 @@ interface ControlCenterProps {
   accentColor: string;
   glassBlur: number;
   muted: boolean;
+  masterVolume: number;
   ambientRain: boolean;
   showCompanion: boolean;
   seasonMode: SeasonMode;
@@ -47,6 +48,7 @@ interface ControlCenterProps {
   onSelectAccent: (hex: string) => void;
   onChangeBlur: (px: number) => void;
   onToggleMute: () => void;
+  onChangeMasterVolume: (volume: number) => void;
   onToggleRain: () => void;
   onToggleLocale: () => void;
   onToggleCompanion: () => void;
@@ -73,6 +75,7 @@ export function ControlCenter({
   accentColor,
   glassBlur,
   muted,
+  masterVolume,
   ambientRain,
   showCompanion,
   seasonMode,
@@ -84,6 +87,7 @@ export function ControlCenter({
   onSelectAccent,
   onChangeBlur,
   onToggleMute,
+  onChangeMasterVolume,
   onToggleRain,
   onToggleLocale,
   onToggleCompanion,
@@ -104,7 +108,7 @@ export function ControlCenter({
       <div
         dir={isRtl ? 'rtl' : 'ltr'}
         onClick={(e) => e.stopPropagation()}
-        className={`pixel-frame fixed top-10 end-3 w-[min(320px,calc(100vw-1.5rem))] overflow-hidden p-4 backdrop-blur-2xl ${
+        className={`pixel-frame fixed top-10 end-3 w-[min(320px,calc(100vw-1.5rem))] max-h-[calc(100svh-5rem)] overflow-y-auto p-4 backdrop-blur-2xl ${
           isDark
             ? 'border-[#0D0B18] bg-[#141122]/94 text-[#F5F2EB]'
             : 'border-[#0D0B18] bg-[#FAF8F3]/95 text-[#141122]'
@@ -184,6 +188,49 @@ export function ControlCenter({
             <span>{isRtl ? (showCompanion ? 'گربه روشن' : 'گربه مخفی') : showCompanion ? 'Cat Visible' : 'Cat Hidden'}</span>
           </button>
         </div>
+
+        {/* Master sound mixer */}
+        <section className={`mt-3 rounded-[4px] border-2 border-[#0D0B18]/40 p-2.5 ${isDark ? 'bg-white/6' : 'bg-black/4'}`}>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold">
+              <Volume2 className="h-3.5 w-3.5" style={{ color: accentColor }} />
+              {isRtl ? 'میکسر صدا' : 'SOUND MIXER'}
+            </span>
+            <span className="font-mono text-[10px] tabular-nums opacity-75">{masterVolume}%</span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={masterVolume}
+            onChange={(e) => onChangeMasterVolume(Number(e.target.value))}
+            aria-label={isRtl ? 'بلندی صدای کلی' : 'Master volume'}
+            className="h-2 w-full cursor-pointer accent-[#0F766E]"
+            style={{ accentColor }}
+          />
+          <div className="mt-1 flex items-center justify-between text-[9px] opacity-60">
+            <span>{isRtl ? 'کم' : 'LOW'}</span>
+            <span>{isRtl ? 'زیاد' : 'HIGH'}</span>
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <span className="text-[9.5px] leading-relaxed opacity-65">
+              {isRtl ? 'گربه · پادکست · باران · افکت‌ها' : 'Cat · podcast · rain · UI sounds'}
+            </span>
+            <button
+              type="button"
+              disabled={muted || masterVolume === 0}
+              onClick={() => {
+                osAudio.unlockAndBoot();
+                osAudio.chirp();
+              }}
+              className="pixel-btn inline-flex shrink-0 cursor-pointer items-center gap-1 border-[#0D0B18] bg-[#FAF8F3] px-2 py-1 font-pixel text-[8px] font-bold text-[#141122] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Volume2 className="h-3 w-3" />
+              {isRtl ? 'تست صدا' : 'TEST'}
+            </button>
+          </div>
+        </section>
 
         {/* 4-Season & Day/Night Live Sky Controls */}
         <div className={`mt-3 rounded-[4px] border-2 border-[#0D0B18]/40 p-2.5 ${isDark ? 'bg-white/6' : 'bg-black/4'}`}>
