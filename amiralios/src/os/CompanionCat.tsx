@@ -9,6 +9,7 @@ interface CompanionCatProps {
   locale: 'en' | 'fa';
   accent: string;
   muted: boolean;
+  volume?: number;
   onUnmute: () => void;
   darkWallpaper: boolean;
   compact?: boolean;
@@ -49,6 +50,7 @@ export function CompanionCat({
   locale,
   accent,
   muted,
+  volume = 1,
   onUnmute,
   darkWallpaper,
   compact = false,
@@ -64,11 +66,33 @@ export function CompanionCat({
   const [hop, setHop] = useState(false);
   const [audioWarn, setAudioWarn] = useState(false);
   const [typedCount, setTypedCount] = useState(0);
+  const [idleHint, setIdleHint] = useState(false);
+  const [activityTick, setActivityTick] = useState(0);
 
   const lines = CAT_LINES[locale];
   const displayIdx = lineIdx < 0 ? 0 : lineIdx % lines.length;
   const fullLine = lines[displayIdx];
   const visibleText = fullLine.slice(0, typedCount);
+
+  useEffect(() => {
+    if (bubbleOpen || speaking) {
+      setIdleHint(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setIdleHint(true), 42000);
+    return () => window.clearTimeout(timer);
+  }, [bubbleOpen, speaking, lineIdx, locale, trackTitle, activityTick]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = Math.min(1, Math.max(0, volume));
+  }, [volume]);
+
+  useEffect(() => {
+    if (muted && audioRef.current) {
+      audioRef.current.pause();
+      setSpeaking(false);
+    }
+  }, [muted]);
 
   // Synchronize subtitle reveal directly to real <audio> playback timing
   useEffect(() => {
@@ -128,7 +152,7 @@ export function CompanionCat({
       el.currentTime = 0;
     }
     el.muted = false;
-    el.volume = 0.95;
+    el.volume = Math.min(1, Math.max(0, volume));
     const promise = el.play();
     if (promise && typeof promise.then === 'function') {
       promise
@@ -156,6 +180,8 @@ export function CompanionCat({
 
   const handleCatClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    setActivityTick((n) => n + 1);
+    osAudio.meow();
     const nextIdx = (lineIdx + 1) % lines.length;
     speakLine(nextIdx);
   };
@@ -319,7 +345,11 @@ export function CompanionCat({
             darkWallpaper ? 'bg-[#17132A]/90 text-[#FDE68A]' : 'bg-[#FAF8F3]/95 text-[#141122]'
           }`}
         >
-          {isRtl ? 'معرفی امیرعلی ✦' : 'About Amirali ✦'}
+          {idleHint
+            ? vibing
+              ? isRtl ? `داریم گوش می‌کنیم: ${trackTitle}` : `Now playing: ${trackTitle}`
+              : isRtl ? 'یک پروژه را باز کن؛ معرفیش می‌کنم ✦' : 'Open a project for its audio intro ✦'
+            : isRtl ? 'معرفی امیرعلی ✦' : 'About Amirali ✦'}
         </span>
       )}
 
@@ -327,6 +357,10 @@ export function CompanionCat({
       <button
         type="button"
         onClick={handleCatClick}
+        onMouseEnter={() => {
+          setIdleHint(false);
+          setActivityTick((n) => n + 1);
+        }}
         aria-label={isRtl ? 'معرفی کوتاه امیرعلی با گربه پیکسلی' : 'Short bio of Amirali via 512px pixel cat'}
         title={isRtl ? 'برای شنیدن و دیدن معرفی امیرعلی کلیک کن!' : 'Click to hear a short intro of Amirali!'}
         className={`pointer-events-auto group relative flex cursor-pointer items-end justify-center bg-transparent p-0 transition-transform duration-200 focus:outline-none ${
