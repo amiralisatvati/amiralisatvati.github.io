@@ -2078,9 +2078,6 @@ export default function App() {
             <p className="font-display text-2xl font-bold tracking-[-0.02em]">
               {RESUME_SUMMARY[locale].name}
             </p>
-            <p className="mt-1 font-semibold text-[#111318]/80">
-              {RESUME_SUMMARY[locale].degree}
-            </p>
             <p className="mt-0.5 text-[11px] font-bold text-[#0F766E]">
               {RESUME_SUMMARY[locale].metrics}
             </p>
