@@ -41,6 +41,7 @@ interface StudyRoomProps {
   ambientRain: boolean;
   catPets: number;
   muted: boolean;
+  volume?: number;
   embedded?: boolean;
   onTogglePlay: () => void;
   onSelectTrack: (idx: number) => void;
@@ -135,6 +136,7 @@ export function StudyRoom({
   ambientRain,
   catPets,
   muted,
+  volume = 1,
   embedded = false,
   onTogglePlay,
   onSelectTrack,
@@ -334,6 +336,10 @@ export function StudyRoom({
     try { window.localStorage.setItem('amirali_time_sessions', JSON.stringify(savedSessions)); } catch {}
   }, [savedSessions]);
 
+  useEffect(() => {
+    if (radioAudioRef.current) radioAudioRef.current.volume = Math.min(1, Math.max(0, volume));
+  }, [volume]);
+
   // Manage real live Lofi Radio stream + automatic local synth fallback
   useEffect(() => {
     const audio = radioAudioRef.current;
@@ -356,7 +362,7 @@ export function StudyRoom({
     osAudio.stopGroove();
     setRadioStatus('loading');
     audio.src = activeStation.url;
-    audio.volume = 0.55;
+    audio.volume = Math.min(1, Math.max(0, volume));
     audio
       .play()
       .then(() => setRadioStatus('live'))
