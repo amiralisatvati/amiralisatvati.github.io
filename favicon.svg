@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="4" y="4" width="56" height="56" rx="12" fill="#090D22" stroke="#F59E0B" stroke-width="3"/>
-  <path d="M17 46 28.5 17h7L47 46h-7l-2.5-7H26.5L24 46zm11.5-13h7L32 22z" fill="#F3F0E8"/>
-  <path d="M17 50h30" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  <title>AMIRALI.OS</title>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="#090D22" stroke="#F59E0B" stroke-width="2.5"/>
+  <path d="M12 48 24.5 15h8.7L46 48h-8.4l-2.4-7.2H22.7L20.3 48z" fill="#F3F0E8"/>
+  <path d="m25.2 34.5 4-11.8 4 11.8z" fill="#0F766E"/>
+  <path d="m38 29 5.2-5.5 4.1 2.8 5.9-8.1" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M50.6 14.8h4.7v4.7" fill="none" stroke="#F59E0B" stroke-width="2.3" stroke-linecap="square"/>
+  <rect x="11" y="52" width="42" height="3.5" rx="1.5" fill="#0F766E"/>
+  <rect x="14" y="57" width="6" height="2" fill="#F59E0B"/>
+  <rect x="22" y="57" width="4" height="2" fill="#F59E0B" opacity=".7"/>
 </svg>
