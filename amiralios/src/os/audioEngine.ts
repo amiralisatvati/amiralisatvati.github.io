@@ -200,7 +200,7 @@ class OsAudioEngine {
     if (!this.masterGain) {
       this.masterGain = ctx.createGain();
       this.masterGain.gain.value = this.muted ? 0 : this.masterVolume;
-      this.masterGain.connect(this.output(ctx));
+      this.masterGain.connect(ctx.destination);
     }
     return this.masterGain;
   }
