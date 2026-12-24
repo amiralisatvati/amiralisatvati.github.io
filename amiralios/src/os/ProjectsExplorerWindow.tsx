@@ -265,11 +265,13 @@ export function ProjectsExplorerWindow({
                     const idx = MINI_PROJECTS.findIndex((m) => m.id === activeProject.id);
                     if (idx >= 0) onPlayOnDeck(idx);
                   }}
+                  title={isRtl ? 'معرفی صوتی این پروژه را پخش کن' : 'Play this project introduction'}
+                  aria-label={isRtl ? 'پخش معرفی صوتی پروژه' : 'Play project audio introduction'}
                   className="pixel-btn inline-flex cursor-pointer items-center gap-1.5 border-[#0D0B18] px-3 py-1.5 font-pixel text-[9.5px] font-bold text-[#141122]"
                   style={{ backgroundColor: activeProject.accent }}
                 >
                   <Disc3 className="h-3.5 w-3.5" />
-                  <span>{isRtl ? 'پخش در کاست' : 'PODCAST'}</span>
+                  <span>{isRtl ? 'شنیدن معرفی صوتی' : 'LISTEN TO INTRO'}</span>
                 </button>
                 {activeProject.github && (
                   <a
